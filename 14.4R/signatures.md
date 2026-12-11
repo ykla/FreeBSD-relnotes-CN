@@ -10,10 +10,8 @@
 | :--- | :------- | :------- |
 | amd64 (x86_64) | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-amd64.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-amd64.asc) |
 | i386 | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-i386.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-i386.asc) |
-| powerpc | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-powerpc.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-powerpc.asc) |
 | powerpc64 | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-powerpc-powerpc64.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-powerpc-powerpc64.asc) |
 | powerpc64le | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-powerpc-powerpc64le.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-powerpc-powerpc64le.asc) |
-| powerpcspe | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-powerpc-powerpcspe.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-powerpc-powerpcspe.asc) |
 | aarch64 | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-arm64-aarch64.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-arm64-aarch64.asc) |
 | riscv64 | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-riscv-riscv64.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-riscv-riscv64.asc) |
 
@@ -22,7 +20,6 @@
 | 架构 | `SHA512` | `SHA256` |
 | :--- | :------- | :------- |
 | amd64 (x86_64) | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-amd64-vm.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-amd64-vm.asc) |
-| i386 | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-i386-vm.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-i386-vm.asc) |
 | aarch64 | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-arm64-aarch64-vm.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-arm64-aarch64-vm.asc) |
 | riscv64 | [SHA512](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA512-FreeBSD-14.4-RELEASE-riscv-riscv64-vm.asc) | [SHA256](https://www.freebsd.org/releases/14.4R/checksums/CHECKSUM.SHA256-FreeBSD-14.4-RELEASE-riscv-riscv64-vm.asc) |
 

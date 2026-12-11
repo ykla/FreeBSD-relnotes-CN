@@ -6,41 +6,37 @@ FreeBSD 发布工程团队很高兴地宣布 FreeBSD 15.0-RELEASE 现已发布�
 
 部分亮点：
 
-* FreeBSD“base”系统现在可以使用 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 软件包管理器进行安装和管理（参见下文 pkgbase）。
+- FreeBSD 的“基本”系统现在可以使用 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 软件包管理器安装和管理（见下文“打包的基本系统”）。
 
-* FreeBSD 15.0 的发行版构件（安装镜像、虚拟机镜像等）全部在无需 root 权限的情况下生成。
+- FreeBSD 15.0 的发行产物（安装镜像、虚拟机镜像等）均在无需 root 权限的情况下生成。
 
-* FreeBSD 现已具有原生的 inotify 实现，简化了目录监视和软件移植。
+- FreeBSD 现在拥有原生的 inotify 实现，简化了目录监视和软件移植。
 
-* OpenZFS 已升级到 2.4.0-rc4。
+- OpenZFS 已升级至 2.4.0-rc4。
 
-* OpenSSL 已升级到最新的长期支持（LTS）版本 3.5.4，包含对 QUIC 及现已标准化的抗量子算法 ML-KEM、ML-DSA 和 SLH-DSA 的支持。
+- OpenSSL 已升级至最新的长期支持（LTS）版本 3.5.4，该版本包含对 QUIC 的支持，以及现已标准化的抗量子算法 ML-KEM、ML-DSA 和 SLH-DSA。
 
-* OpenSSH 已升级到 10.0p2，默认支持抗量子密钥协商。
+- OpenSSH 已升级至 10.0p2，默认包含对抗量子密钥协商的支持。
 
 完整的新功能、支持的硬件和已知问题列表，请参阅在线发行说明、硬件兼容性说明和勘误列表，地址如下：
 
-* [https://www.FreeBSD.org/releases/15.0R/relnotes/](https://www.FreeBSD.org/releases/15.0R/relnotes/)
-* [https://www.FreeBSD.org/releases/15.0R/hardware/](https://www.FreeBSD.org/releases/15.0R/hardware/)
-* [https://www.FreeBSD.org/releases/15.0R/errata/](https://www.FreeBSD.org/releases/15.0R/errata/)
+- [https://www.FreeBSD.org/releases/15.0R/relnotes/](https://www.FreeBSD.org/releases/15.0R/relnotes/)
+- [https://www.FreeBSD.org/releases/15.0R/hardware/](https://www.FreeBSD.org/releases/15.0R/hardware/)
+- [https://www.FreeBSD.org/releases/15.0R/errata/](https://www.FreeBSD.org/releases/15.0R/errata/)
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* [https://www.FreeBSD.org/releng/](https://www.FreeBSD.org/releng/)
+- [https://www.FreeBSD.org/releng/](https://www.FreeBSD.org/releng/)
 
-## pkgbase
+## 打包的基本系统
 
-FreeBSD 15.0 的一项重大变更是引入了使用 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 软件包管理器安装和管理基本系统的新方法。
+FreeBSD 15.0 的一项重大变更是引入使用 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 软件包管理器安装和管理基本系统的新方法。在开发过程中，这种方法通常被称为“pkgbase”。
 
-在开发期间，此方法通常被称为“pkgbase”。
+安装期间，[bsdinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=bsdinstall&sektion=8&format=html) 会提示用户在两种安装方法之间选择：
 
-安装过程中，[bsdinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=bsdinstall&sektion=8&format=html) 会提示用户在两种安装方法之间选择：
+1. 分发集（传统方法）：这是以前 FreeBSD 发行版所使用的方法。以此方式安装的系统继续使用 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 实用程序进行更新。计划在 FreeBSD 16 中移除对分发集的支持，但在 FreeBSD 15 稳定分支的生命周期内将继续提供（连同 freebsd-update 支持）。
 
-1. 发行版集合（传统方法）：这是先前 FreeBSD 发行版中使用的方法。
-   以此方式安装的系统继续使用 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 实用程序进行更新。 对发行版集合的支持计划在 FreeBSD 16 中移除，但在 FreeBSD 15 stable 分支的整个生命周期内将继续支持（同时支持 freebsd-update）。
-
-2. 软件包（pkgbase / 新方法）：基本系统作为一组软件包从“FreeBSD-base”仓库安装。
-   以此方式安装的系统完全使用 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 工具管理。 此方法默认用于所有虚拟机镜像和发布到公共云的镜像。 在 FreeBSD 15.0 中，pkgbase 作为技术预览提供，但预计在未来的发行版中将成为管理基本系统安装和升级的标准方法。
+2. 软件包（pkgbase / 新方法）：基本系统作为一组软件包从“FreeBSD-base”仓库安装。以此方式安装的系统完全使用 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 工具管理。所有虚拟机镜像和公有云中发布的镜像默认使用此方法。在 FreeBSD 15.0 中，pkgbase 作为技术预览提供，但预计它将成为未来发行版中管理基本系统安装与升级的标准方法。
 
 ## 获取途径
 
@@ -52,19 +48,19 @@ FreeBSD 15.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* [https://www.FreeBSD.org/releases/15.0R/signatures/](https://www.FreeBSD.org/releases/15.0R/signatures/)
+- [https://www.FreeBSD.org/releases/15.0R/signatures/](https://www.FreeBSD.org/releases/15.0R/signatures/)
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* [https://www.FreeBSD.org/releases/15.0R/announce.asc](https://www.FreeBSD.org/releases/15.0R/announce.asc)
+- [https://www.FreeBSD.org/releases/15.0R/announce.asc](https://www.FreeBSD.org/releases/15.0R/announce.asc)
 
 发行版所提供镜像的用途如下：
 
 **dvd1**
 
-包含安装 FreeBSD 基本系统、文档、调试发行版和少量预构建软件包（旨在启动图形工作站）所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
+包含安装 FreeBSD 基本系统、文档、调试分发集和少量预构建软件包（旨在启动图形工作站）所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 尺寸的介质，这应是你所需的全部。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
 
 作为使用 dvd1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -77,9 +73,9 @@ FreeBSD 15.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **disc1**
 
-包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
+包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
 
 作为使用 disc1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -92,9 +88,9 @@ FreeBSD 15.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **bootonly**
 
-支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
+支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装分发集。从 CD 启动后，需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 bootonly 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -107,7 +103,7 @@ FreeBSD 15.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **memstick**
 
-可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
+可写入 USB 闪存盘（U 盘），用于在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
 
 作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -120,7 +116,7 @@ FreeBSD 15.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **mini-memstick**
 
-可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
+可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装分发集，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -133,11 +129,11 @@ FreeBSD 15.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **FreeBSD/arm SD 卡镜像**
 
-可写入 SD 卡用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 5 GB 的 SD 卡。
+可写入 SD 卡，用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 5 GB 的 SD 卡。
 
-为方便无控制台访问系统的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设为 `root`；强烈建议获得系统访问权限后立即更改这两位用户的密码。
+为方便无法通过控制台访问系统的用户，默认提供密码为 `freebsd` 的 `freebsd` 用户用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设为 `root`；强烈建议在获得系统访问权限后更改这两个用户的密码。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，将 *KERNEL* 替换为系统对应的内核配置名。
+要将 FreeBSD/arm 镜像写入 SD 卡，使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，并将 *KERNEL* 替换为系统对应的内核配置名。
 
 ```sh
 # dd if=FreeBSD-15.0-RELEASE-arm64-aarch64-RPI.img \
@@ -146,15 +142,15 @@ FreeBSD 15.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 务必确保目标（`of=`）正确。
 
-FreeBSD 15.0-RELEASE 还可从多家供应商购买 DVD 介质。我们预期以下供应商之一将提供基于 FreeBSD 15.0 的产品：
+FreeBSD 15.0-RELEASE 还可从多家供应商处购买 DVD。我们预计将提供基于 FreeBSD 15.0 的产品的一家供应商是：
 
-* FreeBSD Mall, Inc. [https://www.freebsdmall.com](https://www.freebsdmall.com)
+- FreeBSD Mall, Inc. [https://www.freebsdmall.com](https://www.freebsdmall.com)
 
-amd64（x86_64）、AArch64（arm64）和 RISCV（riscv64）架构还提供预安装的虚拟机镜像，格式包括 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及 raw（未格式化）镜像。
+amd64（x86_64）、AArch64（arm64）和 RISCV（riscv64）架构还提供预安装的虚拟机镜像，格式包括 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像，以及 raw（未格式化）镜像。
 
 FreeBSD 15.0-RELEASE 还可在以下云托管平台上获取：
 
-* FreeBSD Amazon EC2(TM):
+- FreeBSD Amazon EC2(TM)：
 
   FreeBSD/amd64 EC2 AMI ID 可在各区域的 Systems Manager Parameter Store 中使用以下键检索：
 
@@ -169,7 +165,7 @@ FreeBSD 15.0-RELEASE 还可在以下云托管平台上获取：
           /aws/service/freebsd/amd64/small/zfs/15.0/RELEASE
   ```
 
-  AMI 预计将在不久的将来在 AWS Marketplace 提供：
+  AMI 预计不久将可在 AWS Marketplace 获取：
 
   ```sh
           https://aws.amazon.com/marketplace/pp/prodview-kweb77e4ra73a (UFS)
@@ -189,14 +185,14 @@ FreeBSD 15.0-RELEASE 还可在以下云托管平台上获取：
           /aws/service/freebsd/arm64/small/zfs/15.0/RELEASE
   ```
 
-  AMI 预计将在不久的将来在 AWS Marketplace 提供：
+  AMI 预计不久将可在 AWS Marketplace 获取：
 
   ```sh
           https://aws.amazon.com/marketplace/pp/prodview-nzqrtvofigje4 (UFS)
           https://aws.amazon.com/marketplace/pp/prodview-vnapmjh56ncaw (ZFS)
   ```
 
-* Google Compute Engine(TM):
+- Google Compute Engine(TM)：
 
   可使用 `gcloud` 工具部署实例：
 
@@ -207,48 +203,46 @@ FreeBSD 15.0-RELEASE 还可在以下云托管平台上获取：
         % gcloud compute ssh INSTANCE
   ```
 
-  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称，将 *FILESYSTEM* 替换为 `ufs` 或 `zfs`。
+  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称，将 *FILESYSTEM* 替换为 `ufs` 或 `zfs`。FreeBSD 镜像预计不久也将可在 Google Compute Engine(TM) Marketplace 获取：[https://console.cloud.google.com/marketplace/product/freebsd-cloud/freebsd-15](https://console.cloud.google.com/marketplace/product/freebsd-cloud/freebsd-15)
 
-  FreeBSD 镜像预计也将在不久的将来在 Google Compute Engine(TM) Marketplace 提供：[https://console.cloud.google.com/marketplace/product/freebsd-cloud/freebsd-15](https://console.cloud.google.com/marketplace/product/freebsd-cloud/freebsd-15)
-
-* Microsoft Azure(TM):
+- Microsoft Azure(TM)：
 
   FreeBSD 虚拟机镜像可在 Azure Marketplace 获取：[https://marketplace.microsoft.com/product/virtual-machine/freebsd.freebsd-15_0](https://marketplace.microsoft.com/product/virtual-machine/freebsd.freebsd-15_0)
 
-* Oracle Cloud Infrastructure:
+- Oracle Cloud Infrastructure：
 
-  FreeBSD 虚拟机镜像预计将在不久的将来在 Oracle Cloud Infrastructure Marketplace 提供，支持 amd64 和 aarch64 架构，包括 UFS 和 ZFS 文件系统：[https://cloudmarketplace.oracle.com/marketplace/app/freebsd-release](https://cloudmarketplace.oracle.com/marketplace/app/freebsd-release)
+  预计不久将可在 Oracle Cloud Infrastructure Marketplace 获取适用于 amd64 和 aarch64 架构、UFS 与 ZFS 文件系统的 FreeBSD 虚拟机镜像：[https://cloudmarketplace.oracle.com/marketplace/app/freebsd-release](https://cloudmarketplace.oracle.com/marketplace/app/freebsd-release)
 
 ## 下载
 
 FreeBSD 15.0-RELEASE 可从以下站点通过 https 下载：
 
-* [https://download.freebsd.org/releases/ISO-IMAGES/15.0/](https://download.freebsd.org/releases/ISO-IMAGES/15.0/)
+- [https://download.freebsd.org/releases/ISO-IMAGES/15.0/](https://download.freebsd.org/releases/ISO-IMAGES/15.0/)
 
 FreeBSD 15.0-RELEASE 虚拟机镜像可从以下地址下载：
 
-* [https://download.freebsd.org/releases/VM-IMAGES/15.0-RELEASE/](https://download.freebsd.org/releases/VM-IMAGES/15.0-RELEASE/)
+- [https://download.freebsd.org/releases/VM-IMAGES/15.0-RELEASE/](https://download.freebsd.org/releases/VM-IMAGES/15.0-RELEASE/)
 
 FreeBSD 15.0-RELEASE BASIC-CI 镜像可从以下地址下载：
 
-* [https://download.freebsd.org/releases/CI-IMAGES/15.0-RELEASE/](https://download.freebsd.org/releases/CI-IMAGES/15.0-RELEASE/)
+- [https://download.freebsd.org/releases/CI-IMAGES/15.0-RELEASE/](https://download.freebsd.org/releases/CI-IMAGES/15.0-RELEASE/)
 
 FreeBSD 15.0-RELEASE OCI 容器镜像可从以下地址下载：
 
-* [https://download.freebsd.org/releases/OCI-IMAGES/15.0-RELEASE/](https://download.freebsd.org/releases/OCI-IMAGES/15.0-RELEASE/)
+- [https://download.freebsd.org/releases/OCI-IMAGES/15.0-RELEASE/](https://download.freebsd.org/releases/OCI-IMAGES/15.0-RELEASE/)
 
 也可在 Docker 和 GitHub 容器仓库中获取。
 
 关于安装 FreeBSD 或将现有机器更新到 15.0-RELEASE 的说明，请参阅：
 
-* [https://www.FreeBSD.org/releases/15.0R/installation/](https://www.FreeBSD.org/releases/15.0R/installation/)
+- [https://www.FreeBSD.org/releases/15.0R/installation/](https://www.FreeBSD.org/releases/15.0R/installation/)
 
 ## 支持
 
-本版本 FreeBSD 15.0-RELEASE 将受支持至 2026 年 9 月 30 日。FreeBSD 15 发布系列将受支持至 2029 年 12 月 31 日。更多支持信息可在以下地址找到：
+本点版本 FreeBSD 15.0-RELEASE 将受支持至 2026 年 9 月 30 日。FreeBSD 15 发布系列将受支持至 2029 年 12 月 31 日。更多支持信息可在以下地址找到：
 
-* [https://www.FreeBSD.org/platforms/](https://www.FreeBSD.org/platforms/)
-* [https://www.FreeBSD.org/security/](https://www.FreeBSD.org/security/)
+- [https://www.FreeBSD.org/platforms/](https://www.FreeBSD.org/platforms/)
+- [https://www.FreeBSD.org/security/](https://www.FreeBSD.org/security/)
 
 ## 致谢
 
@@ -279,7 +273,7 @@ FreeBSD 15.0-RELEASE OCI 容器镜像可从以下地址下载：
 | Mahdi Mokhtari <mmokhi@FreeBSD.org> | 发布工程 |
 | Colin Percival <cperciva@FreeBSD.org> | 发布工程负责人、15.0-RELEASE 发布工程师 |
 | Muhammad Moinur Rahman <bofh@FreeBSD.org> | 发布工程 |
-| Lexi Winter <ivy@FreeBSD.org> | 发布工程、pkgbase 维护者 |
+| Lexi Winter <ivy@FreeBSD.org> | 发布工程、pkgbase 协调人 |
 
 ## 商标
 
@@ -311,6 +305,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-amd64-memstick.img.xz) = d3718a7665cf8c227013ffbecf0e39230b33ad3d02c2e623322b84cb680e9d2f
   SHA256 (FreeBSD-15.0-RELEASE-amd64-mini-memstick.img) = 0863cf3045cb7cc891048e50830b99c984343a9506f111adfa0d74773610abdc
   SHA256 (FreeBSD-15.0-RELEASE-amd64-mini-memstick.img.xz) = a5072a971e31601a596f7cb38ff7ed7056cb71bf1426fcf1c057bc1b676f2ec1
+
 ```
 
 ### aarch64 GENERIC:
@@ -337,6 +332,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-memstick.img.xz) = 98f60d43e5345bbf9a25a24fdc2ade1e36c818c4cf57127d9d6b99cddcef1696
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-mini-memstick.img) = 6bf56d01e8353a4226b243f8f28964c20aca65029a2ce09953fc3ad292303c74
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-mini-memstick.img.xz) = 8d7ae3df1534757dab5de501cd32197e6ea44d6f5e3fcf55fe1730fb95c77ab2
+
 ```
 
 ### aarch64 RPI (3/4):
@@ -345,6 +341,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm64-aarch64-RPI.img.xz) = c7c699ffa0dc2196604b1c7ef9ff1cbd1d8a527d64e6ea938882dc4216cee3128029ac9896223c3bdbdf568fa3538d46003a30e691771547d53f09eb50b119b1
 
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-RPI.img.xz) = 84c523b89d4cc7faa5c09991a851c89b0c50715acb0eab9b7d0a9e06fc269244
+
 ```
 
 ### aarch64 PINE64:
@@ -353,6 +350,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm64-aarch64-PINE64.img.xz) = 5ce5590d331f13b886b5164431694f985bc171e4fb526ad744be142897a40cd91939ed22d2968b5e68caf7dd4bce6f664b2b634d09c546ffd9dfcb23a3ee45a8
 
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-PINE64.img.xz) = 2316ccf0700a07983e7c49cfd24c24f63be2458da701fc84479f179d2bf1bab7
+
 ```
 
 ### aarch64 PINE64-LTS:
@@ -361,6 +359,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = fcc5a3209db5ca62a24041317670daf495f98e8af8059d60463c37ac8cd11ab874ab68358ed45d7413a60c0635ff53c5184eb215ada3a91a7eb05b4acf554607
 
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = d9d11c28607cdac4c27f03eb284ad61026dfe170328be82cbe61707fed8ee70a
+
 ```
 
 ### aarch64 PINEBOOK:
@@ -369,6 +368,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm64-aarch64-PINEBOOK.img.xz) = 2d08abe1dfb2ea790f961b2c63d637b8f1e4e0bd6db2c2557edee27d6248c785849e604e90eb137ea8478205f2aa1b327377e67a08c5038984df14f6164cb58a
 
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-PINEBOOK.img.xz) = 25745049e69e80cb059ce86b5b881babcb66320b7e7408ac573604b743ec8f47
+
 ```
 
 ### aarch64 ROCK64:
@@ -377,6 +377,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm64-aarch64-ROCK64.img.xz) = d153f8378456e8d671e524976e9ced2076401bea76e33a1cd3e68758c75da73f6b0969b300394489ca9c739363b0aa82bc694e94202d7b03fa6d931d26cc2cc1
 
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-ROCK64.img.xz) = 69053d231b7912fed1e74003068b539dd6b04f3040b7ed352cd497d1e49b296c
+
 ```
 
 ### aarch64 ROCKPRO64:
@@ -385,6 +386,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm64-aarch64-ROCKPRO64.img.xz) = f4ddc41788b35b62241ff09f6e5cc7a51fa1cd59d260245fea0f0e723e0f53b5c4fcc6e7fa4cf785a782ed6cf853016ec360f725ed80cd12e81ee568f5016c12
 
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-ROCKPRO64.img.xz) = 6670e74547bdec477f142a9e8ec81bd32b9393a7a8769b229cba8ccab2e0b70c
+
 ```
 
 ### armv7 GENERICSD:
@@ -393,6 +395,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm-armv7-GENERICSD.img.xz) = d427ea968922cd51150da6a1cd93ddc8ea04641f3c9873e6b369a737a30970853893dc828480b6a9ac4d50baa2a5110f57a61e8b9c55148ec9299d62808abd9c
 
   SHA256 (FreeBSD-15.0-RELEASE-arm-armv7-GENERICSD.img.xz) = d8f844cb8a0c0a614d2d30602c771e3a2bc9a948a43f2e08513348664e31204e
+
 ```
 
 ### powerpc64:
@@ -407,6 +410,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-powerpc-powerpc64-bootonly.iso.xz) = f675c2a967012e4fd43ed73f8d1d272cb69ce2deabc40b48d93c90b486234ecb
   SHA256 (FreeBSD-15.0-RELEASE-powerpc-powerpc64-disc1.iso) = dade4e6dfda2a95257cd6851e4c44fff1d90f7b2899b53baf103c1b2844369ac
   SHA256 (FreeBSD-15.0-RELEASE-powerpc-powerpc64-disc1.iso.xz) = 979963ba82bbda99f408b064e3648fc89cb1558480743807aa063426d44c1ac6
+
 ```
 
 ### powerpc64le:
@@ -421,6 +425,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-powerpc-powerpc64le-bootonly.iso.xz) = e95a32e9a038a9c13198eaba51fa79a049154fa5f121499c1a100e7e1c9a6eca
   SHA256 (FreeBSD-15.0-RELEASE-powerpc-powerpc64le-disc1.iso) = 6001080f97aa041d8668d88277ed2f0e45ac62f1771dc408a56c9c96ada28e42
   SHA256 (FreeBSD-15.0-RELEASE-powerpc-powerpc64le-disc1.iso.xz) = 6e94f86d49ad969f55317b3b0aa283baa7faa3e2488771c1d884739e24820fab
+
 ```
 
 ### riscv64 GENERIC
@@ -443,6 +448,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-memstick.img.xz) = 36eb1b788f2e8b6cd6b7066003b6e4f5effd7deb9c71d7d7af38f596f3e971e4
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-mini-memstick.img) = 0c7415dfcffdc2c297c0494ebc66d75be4927b9e327a72b94fa9393edf4a931d
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-mini-memstick.img.xz) = 365c2df604cb4d6fdc11a545c4423eb60378cad6d6a44d416663c0d7ff5208d7
+
 ```
 
 ### riscv64 GENERICSD:
@@ -451,9 +457,10 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-riscv-riscv64-GENERICSD.img.xz) = 234b360bd90758efc286b0c9ce1763ee8c9951c5fc7d59d48d23474bd998856a5b702a9c6f91d4c0d8e5fc43b683cf5341f6ba70a7b7536bc92a7334dbe08d61
 
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-GENERICSD.img.xz) = 1030a3e7396921781b63ee322b2382c7848cf6479bdaf9624a5847f908038cd0
+
 ```
 
-## 虚拟机磁盘镜像校验和
+== Virtual Machine Disk Image Checksums
 
 ### amd64 (x86_64):
 
@@ -483,6 +490,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-amd64-zfs.raw.xz) = 6c616e34a2683865678cc4a6d9b688a9264cbebc3625e7c87f4ce435baa09fbb
   SHA256 (FreeBSD-15.0-RELEASE-amd64-zfs.vhd.xz) = b4bb85b2c78fe3cf1d3c48fc53f09803255a347635f5b7ee22fff996d2932d7d
   SHA256 (FreeBSD-15.0-RELEASE-amd64-zfs.vmdk.xz) = 895936b58e69377b01090fad374e04dbf2eb9ddd61f247cae08ef678dcd8216e
+
 ```
 
 ### aarch64 (arm64):
@@ -513,6 +521,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-zfs.raw.xz) = 87c5db7ae69d0b03339e8bde55eaaffb8d456278aac314fe1dc98dbaee485643
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-zfs.vhd.xz) = c2a46d79df9a0ba8da8925993902a5fffe76d6029f5830f132ed7eefd93214cb
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-zfs.vmdk.xz) = 3adca1d47409f89d46a37c754c71ed87582e7e49fb20be77068da19f72bf3649
+
 ```
 
 ### riscv64:
@@ -535,6 +544,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-zfs.raw.xz) = 2d94617bbf8acb6c39b0fc02dca9acd7f77b0448614596ef29f9c042ab09e6fd
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-zfs.vhd.xz) = 6a4cf4d18f94f1ff3c2af767302f6a10e5f4007a999c8a12c73680ad4e6a93e2
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-zfs.vmdk.xz) = 50e4642a425fcfc7c56568f35e673f810412779f13f51e8ba596c6f07a349275
+
 ```
 
 ### amd64 (x86_64) BASIC-CI:
@@ -543,6 +553,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-amd64-BASIC-CI-ufs.raw.xz) = 9b524b84859d1dfbca7020debc6bb072a66c0631c1b7822ba5614b9ce6fb1d03d6beb31e6b43d2898a9c89a054a7af4e004ac67e78d00bb17fa27276a499a4d6
 
   SHA256 (FreeBSD-15.0-RELEASE-amd64-BASIC-CI-ufs.raw.xz) = 2f2b4a51885f8be2b883a46a38c6f36e98e7f265799fdf1fc55804485cf0c617
+
 ```
 
 ### aarch64 (arm64) BASIC-CI:
@@ -551,9 +562,10 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm64-aarch64-BASIC-CI-ufs.raw.xz) = a0b86cb78f3db98b67b659972be2964b09b6434a6c89408d69d80e7a0190ac43e44a85b9856adb1b9a67a14c77be116f665e3522bc726c91d18019bfa7b852ae
 
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-BASIC-CI-ufs.raw.xz) = ce2e67ecfd0e4c8da2085a28aff26f8974dcf33efdb37b4a1908877894cdcae5
+
 ```
 
-## OCI 容器校验和
+== OCI Container Checksums
 
 ### amd64 (x86_64):
 
@@ -569,6 +581,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-amd64-container-image-runtime.txz) = 78df2d9d381aec97f8ff54be2cf09e4cf1ee592d0b3d9287e05af64e2625f3cc
   SHA256 (FreeBSD-15.0-RELEASE-amd64-container-image-static.txz) = 7465e91dfeddd642e1807cb9b586682cc26bf6395faba0bd410e55de33baac45
   SHA256 (FreeBSD-15.0-RELEASE-amd64-container-image-toolchain.txz) = ca94cd30a889917f2bd5afa4fa0041fda707351a007c7561f4404b4057846be3
+
 ```
 
 ### aarch64 (arm64):
@@ -585,6 +598,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-container-image-runtime.txz) = 4a7d8395e0c785a149ba0f660dfba0435cfc1b0c3602cc826935656924001998
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-container-image-static.txz) = 91ec75be5bd8e9f061ce4f54975dd676f87bc6bc97eda963b3e4a8d1b08b56fe
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-container-image-toolchain.txz) = 5ad011066942090ff860760479bb90c173c1c9de496d8c992e94ec68e9fab5f5
+
 ```
 
 ### riscv64:
@@ -601,9 +615,10 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-container-image-runtime.txz) = 3c072731df6d59cbf3e625f37687cdd0009b63d8f3453431a491903f673e6f90
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-container-image-static.txz) = a479845a23f069c3f03bf648d7071238bbc10ee6520e5cbfb1cc6ecd018bb14f
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-container-image-toolchain.txz) = 12db8e57025979c56125846686bcc7cf142bcff01f06106e2f4faa494f3d505e
+
 ```
 
-## PKGBASE 仓库校验和
+== PKGBASE Repository Checksums
 
 ### amd64 (x86_64):
 
@@ -611,6 +626,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-amd64-pkgbase-repo.tar) = fe3a465b9491d4551671f8ad129b938f5de2ca8f737028b8d2d93da6e973136094ce430974b69bd3b99718614e8624184da1bbd181191fc8e641a2c22a913086
 
   SHA256 (FreeBSD-15.0-RELEASE-amd64-pkgbase-repo.tar) = 6973dd9b5595f4cb64d2168f3c5cb670b6e0ec2acb81a3a8da051778f7c7cba3
+
 ```
 
 ### aarch64 (arm64):
@@ -619,6 +635,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-arm64-aarch64-pkgbase-repo.tar) = 12c2b1a001d6a9e9e9036ff100a104b25690823af5ad78ed102b915623fa851fbb50481bf1d87e45684d99857ff1ec73b937afb26dd2f6ca52e227d2b0ed6cf6
 
   SHA256 (FreeBSD-15.0-RELEASE-arm64-aarch64-pkgbase-repo.tar) = b0df1f397e291f9801d8d2372061786112152694367ebb658023c4cee35e8d45
+
 ```
 
 ### powerpc64:
@@ -627,6 +644,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-powerpc-powerpc64-pkgbase-repo.tar) = b1a469128ef543bb69f2c1b1f082ee4d078369bcdd18f0076f81a79f4bd33db9cc73d3cae321b86f830fc1cc85fde8e5eee97d4c9836217ce60978824d8f0c2b
 
   SHA256 (FreeBSD-15.0-RELEASE-powerpc-powerpc64-pkgbase-repo.tar) = d6d8d06de7ae52998c5cf983c6d24b6cb1343a1a615e53ef726439520e7fbb06
+
 ```
 
 ### powerpc64le:
@@ -635,6 +653,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-powerpc-powerpc64le-pkgbase-repo.tar) = 6fcd9d1e8ce65ff4d4c8183e1c694ba9a7ae5b7f1016d012573c516f94178abf3651a0a53916b56cbec657e7ad2e9d1585d174e5bee24e718fd73f028bbe3d5e
 
   SHA256 (FreeBSD-15.0-RELEASE-powerpc-powerpc64le-pkgbase-repo.tar) = 63e37ede9d363f004572502fed6d3baa3f36bf97aa054723bf7d2bddefbc9d5d
+
 ```
 
 ### riscv64:
@@ -643,6 +662,9 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-15.0-RELEASE-riscv-riscv64-pkgbase-repo.tar) = bcf255593b2e87cedc3439e7b50619bc16fd90fba86941e90586dedf57f0c4a5548d3a4d93acf465a827849744c70a7043eee8b1a21d912b8ea97f5c7f4ba41f
 
   SHA256 (FreeBSD-15.0-RELEASE-riscv-riscv64-pkgbase-repo.tar) = a57f8e5fefe14447c902fbe668e87d05ca21bb5ee7241b0121ad596789064483
+
 ```
 
-喜爱 FreeBSD？请向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)，支持本版本及未来的发行版！
+---
+
+喜爱 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本！

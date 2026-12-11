@@ -24,6 +24,8 @@
 | 14.4 EoL | 2026 年 12 月 31 日 | - | 14.4-RELEASE 不再受支持。 |
 | `stable/14` EoL | 2028 年 11 月 30 日 | - | `stable/14` 不再受支持。 |
 
+`*` 表示“按需”执行的项目。
+
 ## 补充信息
 
 * [FreeBSD 发布工程网站](https://www.freebsd.org/releng/)
