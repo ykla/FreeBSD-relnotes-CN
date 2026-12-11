@@ -4,11 +4,11 @@ FreeBSD 的安装说明针对不同平台进行了定制，因为安装 FreeBSD 
 
 FreeBSD 6.3-RELEASE 的安装说明可在以下平台获取：
 
-- [alpha](6.3-alpha-installation.md)
-- [amd64](6.3-amd64-installation.md)
-- [i386](6.3-i386-installation.md)
-- [pc98](6.3-pc98-installation.md)
-- [powerpc](6.3-powerpc-installation.md)
-- [sparc64](6.3-sparc64-installation.md)
+- [alpha](installation-alpha.md)
+- [amd64](installation-amd64.md)
+- [i386](installation-i386.md)
+- [pc98](installation-pc98.md)
+- [powerpc](installation-powerpc.md)
+- [sparc64](installation-sparc64.md)
 
 当前正在开发的所有平台列表可在 [支持的平台](https://www.freebsd.org/platforms/) 页面上找到。

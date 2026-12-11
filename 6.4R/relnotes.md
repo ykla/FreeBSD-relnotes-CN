@@ -19,11 +19,11 @@ FreeBSD 的发行说明针对不同平台进行了定制，因为对 FreeBSD 所
 
 FreeBSD 6.4-RELEASE 的发行说明可在以下平台获取：
 
-- [alpha](6.4-alpha.md)
-- [amd64](6.4-amd64.md)
-- [i386](6.4-i386.md)
-- [pc98](6.4-pc98.md)
-- [powerpc](6.4-powerpc.md)
-- [sparc64](6.4-sparc64.md)
+- [alpha](relnotes-alpha.md)
+- [amd64](relnotes-amd64.md)
+- [i386](relnotes-i386.md)
+- [pc98](relnotes-pc98.md)
+- [powerpc](relnotes-powerpc.md)
+- [sparc64](relnotes-sparc64.md)
 
 当前所有正在开发中的平台列表可在[支持的平台](https://www.freebsd.org/platforms/)页面查看。

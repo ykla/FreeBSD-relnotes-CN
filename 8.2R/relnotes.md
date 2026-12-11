@@ -4,9 +4,9 @@
 
 这是 FreeBSD 8.2-RELEASE 发行说明的简化版本。
 
-- [详细发行说明](8.2-relnotes-detailed.md)
-- [硬件兼容列表](8.2-hardware.md)
-- [勘误](8.2-errata.md)
+- [详细发行说明](relnotes-detailed.md)
+- [硬件兼容列表](hardware.md)
+- [勘误](errata.md)
 
 > **重要**
 >
@@ -14,7 +14,7 @@
 
 ## 8.2-RELEASE 的其他发行文档
 
-- [发行公告](8.2-announce.md)
-- [自述文件](8.2-readme.md)
+- [发行公告](announce.md)
+- [自述文件](readme.md)
 
 当前正在开发的所有平台列表可以在 [支持的平台](https://www.freebsd.org/platforms/) 页面找到。

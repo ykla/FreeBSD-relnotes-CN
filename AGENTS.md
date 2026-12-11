@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents (Claude Code, ZCode, Codex 等) when working with code in this repository.
 
 ## 仓库概览
 
@@ -24,13 +24,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 子目录命名与 `en/releases/` 文件夹保持一致：
   - 大多数发行版：`<版本>R/`（如 `15.1R/`、`14.4R/`、`6.4R/`）
   - 早期发行版（1.x、2.0）：`<版本>/`（如 `1.0/`、`1.1/`、`2.0/`）
-- 根目录仅保留特殊文件：`SUMMARY.md`、`CHANGELOG.md`、`README.md`、`mu-lu.md`、`CLAUDE.md`
-- 文件命名遵循以下模式（文件名本身不含子目录前缀）：
-  - 单架构发行版：`<版本>.md`（如 `15.1R/15.1.md`、`14.4R/14.4.md`、`13.0R/13.0.md`）
-  - 多架构发行版：`<版本>-<架构>.md`（如 `6.4R/6.4-amd64.md`、`5.2R/5.2-amd64.md`、`4.4R/4.4-i386.md`）
-  - 早期命名变体：`freebsd-<版本>-fa-hang-shuo-ming.md`（如 `14.0R/freebsd-14.0-fa-hang-shuo-ming.md`）为既有文件，保持原样
-- `en/` — 英文 AsciiDoc 原版归档，按发行版目录组织：
-  - 目录命名为 `<版本>R`（如 `en/14.4R/`、`en/15.1R/`、`en/6.4R/`、`en/1.1/`）
+- 根目录仅保留特殊文件：`SUMMARY.md`、`CHANGELOG.md`、`README.md`、`mu-lu.md`、`AGENTS.md`
+- 文件命名与 slug **完全对齐 `en/releases/` 中的英文原版**：英文 `relnotes.adoc` 对应中文 `relnotes.md`，`announce.adoc` 对应 `announce.md`，`hardware-amd64.adoc` 对应 `hardware-amd64.md`，`installation-i386.adoc` 对应 `installation-i386.md`，`errata_policy.adoc` 对应 `errata_policy.md`。不再使用 `<版本>.md`、`<版本>-announce.md` 等带版本前缀的旧命名。
+- 早期发行版（1.x）的英文原版为纯文本文件（`RELNOTES.FreeBSD.txt`、`WHATS_NEW-*.txt`），统一使用 `relnotes.md`；`announce.adoc` 对应 `announce.md`。
+- `en/` — 英文 AsciiDoc 原版归档（从 `freebsd-doc` 仓库的 `website/content/en/releases/` 导出，已被 `.gitignore` 忽略，不入库）：
+  - 目录命名为 `<版本>R`（如 `en/releases/14.4R/`、`en/releases/15.1R/`、`en/releases/6.4R/`、`en/releases/1.1/`）
   - 每个目录包含该发行版的全部文档：`_index.adoc`、`announce.adoc`、`relnotes.adoc`、`installation.adoc`、`hardware.adoc`、`readme.adoc`、`errata.adoc`、`signatures.adoc`、`schedule.adoc` 等
   - 早期发行版（4.x-6.x）按架构分文件，如 `relnotes-amd64.adoc`、`relnotes-i386.adoc`、`relnotes-alpha.adoc`、`relnotes-sparc64.adoc`、`relnotes-powerpc.adoc`、`relnotes-pc98.adoc`、`installation-<arch>.adoc`、`hardware-<arch>.adoc`
   - 部分发行版含 `upgrading.adoc`（如 15.1R）或其他特殊文件（`todo.adoc`、`pressrelease.adoc`、`approvals.adoc`、`relnotes-detailed.adoc`）
@@ -63,7 +61,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **代码块：** 无法判断的，再使用 ` ```sh ` 兜底，禁止使用 text 作为代码块标记，不窜改既有的 ` ```ini ` 标记。
 - **表格：** 一律居中。
 - **禁止 HTML：** 本项目不支持任何 HTML 语法。
-- **文件命名：** 使用拼音 slug 或版本号，文件名中不得包含空格、中文字符或英文冒号 `:`，必须兼容 Windows 操作系统对文件名的要求。
+- **文件命名：** 与 `en/releases/` 的英文 slug 完全一致（`relnotes.md`、`announce.md`、`hardware-<架构>.md`、`installation-<架构>.md`、`errata_policy.md` 等），文件名中不得包含空格、中文字符或英文冒号 `:`，必须兼容 Windows 操作系统对文件名的要求。
 - **路径与 IP：** 全书正文中的路径（带 `/` 或 `\` 的，如 `/etc/rc.conf`、`/usr/local/etc/`）和 IP 地址一律使用 **加粗**，不使用反引号 `` ` `` 包裹；不要混合使用 `*` 和 `` ` ``（如 `*`path`*` 是错误的）。
 - **命令、选项、参数：** 命令、选项、可调选项、可调参数等格式使用 `行间代码`（反引号）包裹。单个裸命令（不带选项或参数的命令，如 ls、cd）不加反引号、不加粗，保持原样。
 - **man 页引用与裸命令：** 禁止将 `vt(4)` 这类带括号数字的 man 页引用改为其他格式（如 `vt.4`）或类似修改；此类引用使用 **加粗**（如 **vt(4)**），不加反引号。**带链接的 man 页引用**（如 `[xxx(n)](url)` 格式）维持原样，不加粗、不加反引号、不破坏链接。单个裸命令（不带选项或参数的命令，如 ls、cd）不加反引号、不加粗，保持原样。
@@ -83,7 +81,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 术语
 
-- `Ports` 保持英文不翻译，且保持首字母大写（注意区分真正的“端口”）禁止机械替换。
+- “Port”/“Ports” 保持英文不翻译，**首字母大写**，单复数随原文（原文 `ports` 写 Ports，原文 `port` 写 Port），注意区分真正的“端口”（网络端口译“端口”）。禁止机械替换。
 - “Jail”保持英文（不翻译为“监狱”、“监牢”）禁止机械替换。
 - “pkgbase”保持英文不翻译（不翻译为“打包基系统”、“打包基本系统”、“基系统包”等）。禁止机械替换。
 - “base system” → “基本系统”（不翻译为“基系统”等）。禁止机械替换。
@@ -169,9 +167,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 2. 补译缺失文档
 
-- 文件命名：`<版本>-<文档类型>.md`（如 `14.4-announce.md`、`14.4-installation.md`）
-- 多架构发行版：`<版本>-<架构>-<文档类型>.md`（如 `6.4-amd64-installation.md`）
-- 翻译时遵循术语规范，第二人称用“你”，`Ports`/`Jail` 保留英文
+- 文件命名：与 en slug 完全一致，`<文档类型>.md`（如 `announce.md`、`installation.md`、`hardware.md`、`errata_policy.md`）
+- 多架构发行版：`<文档类型>-<架构>.md`（如 `installation-amd64.md`、`hardware-i386.md`、`relnotes-sparc64.md`）
+- 翻译时遵循术语规范，第二人称用“你”，`Port`/`Jail` 保留英文
 - 每个新增文件首行 `# 标题` 由 `sync-headers.yml` CI 从 `SUMMARY.md` 同步，**不要手动编辑 H1**
 - 在 `SUMMARY.md` 对应父级章节下插入新文档条目（保持 `* [标题](路径)` 格式）
 
@@ -180,7 +178,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 对于早期发行版（4.x-6.x），英文原版为每个架构提供独立的 `relnotes-<arch>.adoc`、`installation-<arch>.adoc`、`hardware-<arch>.adoc` 文件。需补齐所有架构的翻译：
 
 - 架构包括：amd64、i386、alpha、sparc64、powerpc、pc98、ia64、arm 等（视原版存在情况）
-- 文件命名遵循既有模式：`<版本>-<架构>.md`、`<版本>-<架构>-installation.md`、`<版本>-<架构>-hardware.md`
+- 文件命名与 en slug 保持一致：`relnotes-<架构>.md`、`installation-<架构>.md`、`hardware-<架构>.md`
 
 ### 4. 重组 SUMMARY.md 结构
 
@@ -189,7 +187,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 每个发行版作为父级章节（无链接的 GitBook 分类标签），命名为 `FreeBSD <版本>-RELEASE`
 - 父级章节下列出该发行版的所有文档子项
 - 既有文件的 SUMMARY.md 条目文本保持不变（以保留 H1 不被 CI 覆盖）
-- 新增文档按以下顺序排列：发行说明（relnotes）→ 发行公告（announce）→ 安装说明（installation）→ 硬件兼容列表（hardware）→ 自述文件（readme）→ 勘误（errata）→ 签名校验文件（signatures）→ 发布计划（schedule）
+- 新增文档按以下顺序排列：发行说明（relnotes）→ 发行公告（announce）→ 升级说明（upgrading）→ 安装说明（installation）→ 硬件兼容列表（hardware）→ 自述文件（readme）→ 勘误（errata）→ 签名校验文件（signatures）→ 发布计划（schedule）→ 其他特殊文档
+
+### 5. 目录与 slug 同步（全量重译前提）
+
+- 中文目录与文件名必须与 `en/releases/` 一一对应，包括 14.6R、15.2R 等尚未正式发布的版本目录。
+- 英文中的 `_index.adoc` 是发行版索引页，不单独翻译；多架构发行版的 `notes.adoc`/`relnotes.adoc` 若仅为指向各架构页面的存根索引，也不单独翻译。
+- 新增或重命名文件后，同步更新 `SUMMARY.md`（`mu-lu.md` 由 `mulu.yml` 自动生成）以及正文中的相对链接。
 
 ## Lint 配置
 

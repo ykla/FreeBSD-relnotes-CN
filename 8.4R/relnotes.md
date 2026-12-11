@@ -4,9 +4,9 @@
 
 这是 FreeBSD 8.4-RELEASE 发行说明的简化版本。
 
-- [发行说明（详细版本）](8.4-relnotes-detailed.md)
-- [硬件兼容列表](8.4-hardware.md)
-- [勘误](8.4-errata.md)
+- [发行说明（详细版本）](relnotes-detailed.md)
+- [硬件兼容列表](hardware.md)
+- [勘误](errata.md)
 
 > **重要**
 >
@@ -14,8 +14,8 @@
 
 ## 8.4-RELEASE 的其他发行文档
 
-- [发行公告](8.4-announce.md)
-- [自述文件](8.4-readme.md)
-- [安装说明](8.4-installation.md)
+- [发行公告](announce.md)
+- [自述文件](readme.md)
+- [安装说明](installation.md)
 
 当前正在开发的所有平台列表可以在 [支持的平台](https://www.freebsd.org/platforms/) 页面找到。
