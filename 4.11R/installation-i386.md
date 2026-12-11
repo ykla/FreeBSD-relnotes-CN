@@ -1,0 +1,1 @@
+# FreeBSD 4.11-RELEASE i386 安装说明

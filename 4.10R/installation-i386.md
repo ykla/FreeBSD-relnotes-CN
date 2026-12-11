@@ -1,0 +1,1 @@
+# FreeBSD 4.10-RELEASE i386 安装说明

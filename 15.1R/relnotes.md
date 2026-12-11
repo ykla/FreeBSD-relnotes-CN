@@ -241,7 +241,7 @@ libc 新增与 glibc 兼容的 [tdestroy(3)](https://man.freebsd.org/cgi/man.cgi
 
 Oracle Cloud Infrastructure（OCI）构建目标及相关脚本已移除。最后的官方 OCI 镜像来自 FreeBSD 15.0-RELEASE。[2702a3ac1ab6](https://cgit.freebsd.org/src/commit/?id=2702a3ac1ab6)。（由 SkunkWerks, GmbH 赞助）
 
-使用打包基本系统的虚拟机和云镜像现安装 [pkg(7)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=7&format=html) 软件包，无需再从 Ports 仓库手动安装 pkg 即可更新基本系统。[c8d759230a0e](https://cgit.freebsd.org/src/commit/?id=c8d759230a0e)。（由 Amazon 赞助）
+使用 pkgbase 的虚拟机和云镜像现安装 [pkg(7)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=7&format=html) 软件包，无需再从 Ports 仓库手动安装 pkg 即可更新基本系统。[c8d759230a0e](https://cgit.freebsd.org/src/commit/?id=c8d759230a0e)。（由 Amazon 赞助）
 
 GCE 镜像系列的名称现包含 TARGET 和 FS，确保镜像系列按架构和文件系统唯一。这样，使用镜像系列名时，GCE 实例 API 不会选择不兼容的镜像。[0005bb76e2e7](https://cgit.freebsd.org/src/commit/?id=0005bb76e2e7)。
 
@@ -469,7 +469,7 @@ amd64 架构现支持 Extended Destination ID 标准，无需中断重映射即�
 
 [ifconfig(8)](https://man.freebsd.org/cgi/man.cgi?query=ifconfig&sektion=8&format=html) 手册页的格式已修正，以提高可读性。[c20f5fd44322](https://cgit.freebsd.org/src/commit/?id=c20f5fd44322)。
 
-[jail(8)](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8&format=html) 手册页现记录两种 Jail 创建方式：从软件包基础创建和从发行版集创建。[f467eb078f51](https://cgit.freebsd.org/src/commit/?id=f467eb078f51)、[5d7cd576d99b](https://cgit.freebsd.org/src/commit/?id=5d7cd576d99b)。
+[jail(8)](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8&format=html) 手册页现记录两种 Jail 创建方式：从 pkgbase 创建和从发行版集创建。[f467eb078f51](https://cgit.freebsd.org/src/commit/?id=f467eb078f51)、[5d7cd576d99b](https://cgit.freebsd.org/src/commit/?id=5d7cd576d99b)。
 
 [shutdown(8)](https://man.freebsd.org/cgi/man.cgi?query=shutdown&sektion=8&format=html) 手册页现记录 shutdown 命令接受的更多时间格式，便于用户理解。[c13157b87b00](https://cgit.freebsd.org/src/commit/?id=c13157b87b00)。
 
