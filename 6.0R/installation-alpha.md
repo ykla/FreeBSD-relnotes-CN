@@ -38,15 +38,57 @@
 
 ### 1.3 软盘映像说明
 
-FreeBSD/amd64 不支持基于软盘的安装。
+根据你选择安装 FreeBSD 的方式，你可能需要创建一组软盘（通常三张）来开始安装过程。本节简要介绍如何从 CDROM 安装或从互联网创建这些软盘。请注意，在常见的从 CDROM 安装 FreeBSD 的情况下，如果机器支持可引导 CDROM，则无需执行本节所述的步骤，可以跳过。
+
+对于大多数 CDROM 或网络安装，你只需从 `floppies/` 目录将 `boot.flp` 和 `kernX.flp` 映像（用于 1.44MB 软盘）复制到实际软盘上。
+
+通过网络获取这些映像很容易。只需从 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 或手册 [FTP 站点](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)一节所列的众多镜像之一，或 [http://mirrorlist.FreeBSD.org/](http://mirrorlist.FreeBSD.org/) 网页，获取 `release/floppies/boot.flp` 以及所有 `release/floppies/kernX.flp` 文件。
+
+准备几张空白、刚格式化好的软盘，将 `boot.flp` 映像复制到其中一张，将 `kernX.flp` 文件复制到其余软盘上。这些映像*不是* DOS 文件。你不能把它们当作普通文件简单地复制到 DOS 或 UFS 软盘上，而需要在 DOS 下使用 `fdimage.exe`（参见 CDROM 或 FreeBSD FTP 镜像上的 `tools` 目录）或在 UNIX 中使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 命令，把它们“映像”复制到软盘上。
+
+例如，要在 DOS 下创建内核软盘映像，可以这样做：
+
+```sh
+C> fdimage boot.flp a:
+```
+
+假设你已将 `fdimage.exe` 和 `boot.flp` 复制到某个目录中。当然，对 `kernX.flp` 文件也应照此办理。
+
+如果你在 UNIX 机器上创建启动软盘，可能会发现：
+
+```sh
+# dd if=floppies/boot.flp of=/dev/rfd0
+```
+
+或
+
+```sh
+# dd if=floppies/boot.flp of=/dev/fd0
+```
+
+或
+
+```sh
+# dd if=floppies/boot.flp of=/dev/floppy
+```
+
+都能正常工作，具体取决于你的硬件和操作系统环境（不同版本的 UNIX 对软盘驱动器有不同的名称）。
 
 ### 1.4 从 CDROM 或互联网安装 FreeBSD
 
-最简单的安装方式是从 CDROM 安装。如果你有受支持的 CDROM 驱动器和 FreeBSD 安装 CDROM，有两种方式从它开始安装：
+最简单的安装方式是从 CDROM 安装。如果你有受支持的 CDROM 驱动器和 FreeBSD 安装 CDROM，可以直接从 CDROM 引导 FreeBSD。将 CDROM 放入驱动器并输入以下命令开始安装（必要时替换为相应 CDROM 驱动器的名称）：
 
-- 如果你的系统支持可引导 CDROM 介质的“CDBOOT”标准，且已启用从 CD 引导，只需将 FreeBSD 安装 CD 放入 CDROM 驱动器并引导系统即可开始安装。
+```sh
+>>>boot dka0
+```
 
-- 从每个 FreeBSD 发行版的 `floppies/` 目录构建一组 FreeBSD 启动软盘。阅读[第 1.3 节](https://www.freebsd.org/releases/6.0R/installation-alpha/#FLOPPIES)了解在不同操作系统下创建可引导软盘的更多信息。然后从第一张软盘引导，应该很快就会进入 FreeBSD 安装程序。
+或者，你也可以从软盘引导安装。应按照[第 1.3 节](https://www.freebsd.org/releases/6.0R/installation-alpha/#FLOPPIES)中的说明，使用 `floppies/boot.flp` 和 `floppies/kernX.flp` 文件构建一组 FreeBSD 启动软盘来开始安装。在 SRM 控制台提示符（`>>>`）下，插入 `boot.flp` 软盘并输入以下命令开始安装：
+
+```sh
+>>>boot dva0
+```
+
+按提示插入其他软盘，最终会进入安装程序的第一个画面。
 
 ### 1.5 各种安装类型的细节
 
@@ -57,6 +99,42 @@ FreeBSD/amd64 不支持基于软盘的安装。
 无论你以前是否安装过 FreeBSD，“Standard”安装模式都是最推荐的，因为它确保你沿途访问所有重要的检查清单项目。如果你对 FreeBSD 安装过程非常熟悉，并且*确切*知道自己想做什么，请使用“Express”或“Custom”安装选项。如果你要升级现有系统，请使用“Upgrade”选项。
 
 FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 和 UFS 分区作为安装介质；下面列出了从每种介质安装的进一步提示。
+
+安装过程完成后，你可以通过向 SRM 提示符输入类似以下命令来启动 FreeBSD/alpha：
+
+```sh
+>>>boot dkc0
+```
+
+这会指示固件引导指定的磁盘。要查找机器中磁盘的 SRM 名称，请使用 `show device` 命令：
+
+```sh
+>>>show device
+dka0.0.0.4.0               DKA0           TOSHIBA CD-ROM XM-57  3476
+dkc0.0.0.1009.0            DKC0                       RZ1BB-BS  0658
+dkc100.1.0.1009.0          DKC100             SEAGATE ST34501W  0015
+dva0.0.0.0.1               DVA0
+ewa0.0.0.3.0               EWA0              00-00-F8-75-6D-01
+pkc0.7.0.1009.0            PKC0                  SCSI Bus ID 7  5.27
+pqa0.0.0.4.0               PQA0                       PCI EIDE
+pqb0.0.1.4.0               PQB0                       PCI EIDE
+```
+
+此示例来自一台 Digital Personal Workstation 433au，显示连接到该机器的三块磁盘。第一块是名为 `dka0` 的 CDROM，另外两块是磁盘，分别名为 `dkc0` 和 `dkc100`。
+
+你可以使用 `-file` 和 `-flags` 选项指定要加载的内核文件以及要使用的引导选项，例如：
+
+```sh
+>>> boot -file kernel.old -flags s
+```
+
+要让 FreeBSD/alpha 自动引导，请使用以下命令：
+
+```sh
+>>> set boot_osflags a
+>>> set bootdef_dev dkc0
+>>> set auto_action BOOT
+```
 
 #### 1.5.1 从网络 CDROM 安装
 
@@ -105,21 +183,6 @@ FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 
 > **重要：** `bin.inf` 文件也必须放在 `bin` 集的第一张软盘上，因为安装程序会读取它，以确定在获取和拼接发行版时需要查找多少个额外片段。将发行版放到软盘上时，`distname.inf` 文件*必须*占据每个发行版集的第一张软盘。
 
 到安装的 Media 画面时，选择“Floppy”，之后会提示你完成其余步骤。
-
-#### 1.5.3 从 DOS 分区安装
-
-准备从 MS-DOS 分区安装时，只需将发行版文件复制到主 DOS 分区（`C:`）上名为 `FREEBSD` 的目录中。例如，要使用从 CDROM 复制的文件在 DOS 下进行 FreeBSD 的最小安装，可以这样做：
-
-```sh
-C:\> MD C:\FREEBSD
-C:\> XCOPY /S E:\BASE C:\FREEBSD\BASE
-```
-
-假设 `E:` 是你挂载 CD 的位置。
-
-你可以从 DOS 安装任意多个发行版（只要有足够空间），将每个安装到 `C:\FREEBSD` 下的一个目录中——`BIN` 发行版只是最低要求。
-
-复制这些目录后，你可以像平常一样从软盘启动安装程序，届时选择“DOS”作为媒体类型即可。
 
 #### 1.5.4 从 QIC/SCSI 磁带安装
 
@@ -222,14 +285,14 @@ ftp://216.66.64.162/pub/FreeBSD/releases/amd64/4.2-RELEASE
 
    现在你应该肯定能在串行端口上看到所有内容。如果仍然不行，请检查串行线缆以及终端仿真程序或实际终端设备的设置。应设置为 9600 波特、8 位、无奇偶校验。
 
-### 1.6 AMD64 架构用户问答
+### 1.6 Alpha/AXP 架构用户问答
 
-- [1.6.1 求助！我没有空间了！需要先删除所有内容吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.1.)
-- [1.6.2 我可以从 FreeBSD 使用压缩的 DOS 文件系统吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.2.)
-- [1.6.3 我可以挂载我的 DOS 扩展分区吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.3.)
-- [1.6.4 我可以在 FreeBSD 下运行 DOS 二进制文件吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.4.)
-- [1.6.5 我可以在 FreeBSD 下运行 Microsoft Windows 应用程序吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.5.)
-- [1.6.6 我可以在 FreeBSD 下运行其他操作系统吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.6.)
+- [1.6.1 我可以从 ARC 或 Alpha BIOS 控制台引导吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.1.)
+- [1.6.2 求助！我没有空间了！需要先删除所有内容吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.2.)
+- [1.6.3 我可以挂载我的 Compaq Tru64 或 VMS 扩展分区吗？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.3.)
+- [1.6.4 对 Compaq Tru64（OSF/1）二进制文件的支持如何？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.4.)
+- [1.6.5 对 Linux 二进制文件的支持如何？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.5.)
+- [1.6.6 对 NT Alpha 二进制文件的支持如何？](https://www.freebsd.org/releases/6.0R/installation-alpha/#Q1.6.6.)
 
 #### 1.6.1 求助！我没有空间了！需要先删除所有内容吗？
 

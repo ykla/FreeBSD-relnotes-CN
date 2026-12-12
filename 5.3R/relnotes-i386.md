@@ -38,7 +38,7 @@ FreeBSD 5.3-RELEASE 的发行说明包含自 5.2.1-RELEASE 以来对 FreeBSD 基
 
 修复了 **OpenSSL** 处理 SSL/TLS ChangeCipherSpec 消息时可能导致空指针解引用的一个 bug。这可能使远程攻击者使使用 **OpenSSL** 的应用程序崩溃，从而造成系统拒绝服务。详见安全公告 [FreeBSD-SA-04:05](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-04:05.openssl.asc)。[已合并]
 
-修复了在 [setsockopt(2)](https://man.freebsd.org/cgi/man.cgi?query=setsockopt&sektion=2&format=html) 系统调用中处理某些 IPv6 套接字选项时的编程错误��此错误使本地攻击者可以导致系统恐慌，并可能允许未经授权访问内核内存的某些部分，可能导致敏感信息泄露、绕过访问控制机制或特权提升。详见安全公告 [FreeBSD-SA-04:06](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-04:06.ipv6.asc)。
+修复了在 [setsockopt(2)](https://man.freebsd.org/cgi/man.cgi?query=setsockopt&sektion=2&format=html) 系统调用中处理某些 IPv6 套接字选项时的编程错误。此错误使本地攻击者可以导致系统恐慌，并可能允许未经授权访问内核内存的某些部分，可能导致敏感信息泄露、绕过访问控制机制或特权提升。详见安全公告 [FreeBSD-SA-04:06](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-04:06.ipv6.asc)。
 
 修复了 **CVS** 中的两个编程错误。它们允许服务器覆盖客户端上的任意文件，并允许客户端在访问远程 CVS 仓库时读取服务器上的任意文件。详见安全公告 [FreeBSD-SA-04:07](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-04:07.cvs.asc)。[已合并]
 
@@ -246,7 +246,7 @@ FreeBSD 现在为在 FreeBSD/i386 下使用 Microsoft Windows 网络适配器 ND
 
 [vr(4)](https://man.freebsd.org/cgi/man.cgi?query=vr&sektion=4&format=html) 驱动程序现在支持 [polling(4)](https://man.freebsd.org/cgi/man.cgi?query=polling&sektion=4&format=html)。[已合并]
 
-[xl(4)](https://man.freebsd.org/cgi/man.cgi?query=xl&sektion=4&format=html) 驱动程序中的硬件 TX 校验和支持已��禁用，因为它无法正确工作并会降低传输速率。[已合并]
+[xl(4)](https://man.freebsd.org/cgi/man.cgi?query=xl&sektion=4&format=html) 驱动程序中的硬件 TX 校验和支持已被禁用，因为它无法正确工作并会降低传输速率。[已合并]
 
 接口 [polling(4)](https://man.freebsd.org/cgi/man.cgi?query=polling&sektion=4&format=html) 支持现在可以按接口启用。以下网络驱动程序支持 [polling(4)](https://man.freebsd.org/cgi/man.cgi?query=polling&sektion=4&format=html)：[dc(4)](https://man.freebsd.org/cgi/man.cgi?query=dc&sektion=4&format=html)、[fxp(4)](https://man.freebsd.org/cgi/man.cgi?query=fxp&sektion=4&format=html)、[em(4)](https://man.freebsd.org/cgi/man.cgi?query=em&sektion=4&format=html)、[ixgb(4)](https://man.freebsd.org/cgi/man.cgi?query=ixgb&sektion=4&format=html)、[nge(4)](https://man.freebsd.org/cgi/man.cgi?query=nge&sektion=4&format=html)、[re(4)](https://man.freebsd.org/cgi/man.cgi?query=re&sektion=4&format=html)、[rl(4)](https://man.freebsd.org/cgi/man.cgi?query=rl&sektion=4&format=html)、[sis(4)](https://man.freebsd.org/cgi/man.cgi?query=sis&sektion=4&format=html)、[ste(4)](https://man.freebsd.org/cgi/man.cgi?query=ste&sektion=4&format=html)、[vge(4)](https://man.freebsd.org/cgi/man.cgi?query=vge&sektion=4&format=html) 和 [vr(4)](https://man.freebsd.org/cgi/man.cgi?query=vr&sektion=4&format=html)。它们现在也支持此能力，并且除 [ixgb(4)](https://man.freebsd.org/cgi/man.cgi?query=ixgb&sektion=4&format=html) 外可通过 [ifconfig(8)](https://man.freebsd.org/cgi/man.cgi?query=ifconfig&sektion=8&format=html) 控制。[已合并]
 
@@ -362,7 +362,7 @@ RFC 1948 的实现已改进。初始序列号（ISN）的时间偏移分量现�
 
 [ips(4)](https://man.freebsd.org/cgi/man.cgi?query=ips&sektion=4&format=html) 驱动程序现在支持最近的 Adaptec ServeRAID 系列 SCSI 控制卡。
 
-新增 [twa(4)](https://man.freebsd.org/cgi/man.cgi?query=twa&sektion=4&format=html) 驱动程序，支持 3ware 的 9000 系列 PATA/SATA RAID 控��器。[已合并]
+新增 [twa(4)](https://man.freebsd.org/cgi/man.cgi?query=twa&sektion=4&format=html) 驱动程序，支持 3ware 的 9000 系列 PATA/SATA RAID 控制器。[已合并]
 
 [umass(4)](https://man.freebsd.org/cgi/man.cgi?query=umass&sektion=4&format=html) 驱动程序现在支持缺失的 ATAPI MMC 命令，并正确处理超时。[已合并]
 

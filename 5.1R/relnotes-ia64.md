@@ -1,4 +1,4 @@
-# FreeBSD 5.1-RELEASE i386 发行说明（2003 年 6 月 9 日）
+# FreeBSD 5.1-RELEASE ia64 发行说明
 
 **FreeBSD 项目**
 
@@ -12,7 +12,7 @@ FreeBSD 5.1-RELEASE 的发行说明包含了对 5-CURRENT 开发分支中 FreeBS
 
 ## 1 引言
 
-本文档包含 FreeBSD 5.1-RELEASE 在 i386 硬件平台上的发行说明。它介绍了 FreeBSD 最近新增、变更或删除的特性，并提供了从先前版本升级的一些说明。
+本文档包含 FreeBSD 5.1-RELEASE 在 IA-64 硬件平台上的发行说明。它介绍了 FreeBSD 最近新增、变更或删除的特性，并提供了从先前版本升级的一些说明。
 
 此 FreeBSD 5.1-RELEASE 发行版是一个发布发行版。可在 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 或其任何镜像站点找到。有关获取此版本（或其他）FreeBSD 发行版的更多信息，可在 [FreeBSD 手册](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/)的[“获取 FreeBSD”附录](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors.html)中找到。
 
@@ -56,47 +56,23 @@ Linux 模拟模式现在支持 IPv6。
 
 [madvise(2)](https://man.freebsd.org/cgi/man.cgi?query=madvise&sektion=2&format=html) 现在支持 `MADV_PROTECT` 行为，它告知虚拟内存系统某进程至关重要，在交换空间耗尽时不应被杀死。该进程必须由超级用户拥有。
 
-用于 TW-523 电力线接口（X-10 家庭控制产品使用）的 tw 驱动已被移除。它目前无法使用，要使其在 5-CURRENT 下工作需要大量工作。xten 和 xtend 用户空间控制程序也已被移除。
-
 调度器框架中新增了第二个进程调度器，旨在成为具有许多 SMP 优势的通用调度器。内核配置中必须且只能指定一个调度器。可以使用 `options SCHED_4BSD` 选择原调度器。较新的（实验性）调度器可通过 `options SCHED_ULE` 选择。
 
 设备主编号现在默认动态分配。此更改大大减少了设备驱动对静态、集中的主编号分配表的需求（少数驱动为兼容性保留了旧的静态主编号），也降低了主编号耗尽的可能性。
 
-已为内核线程实现部分惰性切换机制；它旨在减少不涉及其他进程的短上下文切换（例如中断处理程序）的开销。此特性可通过 `options LAZY_SWITCH` 启用。
-
 #### 2.2.1 处理器/主板支持
 
-`SMP` 内核现在对超线程（HTT）有初步支持。调度器将逻辑 CPU 视为额外的物理 CPU。由于资源争用，这在某些情况下实际上可能导致性能欠佳。因此，逻辑 CPU 在启动时默认暂停。它们可通过 `machdep.hlt_logical_cpus` sysctl 变量启用。也可以使用 `machdep.hlt_cpus` sysctl 变量在空闲循环中暂停任何 CPU。[smp(4)](https://man.freebsd.org/cgi/man.cgi?query=smp&sektion=4&format=html) 手册页有更多细节。
-
-> **注意：** FreeBSD 的其他一些版本，包括早期的 5.0-CURRENT 快照和 4.8-RELEASE，使用 `options HTT` 在内核配置时启用超线程支持。此选项不再需要。
-
-已新增对 Intel Pentium Pro 及更高处理器上物理地址扩展（PAE）能力的支持。这允许机器使用多达 64GB 的内存，尽管任何单个进程（或 FreeBSD 内核）可用的内存量不变。更多信息请参见 [pae(4)](https://man.freebsd.org/cgi/man.cgi?query=pae&sektion=4&format=html) 手册页。此特性的工作由 DARPA 和 Network Associates Laboratories 资助。
-
-新增了 [vpd(4)](https://man.freebsd.org/cgi/man.cgi?query=vpd&sektion=4&format=html) 驱动，用于从 IBM ThinkPad 机器的重要产品数据（Vital Product Data）结构中读取硬件信息。
-
 #### 2.2.2 引导加载器变更
-
-引导加载器的两部分（`boot1` 和 `boot2`）已合并为单个 `boot` 文件，以简化需要写入或以其他方式操作引导加载器的程序。
 
 **/modules** 目录（曾是 FreeBSD 4.X 上模块的默认位置）不再是默认 `kern.module_path` 的一部分。第三方模块应放在 **/boot/modules** 中。
 
 > **注意：** 为 FreeBSD 4.X 设计的模块在加载到 FreeBSD 5.1-RELEASE 内核时很可能会导致 panic，应极其谨慎地使用。
 
-由于代码大小限制，i386 引导加载器只能从大小为 1.5TB 或更小的根文件系统加载内核。
-
 #### 2.2.3 网络接口支持
-
-新增了 [axe(4)](https://man.freebsd.org/cgi/man.cgi?query=axe&sektion=4&format=html) 网络驱动。它为基于 ASIX Electronics AX88172 USB 2.0 芯片组的 USB 以太网适配器提供支持。
 
 cm 驱动现在支持 IPX。[已合并]
 
-新增了 [rue(4)](https://man.freebsd.org/cgi/man.cgi?query=rue&sektion=4&format=html) 网络驱动，为基于 RealTek RTL8150 USB 转快速以太网控制芯片的以太网适配器提供支持。
-
-新增了用于 Granch SBNI16 SHDSL 调制解调器的 [sbsh(4)](https://man.freebsd.org/cgi/man.cgi?query=sbsh&sektion=4&format=html) 驱动。[已合并]
-
 新的 [wlan(4)](https://man.freebsd.org/cgi/man.cgi?query=wlan&sektion=4&format=html) 模块提供 802.11 链路层支持。[wi(4)](https://man.freebsd.org/cgi/man.cgi?query=wi&sektion=4&format=html) 和 [an(4)](https://man.freebsd.org/cgi/man.cgi?query=an&sektion=4&format=html) 驱动现在使用此设施。
-
-[xl(4)](https://man.freebsd.org/cgi/man.cgi?query=xl&sektion=4&format=html) 驱动中的一个时序缺陷（在配置接口时可能导致内核 panic 或其他问题）已修复。
 
 #### 2.2.4 网络协议
 
@@ -139,8 +115,6 @@ CAM 层现在支持具有超过 2 的 32 次方个块的设备。（假设块大
 [geom(4)](https://man.freebsd.org/cgi/man.cgi?query=geom&sektion=4&format=html) 现在是必需的；`NO_GEOM` 已从内核配置选项集合中移除。
 
 [iir(4)](https://man.freebsd.org/cgi/man.cgi?query=iir&sektion=4&format=html) 驱动已更新；据信此更新修复了安装期间检测所连接磁盘的问题。
-
-新增了 ips 驱动，它支持 IBM（现为 Adaptec）ServeRAID 系列。
 
 [mly(4)](https://man.freebsd.org/cgi/man.cgi?query=mly&sektion=4&format=html) 驱动中一个导致挂起的缺陷已修正。
 

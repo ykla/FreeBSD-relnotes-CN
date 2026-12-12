@@ -24,7 +24,7 @@ FreeBSD 是一个基于 4.4 BSD Lite 的操作系统，适用于 Intel、AMD、C
 
 ### 1.2 目标受众
 
-此 FreeBSD 发行版适合所有用户。它经过了一段时间的测试和质量保证检查，以确保最高的可靠性和可信度。
+此 FreeBSD 发行版适合所有用户。它经过了一段时间的测试和质量保证检查，以确保最高的可靠性和稳定性。
 
 ## 2 获取 FreeBSD
 
@@ -60,7 +60,7 @@ FreeBSD 是一个基于 4.4 BSD Lite 的操作系统，适用于 Intel、AMD、C
 
 所有邮件列表均欢迎任何愿意加入的人自由订阅。发送邮件至 [majordomo@FreeBSD.org](mailto:majordomo@FreeBSD.org) 并在邮件正文的某一行单独包含关键词 `help`。这将为你提供有关加入各种列表、访问归档等的更多信息。还有许多针对此处未提及的特殊兴趣小组的邮件列表；可从 majordomo 或 FreeBSD 网站的 [邮件列表部分](http://www.freebsd.org/support.html#mailing-list) 获取更多信息。
 
->**重要**
+> **重要**
 >
 > 请**不要**向列表发送要求订阅的邮件。请使用 [majordomo@FreeBSD.org](mailto:majordomo@FreeBSD.org) 地址。
 
@@ -68,9 +68,9 @@ FreeBSD 是一个基于 4.4 BSD Lite 的操作系统，适用于 Intel、AMD、C
 
 建议、错误报告和代码贡献始终受到重视——请随时报告你发现的任何问题。附带修复的错误报告当然更受欢迎。
 
-从具有互联网邮件连接的机器提交错误报告的首选方法是使用 [send-pr(1)](http://www.freebsd.org/cgi/man.cgi?query=send-pr&sektion=1&manpath=FreeBSD+5.0-RELEASE) 命令或使用 [http://www.FreeBSD.org/send-pr.html](http://www.freebsd.org/send-pr.html) 上的 Web 表单。以这种方式提交的“问题报告”（PR）将被归档并跟踪其进度；FreeBSD 开发者将尽力尽快响应所有报告的错误。FreeBSD 网站上提供 [所有活动 PR 的列表](http://www.freebsd.org/cgi/query-pr-summary.cgi)；此列表有助于了解其他用户遇到的潜在问题。
+从具有互联网邮件连接的机器提交错误报告的首选方法是使用 [send-pr(1)](https://man.freebsd.org/cgi/man.cgi?query=send-pr&sektion=1&format=html) 命令或使用 [http://www.FreeBSD.org/send-pr.html](http://www.freebsd.org/send-pr.html) 上的 Web 表单。以这种方式提交的“问题报告”（PR）将被归档并跟踪其进度；FreeBSD 开发者将尽力尽快响应所有报告的错误。FreeBSD 网站上提供 [所有活动 PR 的列表](http://www.freebsd.org/cgi/query-pr-summary.cgi)；此列表有助于了解其他用户遇到的潜在问题。
 
-请注意，[send-pr(1)](http://www.freebsd.org/cgi/man.cgi?query=send-pr&sektion=1&manpath=FreeBSD+5.0-RELEASE) 本身是一个 shell 脚本，应易于移植到非 FreeBSD 系统上。强烈建议使用此接口。如果由于某种原因无法使用 [send-pr(1)](http://www.freebsd.org/cgi/man.cgi?query=send-pr&sektion=1&manpath=FreeBSD+5.0-RELEASE) 提交错误报告，你可以尝试将其发送至 FreeBSD 问题报告邮件列表 [freebsd-bugs@FreeBSD.org](mailto:freebsd-bugs@FreeBSD.org)。
+请注意，[send-pr(1)](https://man.freebsd.org/cgi/man.cgi?query=send-pr&sektion=1&format=html) 本身是一个 shell 脚本，应易于移植到非 FreeBSD 系统上。强烈建议使用此接口。如果由于某种原因无法使用 [send-pr(1)](https://man.freebsd.org/cgi/man.cgi?query=send-pr&sektion=1&format=html) 提交错误报告，你可以尝试将其发送至 FreeBSD 问题报告邮件列表 [freebsd-bugs@FreeBSD.org](mailto:freebsd-bugs@FreeBSD.org)。
 
 更多信息，FreeBSD 网站上的 [“撰写 FreeBSD 问题报告”](http://www.freebsd.org/doc/en_US.ISO8859-1/articles/problem-reports/) 提供了许多关于撰写和提交有效问题报告的有用提示。
 
@@ -89,19 +89,19 @@ FreeBSD 是一个基于 4.4 BSD Lite 的操作系统，适用于 Intel、AMD、C
 - **INSTALL.TXT**：从发行版媒体安装 FreeBSD 的安装说明。
 - **ERRATA.TXT**：发行勘误。此文件包含最新的、发布后的信息，主要适用于发行版（而非快照）。在安装 FreeBSD 发行版之前查阅此文件非常重要，因为它包含自发行版创建以来已发现并修复的问题的最新信息。
 
->**注意**
+> **注意**
 >
 > 这些文档中有一些（特别是 **RELNOTES.TXT**、**HARDWARE.TXT** 和 **INSTALL.TXT**）包含特定于特定硬件架构的信息。例如，alpha 发行说明包含不适用于 i386 的信息，反之亦然。每个文档适用的架构将在该文档的标题中列出。
 
-在支持 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.0-RELEASE) 的平台（目前为 i386 和 alpha）上，这些文档通常可通过安装期间的文档菜单获取。系统安装后，你可以通过重新运行 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.0-RELEASE) 实用程序重新访问此菜单。
+在支持 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 的平台（目前为 i386 和 alpha）上，这些文档通常可通过安装期间的文档菜单获取。系统安装后，你可以通过重新运行 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 实用程序重新访问此菜单。
 
->**注意**
+> **注意**
 >
-> 在安装任何给定发行版之前，务必阅读其勘误，以了解任何“最新消息”或发布后的问题。随每个发行版附带的勘误文件（很可能就在此文件旁边）按定义已过时，但其他副本会在互联网上保持更新，应作为此发行版的“当前勘误”查阅。这些其他勘误副本位于 [http://www.FreeBSD.org/releases/](http://www.freebsd.org/releases/)（以及任何保持此位置最新镜像的站点）。
+> 在安装任何给定发行版之前，务必阅读其勘误，以了解任何“最新消息”或发布后的问题。随每个发行版附带的勘误文件（很可能就在此文件旁边）按定义已经过时，但其他副本会在互联网上保持更新，应作为此发行版的“当前勘误”查阅。这些其他勘误副本位于 [http://www.FreeBSD.org/releases/](http://www.freebsd.org/releases/)（以及任何保持此位置最新镜像的站点）。
 
 ### 4.2 手册页
 
-与几乎所有类 UNIX 操作系统一样，FreeBSD 附带一组联机手册页，可通过 [man(1)](http://www.freebsd.org/cgi/man.cgi?query=man&sektion=1&manpath=FreeBSD+5.0-RELEASE) 命令或 FreeBSD 网站上的 [超文本手册页网关](http://www.freebsd.org/cgi/man.cgi) 访问。通常，手册页提供有关 FreeBSD 用户可用的不同命令和 API 的信息。
+与几乎所有类 UNIX 操作系统一样，FreeBSD 附带一组联机手册页，可通过 [man(1)](https://man.freebsd.org/cgi/man.cgi?query=man&sektion=1&format=html) 命令或 FreeBSD 网站上的 [超文本手册页网关](http://www.freebsd.org/cgi/man.cgi) 访问。通常，手册页提供有关 FreeBSD 用户可用的不同命令和 API 的信息。
 
 在某些情况下，手册页用于提供特定主题的信息。此类手册页的著名示例包括 [tuning(7)](http://www.freebsd.org/cgi/man.cgi?query=tuning&sektion=7&manpath=FreeBSD+5.0-RELEASE)（性能调优指南）、[security(7)](http://www.freebsd.org/cgi/man.cgi?query=security&sektion=7&manpath=FreeBSD+5.0-RELEASE)（FreeBSD 安全简介）和 [style(9)](http://www.freebsd.org/cgi/man.cgi?query=style&sektion=9&manpath=FreeBSD+5.0-RELEASE)（内核编码风格指南）。
 
@@ -118,8 +118,6 @@ FreeBSD 项目还维护了许多在线书籍和文章，涵盖更专业的 FreeB
 FreeBSD 代表了世界各地数百甚至数千人的累计工作，他们投入了无数小时来完成此发行版。有关 FreeBSD 开发者和贡献者的完整列表，请参见 FreeBSD 网站或其任何镜像上的 [“FreeBSD 贡献者”](http://www.freebsd.org/doc/en_US.ISO8859-1/articles/contributors/)。
 
 还要特别感谢世界各地成千上万的 FreeBSD 用户和测试者，没有他们，此发行版根本无法实现。
-
----
 
 本文件及其他与发行相关的文档可从 [ftp://ftp.FreeBSD.org/](ftp://ftp.freebsd.org/) 下载。
 

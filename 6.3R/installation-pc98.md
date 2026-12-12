@@ -1,16 +1,16 @@
-# FreeBSD 6.3-RELEASE amd64 安装说明
+# FreeBSD 6.3-RELEASE pc98 安装说明
 
 **FreeBSD 项目**
 
 版权所有 © 2000, 2001, 2002, 2003, 2004, 2005, 2006 FreeBSD 文档项目
 
-本文简要介绍 FreeBSD/amd64 6.3-RELEASE 的安装方法，特别着重于获取 FreeBSD 发行版。文中还给出了一些故障排查说明和常见问题解答。
+本文简要介绍 FreeBSD/pc98 6.3-RELEASE 的安装方法，特别着重于获取 FreeBSD 发行版。文中还给出了一些故障排查说明和常见问题解答。
 
 ## 1 安装 FreeBSD
 
 本节记录安装新 FreeBSD 发行版的过程。这些说明特别着重于获取 FreeBSD 6.3-RELEASE 发行版以及开始安装过程。《FreeBSD 手册》的[“安装 FreeBSD”](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html)一章提供了关于安装程序本身的更深入信息，包括带屏幕截图的引导式演练。
 
-如果你要从 FreeBSD 的先前发行版升级，请参阅[第 3 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#UPGRADING)了解升级说明。
+如果你要从 FreeBSD 的先前发行版升级，请参阅[第 3 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#UPGRADING)了解升级说明。
 
 ### 1.1 准备工作
 
@@ -20,7 +20,7 @@
 
 这一组文档可能看起来令人生畏，但花在阅读它们上的时间很可能会成倍地节省回来。熟悉有哪些可用资源，在安装过程中遇到问题时也会有所帮助。
 
-再周密的计划有时也会出错，因此如果遇到麻烦，请查看[第 4 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#TROUBLE)，其中包含有价值的故障排查信息。在安装之前，你还应阅读更新后的 `ERRATA.TXT` 副本，因为这会提醒你针对你所安装发行版在此期间报告的的任何问题。
+再周密的计划有时也会出错，因此如果遇到麻烦，请查看[第 4 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#TROUBLE)，其中包含有价值的故障排查信息。在安装之前，你还应阅读更新后的 `ERRATA.TXT` 副本，因为这会提醒你针对你所安装发行版在此期间报告的的任何问题。
 
 > **重要**
 >
@@ -28,22 +28,49 @@
 
 ### 1.2 硬件要求
 
-用于 AMD64 的 FreeBSD 需要 Athlon64、Athlon64-FX、Opteron 或更好的处理器才能运行。
-
-如果你使用的机器基于 nVidia nForce3 Pro-150，则必须使用 BIOS 设置禁用 IO APIC。如果没有相应的选项，你很可能需要改为禁用 ACPI。Pro-150 芯片组中存在一些我们尚未找到规避方法的错误。
+用于 NEC PC-98x1 的 FreeBSD 需要 486 或更好的处理器以及至少 24 MB 内存。最小化安装至少需要 150MB 的可用硬盘空间。请参阅下文，了解收缩现有 DOS 分区以便安装 FreeBSD 的方法。
 
 如果你不熟悉为 FreeBSD 配置硬件，请务必阅读 `HARDWARE.TXT` 文件；其中包含有关 FreeBSD 支持哪些硬件的重要信息。
 
 ### 1.3 软盘镜像说明
 
-FreeBSD/amd64 不支持基于软盘的安装。
+取决于你选择如何安装 FreeBSD，你可能需要制作一组软盘（通常为四张）来开始安装过程。本节简要介绍如何从 CDROM 安装或从互联网制作这些软盘。请注意，在常见的从 CDROM 安装 FreeBSD 的情况下，如果机器支持可引导 CDROM，则本节所述的步骤并不需要，可以跳过。
+
+对于普通的 CDROM 或网络安装，你只需从 `floppies/` 目录复制 `boot.flp` 和 `kernX.flp` 镜像（用于 1.44MB 软盘）或 `boot-small.flp` 和 `kern-small.flp` 镜像（用于 1.2MB 软盘）到实际软盘上。
+
+通过网络获取这些镜像很容易。只需从 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 或《FreeBSD 手册》[FTP 站点](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)一节中列出的众多镜像之一，或 [http://mirrorlist.FreeBSD.org/](http://mirrorlist.FreeBSD.org/) 网页获取 `release/floppies/boot.flp` 以及所有 `release/floppies/kernX.flp` 文件。
+
+取几张空白、刚格式化过的软盘，将 `boot.flp` 镜像复制到一张上，并将 `kernX.flp` 文件复制到其余软盘上。这些镜像*不是* DOS 文件。你不能像普通文件那样简单地将它们复制到 DOS 或 UFS 软盘上，而需要在 DOS 下使用 `rawrite.exe`（见 CDROM 或 FreeBSD FTP 镜像上的 `tools` 目录）或 UNIX 中的 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 命令将它们“镜像”复制到软盘上。
+
+例如，要在 DOS 下创建内核软盘镜像，可以这样操作：
+
+```sh
+A> rawrite
+```
+
+这里假设你已将 `rawrite.exe` 和 `boot.flp` 复制到某个目录中。当然，对 `kernX.flp` 文件也应同样处理。
+
+如果你在 UNIX 机器上制作引导软盘，可能会发现以下命令：
+
+```sh
+# dd if=floppies/boot.flp of=/dev/rfd0.1440
+```
+
+或
+
+```sh
+# dd if=floppies/boot-small.flp of=/dev/rfd0.1200
+```
+
+都很好用，具体取决于你的硬件和操作系统环境（不同版本的 UNIX 对软盘驱动器有不同的命名）。
 
 ### 1.4 从 CDROM 或互联网安装 FreeBSD
 
-最简单的安装方式是使用 CDROM。如果你有受支持的 CDROM 驱动器以及 FreeBSD 安装 CDROM，则有两种方式从中启动安装：
+最简单的安装方式是使用 CDROM。如果你有受支持的 CDROM 驱动器以及 FreeBSD 安装 CDROM，则有一种方式从中启动安装：
 
-- 如果你的系统支持用于可引导 CDROM 介质的“CDBOOT”标准，并且已启用从 CD 引导，只需将 FreeBSD 安装 CD 放入 CDROM 驱动器并引导系统即可开始安装。
-- 在每个 FreeBSD 发行版的 `floppies/` 目录中构建一组 FreeBSD 引导软盘。有关在不同操作系统下制作可引导软盘的更多信息，请阅读[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#FLOPPIES)。然后只需从第一张软盘引导，你应该很快就能进入 FreeBSD 安装程序。
+- 在每个 FreeBSD 发行版的 `floppies/` 目录中构建一组 FreeBSD 引导软盘。有关在不同操作系统下制作可引导软盘的更多信息，请阅读[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#FLOPPIES)。然后只需从第一张软盘引导，你应该很快就能进入 FreeBSD 安装程序。
+
+如果你没有 CDROM，而想简单地通过 PPP、SLIP 或专用连接从网络安装，则应使用[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#FLOPPIES)中的说明，从 `floppies/boot.flp` 和 `floppies/kernX.flp` 文件构建一组 FreeBSD 引导软盘来开始安装。使用 `boot.flp` 磁盘重新启动计算机；在提示时按要求插入其他磁盘。然后请转到[第 1.5.5 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#FTPNFS)，获取有关通过 FTP 或 NFS 安装的更多提示。
 
 ### 1.5 各种安装类型的详细信息
 
@@ -59,7 +86,7 @@ FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 
 
 #### 1.5.1 从网络 CDROM 安装
 
-如果你只想从本地 CDROM 驱动器安装，请参阅[第 1.4 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#START-INSTALLATION)。如果你的系统没有 CDROM 驱动器，而想使用另一台与你网络连通的系统上的 CDROM 驱动器中的 FreeBSD 发行 CD，也有几种可行的方法：
+如果你只想从本地 CDROM 驱动器安装，请参阅[第 1.4 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#START-INSTALLATION)。如果你的系统没有 CDROM 驱动器，而想使用另一台与你网络连通的系统上的 CDROM 驱动器中的 FreeBSD 发行 CD，也有几种可行的方法：
 
 - 如果你能够直接从某台 FreeBSD 机器的 CDROM 驱动器通过 FTP 安装 FreeBSD，那相当简单：确保 FTP 服务器正在运行，然后（使用 [vipw(8)](https://man.freebsd.org/cgi/man.cgi?query=vipw&sektion=8&format=html) 命令）将以下行添加到密码文件中：
 
@@ -85,9 +112,9 @@ FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 
 
 如果由于硬件不受支持，或只是因为你喜欢用困难的方式做事，而必须从软盘安装，则首先需要准备一些安装用软盘。
 
-首先，按照[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#FLOPPIES)所述制作引导软盘。
+首先，按照[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#FLOPPIES)所述制作引导软盘。
 
-其次，仔细阅读[第 2 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#LAYOUT)，并特别注意“Distribution Format”一节，因为它说明了哪些文件需要放入软盘，哪些可以安全跳过。
+其次，仔细阅读[第 2 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#LAYOUT)，并特别注意“Distribution Format”一节，因为它说明了哪些文件需要放入软盘，哪些可以安全跳过。
 
 接下来，你至少需要足够多的 1.44MB 软盘来容纳 `bin`（二进制发行）目录中的所有文件。如果你在 DOS 下准备这些软盘，则*必须*使用 MS-DOS 的 `FORMAT` 命令格式化这些软盘。如果你使用 Windows，请使用 Windows 文件管理器的格式化命令。
 
@@ -113,16 +140,16 @@ FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 
 
 #### 1.5.3 从 DOS 分区安装
 
-要准备从 MS-DOS 分区安装，只需将发行文件复制到主 DOS 分区（`C:`）上名为 `FREEBSD` 的目录中。例如，要使用从 CDROM 复制的文件从 DOS 进行 FreeBSD 的最小化安装，可以这样做：
+要准备从 MS-DOS 分区安装，只需将发行文件复制到主 DOS 分区（`A:`）上名为 `FREEBSD` 的目录中。例如，要使用从 CDROM 复制的文件从 DOS 进行 FreeBSD 的最小化安装，可以这样做：
 
 ```sh
-C:\> MD C:\FREEBSD
-C:\> XCOPY /S E:\BASE C:\FREEBSD\BASE
+A:\> MD A:\FREEBSD
+A:\> XCOPY /S E:\BASE A:\FREEBSD\BASE
 ```
 
 这里假设你的 CD 挂载在 `E:`。
 
-对于你想从 DOS 安装的每个发行集（并且有足够可用空间），将其安装到 `C:\FREEBSD` 下的一个目录中——`BIN` 发行集只是最低要求。
+对于你想从 DOS 安装的每个发行集（并且有足够可用空间），将其安装到 `A:\FREEBSD` 下的一个目录中——`BIN` 发行集只是最低要求。
 
 复制完这些目录后，你就可以像平常一样从软盘启动安装，并在需要时选择“DOS”作为介质类型。
 
@@ -141,7 +168,7 @@ C:\> XCOPY /S E:\BASE C:\FREEBSD\BASE
 >
 > 进行安装时，磁带*必须*在从引导软盘引导*之前*放入驱动器。否则安装程序的“探测”可能找不到它。
 
-现在按照[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#FLOPPIES)所述制作引导软盘，然后继续安装。
+现在按照[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#FLOPPIES)所述制作引导软盘，然后继续安装。
 
 #### 1.5.5 使用 FTP 或 NFS 通过网络安装
 
@@ -192,7 +219,7 @@ FTP 安装可以从任何包含相当新版本 FreeBSD 的镜像站点进行。�
 如果你要从该菜单中未列出的其他 FTP 站点安装，或者名称服务器配置出现问题，也可以在该菜单中选择“URL”来指定自己的 URL。URL 可以包含主机名或 IP 地址，因此在没有名称服务器的情况下，类似下面的内容也可以使用：
 
 ```sh
-ftp://216.66.64.162/pub/FreeBSD/releases/amd64/4.2-RELEASE
+ftp://216.66.64.162/pub/FreeBSD/releases/pc98/4.2-RELEASE
 ```
 
 你可以使用三种 FTP 安装模式：
@@ -209,68 +236,7 @@ ftp://216.66.64.162/pub/FreeBSD/releases/amd64/4.2-RELEASE
 
   在上面的 URL 中，`port` 是代理 FTP 服务器的端口号。
 
-#### 1.5.6 串口控制台用户提示
-
-如果你想仅使用串口在机器上安装 FreeBSD（例如你没有 VGA 卡或不想使用它），请按以下步骤操作：
-
-1. 将某种 ANSI（vt100）兼容终端或终端模拟程序连接到你要安装 FreeBSD 的 PC 的 `COM1` 端口。
-2. 拔下键盘（没错，就是这样！），然后在键盘拔下的状态下，根据你拥有的安装介质类型，尝试从软盘或安装 CDROM 引导。
-3. 如果串口控制台没有任何输出，请重新插上键盘。如果你从 CDROM 引导，请在听到蜂鸣声后立即转到第 5 步。
-4. 如果从软盘引导，当磁盘访问停止时，插入第一张 `kernX.flp` 磁盘并按 `Enter`。当此磁盘访问结束后，插入下一张 `kernX.flp` 磁盘并按 `Enter`，重复此过程直到所有 `kernX.flp` 磁盘都已插入。当磁盘活动结束后，重新插入 `boot.flp` 软盘并按 `Enter`。
-5. 听到蜂鸣声后，按数字键 `6`，然后输入
-
-   ```sh
-   boot -h
-   ```
-
-   现在你应该肯定能在串口上看到所有内容。如果仍然不行，请检查串行电缆以及终端模拟程序或实际终端设备的设置。它应设置为 9600 波特、8 位、无奇偶校验。
-
-### 1.6 AMD64 架构用户问答
-
-- [1.6.1. 救命！没有空间了！我需要先删除所有内容吗？](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q1.6.1.)
-- [1.6.2. 我可以在 FreeBSD 中使用压缩的 DOS 文件系统吗？](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q1.6.2.)
-- [1.6.3. 我可以挂载 DOS 扩展分区吗？](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q1.6.3.)
-- [1.6.4. 我可以在 FreeBSD 下运行 DOS 二进制程序吗？](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q1.6.4.)
-- [1.6.5. 我可以在 FreeBSD 下运行 Microsoft® Windows® 应用程序吗？](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q1.6.5.)
-- [1.6.6. 我可以在 FreeBSD 下运行其他操作系统吗？](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q1.6.6.)
-
-**1.6.1.** 救命！没有空间了！我需要先删除所有内容吗？
-
-如果你的机器已经在运行 DOS，并且几乎没有或完全没有可用于安装 FreeBSD 的空闲空间，有几种调整现有分区大小的替代方案，以便安装 FreeBSD。
-
-FreeBSD CDROM 的 `tools/` 子目录或各 FreeBSD FTP 站点提供的 **FIPS** 工具可以调整现有 FAT 分区的大小。它允许你将现有 DOS 分区拆分为两部分，保留原分区，并允许你安装到第二块空闲部分。首先使用 DOS 6.xx 的 `DEFRAG` 工具或 **Norton Disk Tools** 对 DOS 分区进行“碎片整理”，然后运行 FIPS。它会提示你输入所需的其他信息。之后，你可以重新启动并在新分区上安装 FreeBSD。另请注意，FIPS 会将第二个分区创建为第一个分区的“克隆”，因此你实际上会看到原先只有一个 DOS 主分区的地方现在有两个。不要惊慌！你可以直接删除多余的 DOS 主分区（通过检查其大小确保删的是正确的那一个）。
-
-对于带有 NTFS 分区的系统，需要不同的工具，例如 **ntfsresize** 或商业版 **Partition Magic**。**ntfsresize** 以及用于调整分区大小的图形界面 **GParted** 可在许多 Live CD Linux 发行版上获得，例如 [SystemRescueCD](http://www.sysresccd.org/)。
-
-曾报告过调整 Microsoft Vista 分区大小时出现问题。建议在进行此类操作时手边备有 Vista 安装 CDROM。与所有此类磁盘维护任务一样，也强烈建议准备一套最新的备份。
-
-**1.6.2.** 我可以在 FreeBSD 中使用压缩的 DOS 文件系统吗？
-
-不可以。如果你使用 **Stacker**(tm) 或 **DoubleSpace**(tm) 之类的工具，FreeBSD 只能使用文件系统中未压缩的部分。文件系统的其余部分将显示为一个大文件（即 stacked/dblspaced 文件！）。*不要删除那个文件*，否则你很可能会追悔莫及！
-
-如果你确有需要，最好创建另一个未压缩的 DOS 扩展分区，并将其用于 DOS 与 FreeBSD 之间的通信。
-
-**1.6.3.** 我可以挂载 DOS 扩展分区吗？
-
-可以。DOS 扩展分区在 FreeBSD 中映射到其他“slice”之后，例如你的 `D:` 盘可能是 `/dev/da0s5`，`E:` 盘可能是 `/dev/da0s6`，依此类推。当然，此示例假设你的扩展分区位于 SCSI 磁盘 0 上。对于 IDE 磁盘，请相应地将 `da` 替换为 `ad`。除此之外，挂载扩展分区的方式与挂载任何其他 DOS 盘完全相同，例如：
-
-```sh
-# mount -t msdos /dev/da0s5 /dos_d
-```
-
-**1.6.4.** 我可以在 FreeBSD 下运行 DOS 二进制程序吗？
-
-在许多情况下，BSDI 的 [doscmd(1)](https://man.freebsd.org/cgi/man.cgi?query=doscmd&sektion=1&format=html) 工具的持续开发工作已经足够，尽管它仍有一些粗糙之处。FreeBSD Ports Collection 中有 **emulators/doscmd** Port/软件包。如果你有兴趣参与这项工作，请发送邮件至 [FreeBSD-emulation 邮件列表](http://lists.FreeBSD.org/mailman/listinfo/freebsd-emulation)，并表明你有兴趣加入这项持续进行的工作！
-
-FreeBSD Ports Collection 中的 **emulators/pcemu** Port/软件包可模拟 8088 以及足够的 BIOS 服务来运行 DOS 文本模式应用程序。它需要 X Window System（XFree86）才能运行。
-
-**1.6.5.** 我可以在 FreeBSD 下运行 Microsoft® Windows® 应用程序吗？
-
-FreeBSD Ports Collection 中有若干 Port/软件包可以支持使用许多 Windows 应用程序。**emulators/wine** Port/软件包在 FreeBSD 之上提供兼容层，使许多 Windows 应用程序可以在 X Windows（XFree86）中运行。
-
-**1.6.6.** 我可以在 FreeBSD 下运行其他操作系统吗？
-
-同样，FreeBSD Ports Collection 中有若干 Port/软件包可模拟“虚拟机”，允许其他操作系统在 FreeBSD 之上运行。**emulators/bochs** Port/软件包允许 Microsoft Windows、Linux 甚至其他 FreeBSD 副本在 FreeBSD 桌面上的窗口中运行。**emulators/vmware2** 和 **emulators/vmware3** Port/软件包允许商业 VMware 虚拟机软件在 FreeBSD 上运行。
+### 1.6 NEC PC-98x1 架构用户问答
 
 ## 2 发行格式
 
@@ -286,9 +252,9 @@ INSTALL.TXT     catpages        compat4x        games           src
 README.HTM      cdrom.inf       crypto          info            tools
 ```
 
-这些相同的文件包含在多盘套件的第一张 CDROM 中，但它们在磁盘上的布局略有不同。在大多数架构上，安装 CDROM 除发行文件外还包含一个“Live 文件系统”。Live 文件系统在修复或排查现有 FreeBSD 安装问题时很有用（其用法见[第 4 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#TROUBLE)）。
+这些相同的文件包含在多盘套件的第一张 CDROM 中，但它们在磁盘上的布局略有不同。在大多数架构上，安装 CDROM 除发行文件外还包含一个“Live 文件系统”。Live 文件系统在修复或排查现有 FreeBSD 安装问题时很有用（其用法见[第 4 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#TROUBLE)）。
 
-`floppies` 目录对无法从 CDROM 介质引导（但能通过其他方式读取 CDROM）的用户特别有用。很容易从 `floppies` 目录生成一组 1.44MB 引导软盘（操作方法见[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#FLOPPIES)），并使用它们从 CDROM、FTP 或 NFS 启动安装。安装期间所需的其余数据将根据你的选择自动获取。如果你以前从未安装过 FreeBSD，还应通读本文件（安装说明）。
+`floppies` 目录对无法从 CDROM 介质引导（但能通过其他方式读取 CDROM）的用户特别有用。很容易从 `floppies` 目录生成一组 1.44MB 引导软盘（操作方法见[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#FLOPPIES)），并使用它们从 CDROM、FTP 或 NFS 启动安装。安装期间所需的其余数据将根据你的选择自动获取。如果你以前从未安装过 FreeBSD，还应通读本文件（安装说明）。
 
 如果你正在尝试其他类型的安装，或者只是对发行版的组织方式感到好奇，下面更详细地描述了其中一些项目：
 
@@ -296,7 +262,7 @@ README.HTM      cdrom.inf       crypto          info            tools
 2. `docbook.css` 是某些 Web 浏览器用于格式化 HTML 文档的层叠样式表（CSS）文件。
 3. `base`、`catpages`、`crypto`、`dict`、`doc`、`games`、`info`、`manpages`、`proflibs` 和 `src` 目录包含 FreeBSD 本身的主要发行组件，并拆分为较小的文件以便打包到软盘上（如有必要）。
 4. `compat1x`、`compat20`、`compat21`、`compat22`、`compat3x` 和 `compat4x` 目录包含与旧发行版兼容的发行集，以单个 gzip 压缩的 tar 文件形式分发——它们可以在发行时安装，也可以稍后运行其 `install.sh` 脚本安装。
-5. `floppies/` 子目录包含软盘安装镜像；有关使用它们的更多信息，请参阅[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-amd64.html#FLOPPIES)。
+5. `floppies/` 子目录包含软盘安装镜像；有关使用它们的更多信息，请参阅[第 1.3 节](https://www.freebsd.org/releases/6.3R/installation-pc98.html#FLOPPIES)。
 6. `packages` 和 `ports` 目录包含 FreeBSD 软件包和 Ports 集合。可以通过运行以下命令从 packages 目录安装软件包：
 
    ```sh
@@ -410,94 +376,7 @@ CDROM 和软盘的 fixit 环境相似，但并不相同。两者都提供一个 
 
 在软盘版 fixit 中，一些独立工具位于 `/stand` 或 `/mnt2/stand`。在 CDROM 版 fixit 中，这些相同的程序位于 `/stand` 或 `/mnt2/rescue`（以及 Live 文件系统的其余程序，它们位于 `/mnt` 下）。
 
-### 4.2 AMD64 架构用户的常见安装问题
-
-- [4.2.1. 我的系统在引导时探测硬件时挂起，或者安装期间行为异常，或者没有探测软驱。](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q4.2.1.)
-- [4.2.2. 我的系统使用 nVidia nForce3 Pro-150 芯片组，在引导结束时挂起，或者突然开始丢失中断。](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q4.2.2.)
-- [4.2.4. 安装 FreeBSD 后我第一次从硬盘引导，内核加载并探测硬件，但停在了类似下面的消息：](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q4.2.4.)
-- [4.2.5. 安装 FreeBSD 后我第一次从硬盘引导，但引导管理器每次都在引导菜单只打印 `F?`，引导无法继续。](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q4.2.5.)
-- [4.2.7. 系统找到了我的 ed(4) 网卡，但我一直收到设备超时错误。](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q4.2.7.)
-- [4.2.12. 我有这块据说有问题的 CMD640 IDE 控制器。](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q4.2.12.)
-- [4.2.15. 我有一块 IBM EtherJet PCI 卡，fxp(4) 驱动能正确检测到它，但卡上的指示灯不亮，也无法连接到网络。](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q4.2.15.)
-- [4.2.17. 当我安装到由 Mylex PCI RAID 控制器管理的磁盘上时，系统无法引导（例如显示 `read error` 消息）。](https://www.freebsd.org/releases/6.3R/installation-amd64.html#Q4.2.17.)
-
-**4.2.1.** 我的系统在引导时探测硬件时挂起，或者安装期间行为异常，或者没有探测软驱。
-
-如果引导时检测到系统 ACPI 服务，FreeBSD 5.0 及更高版本会在 i386、amd64 和 ia64 平台上广泛利用它来帮助系统配置。不幸的是，ACPI 驱动以及系统主板和 BIOS 中仍然存在一些错误。可以在第三阶段引导加载程序中设置“hint.acpi.0.disabled”提示来禁用 ACPI：
-
-```sh
-set hint.acpi.0.disabled="1"
-```
-
-每次系统引导时这都会被重置，因此有必要将 `hint.acpi.0.disabled="1"` 添加到 `/boot/loader.conf` 文件中。有关引导加载程序的更多信息，请参阅《FreeBSD 手册》。
-
-**4.2.2.** 我的系统使用 nVidia nForce3 Pro-150 芯片组，在引导结束时挂起，或者突然开始丢失中断。
-
-在发布时我们见过的每台机器上，此芯片组的 apic 和/或 BIOS 都有问题。尽管如上所述禁用 ACPI 可以奏效，但一个不那么激进的选项可能是改为设置“hint.apic.0.disabled”提示。如果 BIOS 中有相应选项，请尝试禁用 APIC 支持。遗憾的是，有些机器缺少此选项。
-
-**4.2.4.** 安装 FreeBSD 后我第一次从硬盘引导，内核加载并探测硬件，但停在了类似下面的消息：
-
-```sh
-changing root device to ad1s1a panic: cannot mount root
-```
-
-出了什么问题？我能做什么？
-
-引导帮助中显示的 `bios_drive:interface(unit,partition)kernel_name` 是什么东西？
-
-这是一个长期存在的问题：引导盘不是系统中的第一块磁盘。BIOS 使用与 FreeBSD 不同的编号方案，而要弄清哪些编号对应哪些并不容易。
-
-当引导盘不是系统中的第一块磁盘时，FreeBSD 可能需要一些帮助才能找到它。这里有两种常见情况，在这两种情况下，你都需要告诉 FreeBSD 根文件系统的位置。你需要指定 BIOS 磁盘号、磁盘类型以及该类型对应的 FreeBSD 磁盘号。
-
-第一种情况是：你有两块 IDE 磁盘，各自配置为相应 IDE 总线上的主盘，并希望从第二块磁盘引导 FreeBSD。BIOS 将它们视为磁盘 0 和磁盘 1，而 FreeBSD 将它们视为 `ad0` 和 `ad2`。
-
-FreeBSD 位于 BIOS 磁盘 1 上，类型为 `ad`，FreeBSD 磁盘号为 2，因此你会输入：
-
-```sh
-1:ad(2,a)kernel
-```
-
-请注意，如果你在主总线上有一个从盘，则上述内容并不必要（而且实际上是错误的）。
-
-第二种情况涉及在系统有一块或多块 IDE 磁盘时从 SCSI 磁盘引导。此时 FreeBSD 磁盘号小于 BIOS 磁盘号。如果你有两块 IDE 磁盘以及那块 SCSI 磁盘，则 SCSI 磁盘是 BIOS 磁盘 2，类型为 `da`，FreeBSD 磁盘号为 0，因此你会输入：
-
-```sh
-2:da(0,a)kernel
-```
-
-这是告诉 FreeBSD 你想从 BIOS 磁盘 2（即系统中的第一块 SCSI 磁盘）引导。如果你只有一块 IDE 磁盘，则应改用“1:”。
-
-一旦确定了要使用的正确值，你就可以像在 `/boot.config` 文件中输入那样，使用标准文本编辑器将命令原样写入。除非另有指示，FreeBSD 会将该文件的内容作为对 `boot:` 提示的默认响应。
-
-**4.2.5.** 安装 FreeBSD 后我第一次从硬盘引导，但引导管理器每次都在引导菜单只打印 `F?`，引导无法继续。
-
-安装 FreeBSD 时，分区编辑器中的硬盘几何结构设置不正确。请返回分区编辑器，指定硬盘的实际几何结构。你必须使用正确的几何结构从头重新安装 FreeBSD。
-
-如果你完全无法确定机器的正确几何结构，这里有个提示：在磁盘开头安装一个小的 DOS 分区，然后在其后安装 FreeBSD。安装程序会看到 DOS 分区并尝试从中推断正确的几何结构，这通常有效。
-
-以下提示不再推荐，但保留在此供参考：
-
-> 如果你要设置一台真正专用的 FreeBSD 服务器或工作站，不在意（未来）与 DOS、Linux 或其他操作系统的兼容性，你也可以选择使用整个磁盘（在分区编辑器中选择 `A`），选择由 FreeBSD 从第一个扇区到最后一个扇区占用整个磁盘的非标准选项。这将完全不用考虑几何结构问题，但除非你永远不会在同一磁盘上运行 FreeBSD 以外的任何东西，否则会有些局限。
-
-**4.2.7.** 系统找到了我的 [ed(4)](https://man.freebsd.org/cgi/man.cgi?query=ed&sektion=4&format=html) 网卡，但我一直收到设备超时错误。
-
-你的卡使用的 IRQ 可能与 `/boot/device.hints` 文件中指定的不同。ed 驱动默认不使用“软”配置（在 DOS 中使用 EZSETUP 输入的值），但如果你在接口的 hints 中指定 `-1`，它将使用软件配置。
-
-可以将卡上的跳线移到硬配置设置（必要时更改内核设置），或者通过设置提示“hint.ed.0.irq="-1"”将 IRQ 指定为 `-1`。这会告诉内核使用软配置。
-
-另一种可能是你的卡位于 IRQ 9，该中断与 IRQ 2 共享，常常是问题的根源（尤其是当你有一块使用 IRQ 2 的 VGA 卡时！）。如果可能，不要使用 IRQ 2 或 9。
-
-**4.2.12.** 我有这块据说有问题的 CMD640 IDE 控制器。
-
-FreeBSD 不支持此控制器。
-
-**4.2.15.** 我有一块 IBM EtherJet PCI 卡，[fxp(4)](https://man.freebsd.org/cgi/man.cgi?query=fxp&sektion=4&format=html) 驱动能正确检测到它，但卡上的指示灯不亮，也无法连接到网络。
-
-我们不明白为什么会这样，IBM 也不明白（我们问过他们）。这块卡是带有 IBM 标签的标准 Intel EtherExpress Pro/100，而这些卡通常工作正常。你可能只会在某些 IBM Netfinity 服务器上看到这些症状。唯一的解决办法是换用其他以太网适配器。
-
-**4.2.17.** 当我安装到由 Mylex PCI RAID 控制器管理的磁盘上时，系统无法引导（例如显示 `read error` 消息）。
-
-Mylex 驱动中存在一个错误，导致它忽略 BIOS 中的“8GB”几何结构模式设置。请改用 2GB 模式。
+### 4.2 NEC PC-98x1 架构用户的常见安装问题
 
 本文档及其他发行相关文档可从 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 下载。
 

@@ -1,16 +1,20 @@
 # FreeBSD 4.10-RELEASE 发行公告
 
-**日期：** 2004 年 5 月 27 日 01:35:03 -0400
+**日期：** 2004 年 5 月 27 日星期四 01:35:03 -0400
+
 **发件人：** Ken Smith <kensmith@FreeBSD.org>
-**收件人：** <freebsd-announce@FreeBSD.org>
-**主题：** FreeBSD 4.10-RELEASE is now available
+
+**收件人：** [freebsd-announce@FreeBSD.org](mailto:freebsd-announce@FreeBSD.org)
+
+**主题：** FreeBSD 4.10-RELEASE 现已发布
 
 我很高兴地宣布 FreeBSD 4.10-RELEASE 现已发布，这是 FreeBSD -STABLE 开发分支的最新发行版本。自 2003 年 10 月的 FreeBSD 4.9-RELEASE 以来，我们对基本系统中的许多软件程序进行了保守更新，处理了已知的安全问题，并进行了许多 bug 修复。
 
-有关新功能、已知问题和最新消息的完整列表，请参见发行说明和勘误列表，地址如下：
+有关新特性、已知问题和最新消息的完整列表，请参见发行说明和勘误列表，可从以下地址获取：
 
-- [http://www.FreeBSD.org/releases/4.10R/relnotes.html](http://www.freebsd.org/releases/4.10R/relnotes.html)
-- [http://www.FreeBSD.org/releases/4.10R/errata.html](http://www.freebsd.org/releases/4.10R/errata.html)
+[http://www.FreeBSD.org/releases/4.10R/relnotes.html](http://www.freebsd.org/releases/4.10R/relnotes.html)
+
+[http://www.FreeBSD.org/releases/4.10R/errata.html](http://www.freebsd.org/releases/4.10R/errata.html)
 
 FreeBSD 4.10 将成为首个“勘误分支”。以前版本 FreeBSD 的发布分支仅会应用关键安全修复。在 FreeBSD 4.10 中，修复范围将扩大，包括本地拒绝服务修复以及其他可能不涉及安全问题的重大且经过充分测试的修复。
 
@@ -22,16 +26,16 @@ FreeBSD 4.10 将成为首个“勘误分支”。以前版本 FreeBSD 的发布�
 
 ## 可用性
 
-FreeBSD 4.10-RELEASE 支持 i386 和 alpha 架构，可使用可引导媒体直接通过网络安装或复制到本地 NFS/FTP 服务器。两种架构的发行版现已提供。
+FreeBSD 4.10-RELEASE 支持 i386 和 alpha 架构，可通过网络直接安装、使用可引导介质安装，或复制到本地 NFS/FTP 服务器。两种架构的发行版现已提供。
 
-请继续从我们的支持厂商处购买介质以支持 FreeBSD 项目。以下公司将提供基于 FreeBSD 4.10 的产品：
+请继续通过从我们的支持厂商处购买介质来支持 FreeBSD 项目。以下公司将提供基于 FreeBSD 4.10 的产品：
 
 | 公司 | 网址 |
 | :--- | :--- |
 | FreeBSD Mall, Inc. | [http://www.freebsdmall.com/](http://www.freebsdmall.com/) |
 | Daemon News | [http://www.bsdmall.com/freebsd1.html](http://www.bsdmall.com/freebsd1.html) |
 
-如果你无法负担介质形式的 FreeBSD、不耐烦等待，或仅想用于推广目的，那么请务必下载 ISO 镜像。我们无法保证所有镜像站点都提供较大的 ISO 镜像，但至少可从以下站点获取。发行版镜像的 MD5 校验和附在本消息末尾。
+如果你无力购买介质形式的 FreeBSD、等不及，或只是想将其用于推广目的，那就尽管下载 ISO 镜像。我们无法保证所有镜像站点都会提供较大的 ISO 镜像，但至少可以从以下站点获取。发行镜像的 MD5 校验和附在本消息末尾。
 
 - [ftp://ftp.FreeBSD.org/pub/FreeBSD/](ftp://ftp.freebsd.org/pub/FreeBSD/)
 - [ftp://ftp3.FreeBSD.org/pub/FreeBSD/](ftp://ftp3.freebsd.org/pub/FreeBSD/)
@@ -55,7 +59,7 @@ FreeBSD 4.10-RELEASE 支持 i386 和 alpha 架构，可使用可引导媒体直�
 
 FreeBSD 还可通过以下国家和地区的匿名 FTP 镜像站点获取：阿根廷、澳大利亚、奥地利、巴西、加拿大、中国、克罗地亚、捷克共和国、丹麦、爱沙尼亚、芬兰、法国、德国、希腊、香港、匈牙利、冰岛、爱尔兰、意大利、日本、韩国、立陶宛、荷兰、挪威、波兰、葡萄牙、罗马尼亚、俄罗斯、沙特阿拉伯、新加坡、斯洛伐克共和国、斯洛文尼亚、南非、西班牙、瑞典、瑞士、台湾、土耳其、乌克兰、英国和美国。
 
-在尝试中央 FTP 站点之前，请先检查你的区域镜像：
+在尝试中央 FTP 站点之前，请先通过以下地址检查你的区域镜像：
 
 **ftp://ftp.\<yourdomain\>.FreeBSD.org/pub/FreeBSD**
 
