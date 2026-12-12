@@ -26,9 +26,13 @@
 
 ### 1.2 硬件要求
 
-用于 AMD64 的 FreeBSD 需要 Athlon64、Athlon64-FX、Opteron 或更好的处理器才能运行。
+用于 Alpha/AXP 的 FreeBSD 支持 `HARDWARE.TXT` 中描述的平台。
 
-如果你使用的是基于 nVidia nForce3 Pro-150 的机器，必须通过 BIOS 设置禁用 IO APIC。如果没有此选项，你可能不得不改为禁用 ACPI。Pro-150 芯片组中存在一些我们尚未找到变通方案的缺陷。
+你需要一块专用于 FreeBSD/alpha 的磁盘。目前无法与另一个操作系统共享磁盘。该磁盘需要连接到 SRM 固件支持的 SCSI 控制器，或者如果你的机器上的 SRM 支持从 IDE 磁盘引导，也可以使用 IDE 磁盘。
+
+你的根文件系统*必须*是磁盘上的第一个分区（分区 `a`）才能引导。
+
+你需要适用于你平台的 SRM 控制台固件。在某些情况下，可以在 AlphaBIOS（或 ARC）固件与 SRM 之间切换。在另一些情况下，则需要从厂商网站下载新固件。
 
 如果你不熟悉为 FreeBSD 配置硬件，请务必阅读 `HARDWARE.TXT` 文件；它包含有关 FreeBSD 支持哪些硬件的重要信息。
 
