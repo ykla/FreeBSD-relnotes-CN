@@ -302,10 +302,10 @@ FreeBSD **libc** 库现在包括 [getpagesize(3)](https://man.freebsd.org/cgi/ma
 
 FreeBSD 运行时链接器 [rtld(1)](https://man.freebsd.org/cgi/man.cgi?query=rtld&sektion=1&format=html) 进行了改进，改进内容包括：
 
-* 在 rpath 和 soname 中实现了动态字符串令牌替换。可以通过设置 [ld(1)](https://man.freebsd.org/cgi/man.cgi?query=ld&sektion=1&format=html) 命令的 `-z origin` 选项来启用此功能。目前，它支持 `$OSNAME`、`$PLATFORM`、`$OSREL` 和 `$ORIGIN` 令牌。对于 setuid/setgid 进程，该翻译始终禁用。
-* PIE（位置无关可执行文件）支持得到改进。运行时链接器现在会为主对象计算重定位基址，并对所有虚拟地址进行重定位调整，以使 PIE 二进制文件能够加载到非零的基地址。
-* ELF 对象映射的方式进行了更改，使得地址空间的连接变得可能。现在，它首先将 PROT_NONE 的匿名内存映射到整个范围，然后将对象的各个段映射到其上。它通过修改保护范围而非重新映射来分配 .bss，并且消除了当文本段末尾不与页面对齐时的多余清除。
-* 支持新的环境变量 `LD_ELF_HINTS_PATH`，可以覆盖 rtld 提示文件。此功能提供了一种便捷的方式来使用位于非默认位置的自定义共享库并进行切换。如果进程被 setuid/setgid 污染，此环境变量会自动取消设置。
+- 在 rpath 和 soname 中实现了动态字符串令牌替换。可以通过设置 [ld(1)](https://man.freebsd.org/cgi/man.cgi?query=ld&sektion=1&format=html) 命令的 `-z origin` 选项来启用此功能。目前，它支持 `$OSNAME`、`$PLATFORM`、`$OSREL` 和 `$ORIGIN` 令牌。对于 setuid/setgid 进程，该翻译始终禁用。
+- PIE（位置无关可执行文件）支持得到改进。运行时链接器现在会为主对象计算重定位基址，并对所有虚拟地址进行重定位调整，以使 PIE 二进制文件能够加载到非零的基地址。
+- ELF 对象映射的方式进行了更改，使得地址空间的连接变得可能。现在，它首先将 PROT_NONE 的匿名内存映射到整个范围，然后将对象的各个段映射到其上。它通过修改保护范围而非重新映射来分配 .bss，并且消除了当文本段末尾不与页面对齐时的多余清除。
+- 支持新的环境变量 `LD_ELF_HINTS_PATH`，可以覆盖 rtld 提示文件。此功能提供了一种便捷的方式来使用位于非默认位置的自定义共享库并进行切换。如果进程被 setuid/setgid 污染，此环境变量会自动取消设置。
 
 [strptime(3)](https://man.freebsd.org/cgi/man.cgi?query=strptime&sektion=3&format=html) 函数现在支持 `%z` 格式说明符。
 
@@ -339,8 +339,8 @@ FreeBSD 运行时链接器 [rtld(1)](https://man.freebsd.org/cgi/man.cgi?query=r
 
 `rc.d/named` 脚本现在支持在启动前通过 [named-checkconf(8)](https://man.freebsd.org/cgi/man.cgi?query=named-checkconf&sektion=8&format=html) 检查区域文件，并支持以下选项：
 
-* `named_wait`：该脚本将循环，直到能够成功查找 `named_wait_host` 中指定的主机名（默认为 `localhost`）。默认情况下禁用此选项。
-* `named_auto_forward`：根据 **/etc/resolv.conf** 的内容创建转发器配置文件。这使得你可以利用本地解析器提高性能、减少网络流量、定制区域等，同时仍然依赖于本地网络解析器的优势。默认情况下禁用此选项。
+- `named_wait`：该脚本将循环，直到能够成功查找 `named_wait_host` 中指定的主机名（默认为 `localhost`）。默认情况下禁用此选项。
+- `named_auto_forward`：根据 **/etc/resolv.conf** 的内容创建转发器配置文件。这使得你可以利用本地解析器提高性能、减少网络流量、定制区域等，同时仍然依赖于本地网络解析器的优势。默认情况下禁用此选项。
 
 `rc.d/savecore` 脚本现在支持在启动时自动调用 [crashinfo(8)](https://man.freebsd.org/cgi/man.cgi?query=crashinfo&sektion=8&format=html)。新增变量 `crashinfo_enable` 来启用此功能。
 

@@ -27,24 +27,24 @@
 安装从下面这个屏幕开始：
 
 ```sh
-+-------------------------- Welcome to FreeBSD! ---------------------------+
-| Use ALT-F2 and ALT-F1 to toggle between debugging                        |
-| information screen (ALT-F2) or this dialog screen (ALT-F1)               |
-|                                                                          |
-| Please select one of the following options:                              |
-| +----------------------------------------------------------------------+ |
-| | 1. README               READ THIS FIRST.                             | |
-| | 2. Release Notes        Read the 2.0 Release Notes (recommended).    | |
-| | 3. Troubleshooting      Read this in case of trouble.                | |
-| | 4. Partitions and MBRs  Verbose description of how these work.       | |
-| | 5. COPYRIGHT            Read FreeBSD Copyright Information.          | |
-| | 6. Install              Proceed with full installation.              | |
-| | 7. Fixit                Repair existing installation (`fixit' mode). | |
-| | 8. Quit                 Don't do anything, just reboot.              | |
-| +----------------------------------------------------------------------+ |
-+--------------------------------------------------------------------------+
-|                          <  OK  >      <Cancel>                          |
-+--------------------------------------------------------------------------+
+  +-------------------------- Welcome to FreeBSD! ---------------------------+
+  | Use ALT-F2 and ALT-F1 to toggle between debugging                        |
+  | information screen (ALT-F2) or this dialog screen (ALT-F1)               |
+  |                                                                          |
+  | Please select one of the following options:                              |
+  | +----------------------------------------------------------------------+ |
+  | | 1. README               READ THIS FIRST.                             | |
+  | | 2. Release Notes        Read the 2.0 Release Notes (recommended).    | |
+  | | 3. Troubleshooting      Read this in case of trouble.                | |
+  | | 4. Partitions and MBRs  Verbose description of how these work.       | |
+  | | 5. COPYRIGHT            Read FreeBSD Copyright Information.          | |
+  | | 6. Install              Proceed with full installation.              | |
+  | | 7. Fixit                Repair existing installation (`fixit' mode). | |
+  | | 8. Quit                 Don't do anything, just reboot.              | |
+  | +----------------------------------------------------------------------+ |
+  +--------------------------------------------------------------------------+
+  |                          <  OK  >      <Cancel>                          |
+  +--------------------------------------------------------------------------+
 ```
 
 你可以用上下箭头键在各选项之间移动高亮，当某一行高亮时按回车即可选中。你也可以直接输入想要的选项编号（1 - 7）再按回车。建议你至少阅读一下 README，发行说明也很有帮助。这看起来要读的东西很多，但如果你是 FreeBSD 新手，这些说明对理解这个系统极有价值，强烈推荐阅读。
@@ -203,6 +203,7 @@ e         0         0         0      0  unused
 f         0         0         0      0  unused
 g         0         0         0      0  unused
 h        32    614399    614368    300  MSDOS
+
 
 
 

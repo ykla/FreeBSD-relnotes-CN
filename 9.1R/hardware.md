@@ -2571,7 +2571,7 @@ Marvell 88W8363 IEEE 802.11n 无线网络适配器（[mwl(4)](https://man.freebs
 
 [i386, amd64] [snd_hda(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_hda&sektion=4&format=html) 驱动支持具有 PCI 类 4（多媒体）和子类 3（HDA）、兼容 Intel HDA 规范的控制器。
 
-[snd_hda(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_hda&sektion=4&format=html) 驱动支持两百多种不同的控制器和 CODEC。此处没有必要全部列出，因为在大多数情况下，具体�� CODEC 配置和布线比 CODEC 本身的类型更重要。
+[snd_hda(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_hda&sektion=4&format=html) 驱动支持两百多种不同的控制器和 CODEC。此处没有必要全部列出，因为在大多数情况下，具体的 CODEC 配置和布线比 CODEC 本身的类型更重要。
 
 [i386, amd64] [snd_hdspe(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_hdspe&sektion=4&format=html) 驱动支持以下音频设备：
 

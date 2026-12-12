@@ -241,7 +241,7 @@ FreeBSD 目前不支持 IBM 的微通道（MCA）总线。
 
 你可以从 `ftp.FreeBSD.org`（FreeBSD 官方发行站点）ftp 获取 FreeBSD 及其任何或全部可选软件包。
 
-镜像 FreeBSD 软件的其他站点请参见文件 MIRROR.SITES。请从网络上离你最近的站点 ftp 下载发行版。我们随时欢迎更多镜像站点！如果你想成为官方镜像站点，请联系 freebsd-admin@FreeBSD.org 了解详情。
+镜像 FreeBSD 软件的其他站点请参见文件 MIRROR.SITES。请从网络上离你最近的站点 ftp 下载发行版。我们随时欢迎更多镜像站点！如果你想成为官方镜像站点，请联系 <freebsd-admin@FreeBSD.org> 了解详情。
 
 如果你无法访问互联网，只能依靠电子邮件，那么仍可以通过向 `ftpmail@decwrl.dec.com` 发送邮件来获取文件——在消息中写上关键字“help”，即可获得如何通过这种机制获取文件的更多信息。但请务必注意，这最终会通过邮件传送*数十兆字节*的数据，只应作为绝对的最后手段！
 
@@ -256,7 +256,7 @@ FreeBSD 2.1.7-RELEASE 和 2.2-RELEASE 的 CD 可以通过 CDROM 订购，渠道�
         1-800-786-9907, +1-510-674-0783, +1-510-674-0821 (fax)
 ```
 
-或通过互联网联系 orders@cdrom.com 或 http://www.cdrom.com。他们当前的目录可以通过 ftp 从以下地址获取：ftp://ftp.cdrom.com/cdrom/catalog。
+或通过互联网联系 <orders@cdrom.com> 或 <http://www.cdrom.com>。他们当前的目录可以通过 ftp 从以下地址获取：ftp://ftp.cdrom.com/cdrom/catalog。
 
 每张 -RELEASE CD 的价格为 $39.95，订阅 FreeBSD 则为 $24.95。FreeBSD 3.0-SNAP CD 为 $29.95，订阅 FreeBSD-SNAP 则为 $14.95（-RELEASE 和 -SNAP 订阅完全独立）。订阅后，你会自动收到新发布的更新。每张盘发货时才会从你的信用卡扣款，你也可随时取消订阅，无需承担其他义务。
 
@@ -268,7 +268,7 @@ FreeBSD 2.1.7-RELEASE 和 2.2-RELEASE 的 CD 可以通过 CDROM 订购，渠道�
 
 我们一向珍视你的建议、错误报告和代码贡献——发现了任何问题请不要犹豫，尽管报告（如果可以，最好附上修复！）。
 
-在有互联网邮件连接的机器上提交错误报告的首选方法是使用 send-pr 命令，或使用 http://www.FreeBSD.org/send-pr.html 上的 CGI 脚本。我们的忠实 bugfiler 程序会尽职地归档错误报告，你可以放心，我们会尽快尽力回复所有报告的错误。以这种方式归档的错误也会显示在我们网站的支持栏目中，因此它们既是有价值的错误报告，也是对其他用户可能遇到的问题的“路标”。
+在有互联网邮件连接的机器上提交错误报告的首选方法是使用 send-pr 命令，或使用 <http://www.FreeBSD.org/send-pr.html> 上的 CGI 脚本。我们的忠实 bugfiler 程序会尽职地归档错误报告，你可以放心，我们会尽快尽力回复所有报告的错误。以这种方式归档的错误也会显示在我们网站的支持栏目中，因此它们既是有价值的错误报告，也是对其他用户可能遇到的问题的“路标”。
 
 如果由于某种原因你无法使用 send-pr 命令提交错误报告，可以试着发送到：
 
@@ -288,13 +288,13 @@ FreeBSD 2.1.7-RELEASE 和 2.2-RELEASE 的 CD 可以通过 CDROM 订购，渠道�
 
 `freebsd-announce@FreeBSD.org`
 
-除 freebsd-bugs 之外的所有组，任何愿意的人都可以自由加入。向 MajorDomo@FreeBSD.org 发送邮件，并在消息正文的某一行单独写上关键字 `help`。这会告诉你更多关于加入各种列表、访问归档等方面的信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，请给 majordomo 发邮件询问它们！
+除 freebsd-bugs 之外的所有组，任何愿意的人都可以自由加入。向 <MajorDomo@FreeBSD.org> 发送邮件，并在消息正文的某一行单独写上关键字 `help`。这会告诉你更多关于加入各种列表、访问归档等方面的信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，请给 majordomo 发邮件询问它们！
 
 ## 5. 致谢
 
 FreeBSD 是来自世界各地几十乃至数百位个人的集体劳动成果，他们辛勤工作，才有这个发行版。FreeBSD 项目人员的完整名单请见：
 
-http://www.FreeBSD.org/handbook/staff.html
+<http://www.FreeBSD.org/handbook/staff.html>
 
 或者，如果你装入了 doc 发行版：
 

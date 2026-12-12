@@ -61,7 +61,7 @@ ISO-9660 文件系统现在有一个支持可加载字符转换例程的钩子�
 
 [ahc(4)](https://man.freebsd.org/cgi/man.cgi?query=ahc&sektion=4&format=html) 驱动已更新。各项改进包括与“RAID Port”模式芯片以及安装了 AAA 和 ARO 卡的系统的兼容性得到改善，性能也有所提升。同时还修复了一些错误，包括 Ultra2/U160 控制器上偶发的挂起。
 
-[cd(4)](https://man.freebsd.org/cgi/man.cgi?query=cd&sektion=4&format=html) 驱动现在支持写操作。这允��写入 DVD-RAM、PD 和类似被探测为 CD 设备的驱动器。请注意，此更改仅影响随机访问的可写设备，而不影响只能顺序写入的设备（如 CD-R 驱动器），后者由 [cdrecord(1)](https://man.freebsd.org/cgi/man.cgi?query=cdrecord&sektion=1&format=html) 支持。
+[cd(4)](https://man.freebsd.org/cgi/man.cgi?query=cd&sektion=4&format=html) 驱动现在支持写操作。这允许写入 DVD-RAM、PD 和类似被探测为 CD 设备的驱动器。请注意，此更改仅影响随机访问的可写设备，而不影响只能顺序写入的设备（如 CD-R 驱动器），后者由 [cdrecord(1)](https://man.freebsd.org/cgi/man.cgi?query=cdrecord&sektion=1&format=html) 支持。
 
 `make buildkernel` 过程略有变化。它现在从 `KERNCONF` 变量获取要构建的配置名（`KERNEL` 仍然有效，但已弃用）。已安装内核的名称可通过 `INSTKERNEL` 变量更改。`NO_KERNELCLEAN` 变量可防止清理内核构建目录（现在通过 `make clean` 而非 `config -r` 完成）。
 
@@ -152,7 +152,7 @@ FreeBSD 的 FFS 和 EXT2FS 实现中的一个安全漏洞已修复，该漏洞�
 
 [ntpd(8)](https://man.freebsd.org/cgi/man.cgi?query=ntpd&sektion=8&format=html) 中一个可远程利用的漏洞已修复（见安全公告 FreeBSD-SA-01:31）。
 
-IPFilter ��片缓存中的一个安全漏洞已修复（见安全公告 FreeBSD-SA-01:32）。
+IPFilter 分片缓存中的一个安全漏洞已修复（见安全公告 FreeBSD-SA-01:32）。
 
 [glob(3)](https://man.freebsd.org/cgi/man.cgi?query=glob&sektion=3&format=html) 中的缓冲区溢出已修复，该问题可能导致在 FTP 服务器上运行任意代码。此外，为防止某些形式的 DOS 攻击，[glob(3)](https://man.freebsd.org/cgi/man.cgi?query=glob&sektion=3&format=html) 现在允许指定其返回的路径名匹配数量上限。[ftpd(8)](https://man.freebsd.org/cgi/man.cgi?query=ftpd&sektion=8&format=html) 现在使用了此功能（见安全公告 FreeBSD-SA-01:33）。
 
@@ -847,9 +847,9 @@ FreeBSD 目前运行在各种基于 ISA、VLB、EISA、MCA 和 PCI 总线的 PC 
 
 你可以从 ftp.FreeBSD.org 获取 FreeBSD 及其全部或部分可选软件包，这是 FreeBSD 的官方发行站点。
 
-有关镜像 FreeBSD 软件的其他位置，请参阅 `MIRROR.SITES` 文件。请从离你最近（就网络而言）的站点 FTP 获取发行版。我们始终欢迎额外的镜像站点！如果你想成为官方镜像站点，请联系 freebsd-admin@FreeBSD.org 了解详情。
+有关镜像 FreeBSD 软件的其他位置，请参阅 `MIRROR.SITES` 文件。请从离你最近（就网络而言）的站点 FTP 获取发行版。我们始终欢迎额外的镜像站点！如果你想成为官方镜像站点，请联系 <freebsd-admin@FreeBSD.org> 了解详情。
 
-如果你无法访问互联网，只能使用电子邮件，那么你仍可以通过向 ftpmail@ftpmail.vix.com 发送邮件来获取文件：在邮件中写入关键字“help”，即可获得有关如何使用此机制获取文件的更多信息。但请注意，这样做会通过邮件发送**数十兆字节**的数据，只应作为最后的办法使用！
+如果你无法访问互联网，只能使用电子邮件，那么你仍可以通过向 <ftpmail@ftpmail.vix.com> 发送邮件来获取文件：在邮件中写入关键字“help”，即可获得有关如何使用此机制获取文件的更多信息。但请注意，这样做会通过邮件发送**数十兆字节**的数据，只应作为最后的办法使用！
 
 ### 3.2. 光盘
 
@@ -864,7 +864,7 @@ USA
 
 电话：+1-800-786-9907、+1-925-674-0783、+1-925-674-0821（传真）
 
-或通过互联网从 orders@cdrom.com 或 <http://www.cdrom.com> 订购。其当前目录可以通过 FTP 从以下地址获取：
+或通过互联网从 <orders@cdrom.com> 或 <http://www.cdrom.com> 订购。其当前目录可以通过 FTP 从以下地址获取：
 
 <ftp://ftp.cdrom.com/cdrom/catalog>
 
@@ -891,31 +891,31 @@ USA
 
 如果由于某种原因你无法使用 send-pr 命令提交错误报告，可以尝试发送到：
 
-freebsd-bugs@FreeBSD.org
+<freebsd-bugs@FreeBSD.org>
 
 请注意，send-pr 本身是一个 shell 脚本，应该很容易移植，甚至到完全不同的系统。我们更希望你使用这个接口，因为它便于跟踪问题报告。不过，在提交之前，请尽量确认问题是否已经被修复。
 
 否则，如有任何疑问或技术支持问题，请发送邮件至：
 
-freebsd-questions@FreeBSD.org
+<freebsd-questions@FreeBSD.org>
 
 如果你在跟进 -stable 的开发工作，绝对应该加入 -stable 邮件列表，以便及时了解可能影响你使用和维护系统方式的近期开发和变更：
 
-freebsd-stable@FreeBSD.org
+<freebsd-stable@FreeBSD.org>
 
 此外，作为一个志愿者项目，我们总是乐于见到愿意伸出援手的人——我们想要的改进已经远远超出我们自己的处理能力！如需就技术问题联系我们，或提供帮助，请发送邮件至：
 
-freebsd-hackers@FreeBSD.org
+<freebsd-hackers@FreeBSD.org>
 
 请注意，这些邮件列表的流量可能**相当**大。如果你的邮件访问较慢或费用较高，且只关注 FreeBSD 的重要事件，你可能会更愿意改订阅：
 
-freebsd-announce@FreeBSD.org
+<freebsd-announce@FreeBSD.org>
 
-任何愿意加入的人都可以自由订阅所有邮件列表。向 MajorDomo@FreeBSD.org 发送邮件，并在邮件正文中单独一行写入关键字 `help`。这样你会获得关于加入各种列表、访问归档等更多信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，你可以向 majordomo 发邮件询问它们！
+任何愿意加入的人都可以自由订阅所有邮件列表。向 <MajorDomo@FreeBSD.org> 发送邮件，并在邮件正文中单独一行写入关键字 `help`。这样你会获得关于加入各种列表、访问归档等更多信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，你可以向 majordomo 发邮件询问它们！
 
 ## 6. 致谢
 
-FreeBSD 凝聚了来自世界各地的许多数百人（即使不是数千人）的累积工作，他们非常努力地为你带来了这个发行版。有关 FreeBSD 项目工作人员的完整列表，请参阅：
+FreeBSD 凝聚了来自世界各地的数百人乃至数千人的累积工作，他们非常努力地为你带来了这个发行版。有关 FreeBSD 项目工作人员的完整列表，请参阅：
 
 <http://www.FreeBSD.org/handbook/staff.html>
 

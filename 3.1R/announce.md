@@ -20,7 +20,7 @@ ftp://ftp.FreeBSD.org/pub/FreeBSD
 
 或通过以下网页访问：
 
-http://www.cdrom.com
+<http://www.cdrom.com>
 
 以及 Walnut Creek CDROM 的 CD-ROM：
 
@@ -36,9 +36,9 @@ Concord CA, 94520 USA
 
 **技术支持**：+1 925 603-1234
 
-**电子邮件**：info@cdrom.com
+**电子邮件**：<info@cdrom.com>
 
-**网址**：http://www.cdrom.com/
+**网址**：<http://www.cdrom.com/>
 
 如果你在日本，有关 3.1 产品（本地化版本或英文版）上市后如何订购的信息，请参阅 [Pacific HiTech](http://www.pht.co.jp/)。Pacific HiTech 现在是 Walnut Creek CDROM 在日本销售 FreeBSD 的关联公司。
 

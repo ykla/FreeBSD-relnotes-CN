@@ -30,4 +30,4 @@
 
 更多细节，请参阅[详细发行说明](https://www.freebsd.org/releases/8.1R/relnotes-detailed/)。
 
-当前正在开发的所有平台列表可以在[支持的平台](https://www.freebsd.org/platforms/)页面找到。
+当前正在开发的所有平台列表可以在[支持的平台](https://www.freebsd.org/platforms/index.html)页面找到。

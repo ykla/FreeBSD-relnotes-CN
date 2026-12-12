@@ -288,7 +288,7 @@ FreeBSD 目前运行在各种基于 ISA、VLB、EISA、MCA 和 PCI 总线的 PC 
   - D-Link DSB-650TX
   - SMC 2202USB
 
-- 基于 CATC USB-EL1210A 的 USB 以太网网卡，��括以下型号：
+- 基于 CATC USB-EL1210A 的 USB 以太网网卡，包括以下型号：
   - CATC Netmate
   - CATC Netmate II
   - Belkin F5U111
@@ -474,7 +474,7 @@ FreeBSD 目前运行在各种基于 ISA、VLB、EISA、MCA 和 PCI 总线的 PC 
 
 你可以从 ftp.FreeBSD.org 获取 FreeBSD 及其全部或部分可选软件包，这是 FreeBSD 的官方发行站点。
 
-有关镜像 FreeBSD 软件的其他位置，请参阅 `MIRROR.SITES` 文件。请从离你最近（就网络而言）的站点 FTP 获取发行版。我们始终欢迎额外的镜像站点！如果你想成为官方镜像站点，请联系 freebsd-admin@FreeBSD.org 了解详情。
+有关镜像 FreeBSD 软件的其他位置，请参阅 `MIRROR.SITES` 文件。请从离你最近（就网络而言）的站点 FTP 获取发行版。我们始终欢迎额外的镜像站点！如果你想成为官方镜像站点，请联系 <freebsd-admin@FreeBSD.org> 了解详情。
 
 ### 3.2. 光盘
 
@@ -488,7 +488,7 @@ Concord CA 94520
 
 电话：1-800-786-9907、+1-925-674-0783、+1-925-674-0821（传真）
 
-或通过互联网从 orders@wccdrom.com 或 <http://www.freebsdmall.com> 订购。
+或通过互联网从 <orders@wccdrom.com> 或 <http://www.freebsdmall.com> 订购。
 
 每张 -RELEASE CD 的价格为 $39.95，订阅 FreeBSD 后为 $24.95。FreeBSD SNAPshot CD 在有货时为 $39.95，订阅 FreeBSD-SNAP 后为 $14.95（-RELEASE 与 -SNAP 订阅完全独立）。订阅后，你将在新版本发布时自动收到更新。每张光盘发货时才会从你的信用卡扣款，你可以随时取消订阅，无需承担进一步义务。
 
@@ -513,31 +513,31 @@ Concord CA 94520
 
 如果由于某种原因你无法使用 send-pr 命令提交错误报告，可以尝试发送到：
 
-freebsd-bugs@FreeBSD.org
+<freebsd-bugs@FreeBSD.org>
 
 请注意，send-pr 本身是一个 shell 脚本，应该很容易移植，甚至到完全不同的系统。我们更希望你使用这个接口，因为它便于跟踪问题报告。不过，在提交之前，请尽量确认问题是否已经被修复。
 
 否则，如有任何疑问或技术支持问题，请发送邮件至：
 
-freebsd-questions@FreeBSD.org
+<freebsd-questions@FreeBSD.org>
 
 如果你在跟进 -stable 的开发工作，绝对应该加入 -stable 邮件列表，以便及时了解可能影响你使用和维护系统方式的近期开发和变更：
 
-freebsd-stable@FreeBSD.org
+<freebsd-stable@FreeBSD.org>
 
 此外，作为一个志愿者项目，我们总是乐于见到愿意伸出援手的人——我们想要的改进已经远远超出我们自己的处理能力！如需就技术问题联系我们，或提供帮助，请发送邮件至：
 
-freebsd-hackers@FreeBSD.org
+<freebsd-hackers@FreeBSD.org>
 
 请注意，这些邮件列表的流量可能**相当**大。如果你的邮件访问较慢或费用较高，且只关注 FreeBSD 的重要事件，你可能会更愿意改订阅：
 
-freebsd-announce@FreeBSD.org
+<freebsd-announce@FreeBSD.org>
 
-任何愿意加入的人都可以自由订阅所有邮件列表。向 MajorDomo@FreeBSD.org 发送邮件，并在邮件正文中单独一行写入关键字 `help`。这样你会获得关于加入各种列表、访问归档等更多信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，你可以向 majordomo 发邮件询问它们！
+任何愿意加入的人都可以自由订阅所有邮件列表。向 <MajorDomo@FreeBSD.org> 发送邮件，并在邮件正文中单独一行写入关键字 `help`。这样你会获得关于加入各种列表、访问归档等更多信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，你可以向 majordomo 发邮件询问它们！
 
 ## 6. 致谢
 
-FreeBSD 凝聚了来自世界各地的许多个人（即使不是数百人，也有数十人）的累积工作，他们非常努力地为你带来了这个发行版。有关 FreeBSD 项目工作人员的完整列表，请参阅：
+FreeBSD 凝聚了来自世界各地的数十人乃至数百人的累积工作，他们非常努力地为你带来了这个发行版。有关 FreeBSD 项目工作人员的完整列表，请参阅：
 
 <http://www.FreeBSD.org/handbook/staff.html>
 

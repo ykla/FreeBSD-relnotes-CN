@@ -117,11 +117,11 @@ NetBSD 的部分代码也已整合进 FreeBSD，因此我们要感谢所有 NetB
 - Guido van Rooij <guido@gvr.win.tue.nl>
 - Guy Harris <guy@auspex.com>
 - Havard Eidnes <Havard.Eidnes@runit.sintef.no>
-- Herb Peyerl <hpeyerl@novatel.cuc.ab.ca
+- Herb Peyerl <<hpeyerl@novatel.cuc.ab.ca>
 - Holger Veit <Holger.Veit@gmd.de>
 - Ishii Masahiro, R. Kym Horsell
 - J.T. Conklin <jtc@winsey.com>
-- Jagane D Sundar < jagane@netcom.com >
+- Jagane D Sundar < <jagane@netcom.com> >
 - James Clark <jjc@jclark.com>
 - James Jegers <jimj@miller.cs.uwm.edu>
 - James W. Dolter
@@ -130,7 +130,7 @@ NetBSD 的部分代码也已整合进 FreeBSD，因此我们要感谢所有 NetB
 - Jim Wilson <wilson@moria.cygnus.com>
 - Joerg Lohse <lohse@tech7.informatik.uni-hamburg.de>
 - Joerg Wunsch <joerg_wunsch@uriah.sax.de>
-- John Dyson - <formerly dyson@ref.tfs.com>
+- John Dyson - <formerly <dyson@ref.tfs.com>>
 - John Woods <jfw@eddie.mit.edu>
 - Jordan K. Hubbard <jkh@whisker.hubbard.ie>
 - Julian Elischer <julian@dialix.oz.au>

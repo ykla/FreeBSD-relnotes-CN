@@ -173,7 +173,8 @@ FreeBSD 目前可运行在种类繁多的基于 ISA、VLB、EISA 和 PCI 总线�
 
 - WD1003（任何通用 MFM/RLL）
 - WD1007（任何通用 IDE/ESDI）
-- [注意：较新 PC 中的新型 Extended IDE 控制器可以工作，不过不会使用任何扩展特性。]
+
+[注意：较新 PC 中的新型 Extended IDE 控制器可以工作，不过不会使用任何扩展特性。]
 
 - Adaptec 152x 系列 ISA SCSI 控制器
 - Adaptec 154x 系列 ISA SCSI 控制器
@@ -184,6 +185,7 @@ FreeBSD 目前可运行在种类繁多的基于 ISA、VLB、EISA 和 PCI 总线�
 **注意**：你不能从 Soundblaster 卡启动，因为它们没有板载 BIOS，而把启动设备映射进系统 BIOS I/O 向量正需要这个。不过，它们完全可用于外接磁带、CDROM 等。任何其他没有启动 ROM 的 AIC-6x60 板卡也是如此。有些系统确实有启动 ROM，通常在系统首次上电或复位时会以某种消息提示。详情请查阅你的系统/板卡文档。
 
 [注意 Buslogic 以前叫“Bustec”]
+
 - Buslogic 545S 和 545c
 - Buslogic 445S/445c VLB SCSI 控制器
 - Buslogic 742A、747S、747c EISA SCSI 控制器。
@@ -268,7 +270,7 @@ FreeBSD 2.0 可以通过 CDROM 订购，渠道为：
         1-800-786-9907, +1-510-674-0783, +1-510-674-0821 (fax)
 ```
 
-或通过互联网联系 orders@cdrom.com。他们当前的目录可以通过 ftp 从 ftp.cdrom.com:/cdrom/catalog 获取。
+或通过互联网联系 <orders@cdrom.com>。他们当前的目录可以通过 ftp 从 ftp.cdrom.com:/cdrom/catalog 获取。
 
 价格为 $39.95。运费（按订单而非按盘计）在美国、加拿大或墨西哥为 $5，海外为 $10.00。他们接受 Visa、Mastercard、American Express，并在美国境内货到付款（COD）。加利福尼亚州居民请另加 8.25% 的销售税。
 
@@ -337,7 +339,7 @@ FreeBSD 2.0 可以通过 CDROM 订购，渠道为：
 
 `announce@FreeBSD.org`
 
-除 FreeBSD-bugs 之外的所有列表，任何愿意的人都可自由加入。向 MajorDomo@FreeBSD.org 发送邮件，并在消息正文的某一行单独写上关键字 `help`。这会告诉你更多关于加入各种列表、访问归档等方面的信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，请给 majordomo 发邮件询问它们！
+除 FreeBSD-bugs 之外的所有列表，任何愿意的人都可自由加入。向 <MajorDomo@FreeBSD.org> 发送邮件，并在消息正文的某一行单独写上关键字 `help`。这会告诉你更多关于加入各种列表、访问归档等方面的信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，请给 majordomo 发邮件询问它们！
 
 ## 6. 致谢
 

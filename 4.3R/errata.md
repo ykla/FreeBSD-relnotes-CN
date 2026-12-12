@@ -7,7 +7,7 @@
 
 对此文件的任何更改也会自动通过电子邮件发送到：
 
-freebsd-current@FreeBSD.org
+<freebsd-current@FreeBSD.org>
 
 有关所有 FreeBSD 安全公告，请参阅：
 

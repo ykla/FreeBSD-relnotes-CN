@@ -198,6 +198,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - 板载 IDE 控制器
 
 [i386,ia64,amd64] [aac(4)](https://man.freebsd.org/cgi/man.cgi?query=aac&sektion=4&format=html) 驱动支持的控制器包括：
+
 - Adaptec AAC-364
 - Adaptec RAID 2045
 - Adaptec RAID 2405
@@ -284,6 +285,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - AOC-USAS-S8iR-LP
 
 [i386,pc98,amd64] [adv(4)](https://man.freebsd.org/cgi/man.cgi?query=adv&sektion=4&format=html) 驱动支持以下 SCSI 控制器：
+
 - AdvanSys ABP510/5150
 - AdvanSys ABP5140
 - AdvanSys ABP5142
@@ -313,6 +315,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - @Nifty FNECHARD IFC-USUP-TX (PC-98)
 
 [i386,pc98,amd64] [adw(4)](https://man.freebsd.org/cgi/man.cgi?query=adw&sektion=4&format=html) 驱动支持的 SCSI 控制器包括：
+
 - AdvanSys ABP940UW/ABP3940UW
 - AdvanSys ABP950UW
 - AdvanSys ABP970UW
@@ -320,6 +323,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - AdvanSys ABP3950U2W
 
 [i386] [aha(4)](https://man.freebsd.org/cgi/man.cgi?query=aha&sektion=4&format=html) 驱动支持以下 SCSI 主机适配器：
+
 - Adaptec AHA-154xB
 - Adaptec AHA-154xC
 - Adaptec AHA-154xCF
@@ -330,12 +334,14 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - Tekram SCSI controllers in 154x emulation mode
 
 [i386] [ahb(4)](https://man.freebsd.org/cgi/man.cgi?query=ahb&sektion=4&format=html) 驱动支持以下 SCSI 主机适配器：
+
 - Adaptec AHA-1740
 - Adaptec AHA-1742
 - Adaptec AHA-1740A
 - Adaptec AHA-1742A
 
 [ahc(4)](https://man.freebsd.org/cgi/man.cgi?query=ahc&sektion=4&format=html) 驱动支持以下 SCSI 主机适配器芯片和 SCSI 控制器卡：
+
 - Adaptec AIC7770 host adapter chip
 - Adaptec AIC7850 host adapter chip
 - Adaptec AIC7860 host adapter chip
@@ -389,6 +395,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - Many motherboards with on-board SCSI support
 
 [i386,sparc64,ia64,amd64] [ahd(4)](https://man.freebsd.org/cgi/man.cgi?query=ahd&sektion=4&format=html) 驱动支持以下设备：
+
 - Adaptec AIC7901 host adapter chip
 - Adaptec AIC7901A host adapter chip
 - Adaptec AIC7902 host adapter chip
@@ -397,6 +404,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - Many motherboards with on-board SCSI support
 
 [i386,pc98,amd64] [aic(4)](https://man.freebsd.org/cgi/man.cgi?query=aic&sektion=4&format=html) 驱动支持的适配器包括：
+
 - Adaptec AHA-1505 (ISA)
 - Adaptec AHA-1510A, AHA-1510B (ISA)
 - Adaptec AHA-1520A, AHA-1520B (ISA)
@@ -408,11 +416,13 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - NEC PC-9801-100 (PC98)
 
 [i386,pc98,amd64] [amd(4)](https://man.freebsd.org/cgi/man.cgi?query=amd&sektion=4&format=html) 驱动支持的控制器包括：
+
 - MELCO IFC-DP (PC-98)
 - Tekram DC390
 - Tekram DC390T
 
 [amr(4)](https://man.freebsd.org/cgi/man.cgi?query=amr&sektion=4&format=html) 驱动支持的控制器包括：
+
 - MegaRAID SATA 150-4
 - MegaRAID SATA 150-6
 - MegaRAID SATA 300-4X
@@ -461,6 +471,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - Intel RAID Controller SRCU42X
 
 [i386,amd64] [arcmsr(4)](https://man.freebsd.org/cgi/man.cgi?query=arcmsr&sektion=4&format=html) 驱动支持以下卡：
+
 - ARC-1110
 - ARC-1120
 - ARC-1130
@@ -483,6 +494,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - ARC-1280ML
 
 [i386] [asr(4)](https://man.freebsd.org/cgi/man.cgi?query=asr&sektion=4&format=html) 驱动当前支持的适配器包括：
+
 - Adaptec Zero-Channel SCSI RAID 2000S, 2005S, 2010S, 2015S
 - Adaptec SCSI RAID 2100S, 2110S
 - Adaptec ATA-100 RAID 2400A
@@ -501,6 +513,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - DEC KZPCC-AC (LVD 1-ch, 4MB or 16MB cache), DEC KZPCC-CE (LVD 3-ch, 64MB cache), DEC KZPCC-XC (LVD 1-ch, 16MB cache), DEC KZPCC-XE (LVD 3-ch, 64MB cache) -- rebadged SmartRAID V Millennium
 
 [i386,amd64] [bt(4)](https://man.freebsd.org/cgi/man.cgi?query=bt&sektion=4&format=html) 驱动支持以下 BusLogic MultiMaster“W”、“C”、“S”和“A”系列及兼容的 SCSI 主机适配器：
+
 - BusLogic BT-445C
 - BusLogic BT-445S
 - BusLogic BT-540CF
@@ -530,6 +543,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 真正是 BusLogic MultiMaster 克隆的 AMI FastDisk 主机适配器也由 [bt(4)](https://man.freebsd.org/cgi/man.cgi?query=bt&sektion=4&format=html) 驱动支持。
 
 [i386,ia64,amd64] [ciss(4)](https://man.freebsd.org/cgi/man.cgi?query=ciss&sektion=4&format=html) 驱动支持的控制器包括：
+
 - Compaq Smart Array 5300
 - Compaq Smart Array 532
 - Compaq Smart Array 5i
@@ -554,6 +568,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - HP Modular Smart Array 500 (MSA500)
 
 [pc98] [ct(4)](https://man.freebsd.org/cgi/man.cgi?query=ct&sektion=4&format=html) 驱动支持以下适配器：
+
 - ELECOM bus-master SCSI adapters
 - I-O DATA SC-98II
 - ICM IF-2660, IF-2766, IF-2766ET, IF-2767 and IF-2769
@@ -564,6 +579,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - TEXA HA-55BS2 and its later models
 
 [i386,ia64,amd64] [dpt(4)](https://man.freebsd.org/cgi/man.cgi?query=dpt&sektion=4&format=html) 驱动为以下 RAID 适配器提供支持：
+
 - DPT Smart Cache Plus
 - Smart Cache II (PM2?2?, PM2022 [EISA], PM2024/PM2124 [PCI]) (Gen2)
 - Smart RAID II (PM3?2?, PM3021, PM3222)
@@ -581,6 +597,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 对于 Qlogic PCI SCSI 主机适配器，应使用 isp(4) 驱动代替 esp(4) 驱动。
 
 [i386,amd64] [hptiop(4)](https://man.freebsd.org/cgi/man.cgi?query=hptiop&sektion=4&format=html) 驱动支持以下 SAS 和 SATA RAID 控制器：
+
 - HighPoint RocketRAID 4320
 - HighPoint RocketRAID 3220
 - HighPoint RocketRAID 3320
@@ -596,9 +613,11 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - HighPoint RocketRAID 3020
 
 [i386,amd64] [hptmv(4)](https://man.freebsd.org/cgi/man.cgi?query=hptmv&sektion=4&format=html) 驱动支持以下 ATA RAID 控制器：
+
 - HighPoint's RocketRAID 182x series
 
 [i386,amd64] [hptrr(4)](https://man.freebsd.org/cgi/man.cgi?query=hptrr&sektion=4&format=html) 驱动支持以下 RAID 控制器：
+
 - RocketRAID 172x series
 - RocketRAID 174x series
 - RocketRAID 2210
@@ -611,6 +630,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - RocketRAID 2522
 
 [i386] [ida(4)](https://man.freebsd.org/cgi/man.cgi?query=ida&sektion=4&format=html) 驱动支持以下控制器：
+
 - Compaq SMART Array 221
 - Compaq Integrated SMART Array Controller
 - Compaq SMART Array 4200
@@ -624,6 +644,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 - Compaq SMART Controller
 
 [i386,ia64,amd64] [iir(4)](https://man.freebsd.org/cgi/man.cgi?query=iir&sektion=4&format=html) 驱动支持的控制器包括：
+
 - Intel RAID Controller SRCMR
 - Intel Server RAID Controller U3-l (SRCU31a)
 - Intel Server RAID Controller U3-1L (SRCU31La)
@@ -636,6 +657,7 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者均与 PC-9801/9821 系列�
 SRCU31 和 SRCU31L 可通过 Intel 提供的固件更新进行升级。
 
 [i386,amd64] [ips(4)](https://man.freebsd.org/cgi/man.cgi?query=ips&sektion=4&format=html) 驱动支持的控制器包括：
+
 - IBM ServeRAID 3H
 - ServeRAID 4L/4M/4H
 - ServeRAID Series 5
@@ -643,6 +665,7 @@ SRCU31 和 SRCU31L 可通过 Intel 提供的固件更新进行升级。
 - ServeRAID 7t/7k/7M
 
 [isp(4)](https://man.freebsd.org/cgi/man.cgi?query=isp&sektion=4&format=html) 驱动支持的卡包括：
+
 - ISP1000
 - ISP1020
 - ISP1040
@@ -663,6 +686,7 @@ SRCU31 和 SRCU31L 可通过 Intel 提供的固件更新进行升级。
 - Qlogic 2432
 
 [i386,ia64,amd64] [mfi(4)](https://man.freebsd.org/cgi/man.cgi?query=mfi&sektion=4&format=html) 驱动支持以下硬件：
+
 - LSI MegaRAID SAS 8408E
 - LSI MegaRAID SAS 8480E
 - LSI MegaRAID SAS 1078
@@ -670,6 +694,7 @@ SRCU31 和 SRCU31L 可通过 Intel 提供的固件更新进行升级。
 - Dell PERC6
 
 [i386,ia64,amd64] [mlx(4)](https://man.freebsd.org/cgi/man.cgi?query=mlx&sektion=4&format=html) 驱动支持的控制器包括：
+
 - Mylex DAC960P
 - Mylex DAC960PD / DEC KZPSC (Fast Wide)
 - Mylex DAC960PDU
@@ -691,6 +716,7 @@ SRCU31 和 SRCU31L 可通过 Intel 提供的固件更新进行升级。
 > [amd64, i386] 支持从这些控制器引导。不支持 EISA 适配器。
 
 [i386,ia64,amd64] [mly(4)](https://man.freebsd.org/cgi/man.cgi?query=mly&sektion=4&format=html) 驱动支持的控制器包括：
+
 - Mylex AcceleRAID 160
 - Mylex AcceleRAID 170
 - Mylex AcceleRAID 352
@@ -700,6 +726,7 @@ SRCU31 和 SRCU31L 可通过 Intel 提供的固件更新进行升级。
 未列出的兼容 Mylex 控制器应该也能工作，但尚未验证。
 
 [mpt(4)](https://man.freebsd.org/cgi/man.cgi?query=mpt&sektion=4&format=html) 驱动支持以下控制器：
+
 - LSI Logic 53c1030, LSI Logic LSI2x320-X (Single and Dual Ultra320 SCSI)
 - LSI Logic AS1064, LSI Logic AS1068
 - LSI Logic FC909 (1Gb/s Fibre Channel)
@@ -710,6 +737,7 @@ SRCU31 和 SRCU31L 可通过 Intel 提供的固件更新进行升级。
 - LSI Logic FC949ES (Dual 4Gb/s Fibre Channel PCI-Express)
 
 [mpt(4)](https://man.freebsd.org/cgi/man.cgi?query=mpt&sektion=4&format=html) 驱动支持的 Ultra 320 SCSI 控制器芯片可见于许多系统的板载，包括：
+
 - Dell PowerEdge 1750 thru 2850
 - IBM eServer xSeries 335
 
@@ -722,6 +750,7 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 此驱动还支持光纤通道卡的目标模式。可通过 LSI Logic 固件实用工具设置核心的期望角色来启用此支持，该实用工具决定卡可以承担哪些角色——无需单独编译。
 
 [i386,pc98,amd64] [ncr(4)](https://man.freebsd.org/cgi/man.cgi?query=ncr&sektion=4&format=html) 驱动为以下 NCR/Symbios SCSI 控制器芯片提供支持：
+
 - 53C810
 - 53C810A
 - 53C815
@@ -737,10 +766,12 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 - 53C1510D
 
 已知支持以下附加板卡：
+
 - I-O DATA SC-98/PCI (PC-98)
 - I-O DATA SC-PCI (PC-98)
 
 [i386,pc98] [ncv(4)](https://man.freebsd.org/cgi/man.cgi?query=ncv&sektion=4&format=html) 驱动目前支持以下设备：
+
 - I-O DATA PCSC-DV
 - KME KXLC002 (TAXAN ICD-400PN, etc.), KXLC004, and UJDCD450
 - Macnica Miracle SCSI-II mPS110
@@ -751,12 +782,14 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 - RATOC REX-9530, REX-5572 (SCSI only)
 
 [i386,pc98] [nsp(4)](https://man.freebsd.org/cgi/man.cgi?query=nsp&sektion=4&format=html) 驱动支持的控制器包括：
+
 - Alpha-Data AD-PCS201
 - I-O DATA CBSC16
 
 [i386] [pst(4)](https://man.freebsd.org/cgi/man.cgi?query=pst&sektion=4&format=html) 驱动支持 Promise Supertrak SX6000 ATA 硬件 RAID 控制器。
 
 [i386,pc98] [stg(4)](https://man.freebsd.org/cgi/man.cgi?query=stg&sektion=4&format=html) 驱动支持的控制器包括：
+
 - Adaptec 2920/A
 - Future Domain SCSI2GO
 - Future Domain TMC-18XX/3260
@@ -768,6 +801,7 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 请注意，Adaptec 2920C 由 ahc(4) 驱动支持。
 
 [sym(4)](https://man.freebsd.org/cgi/man.cgi?query=sym&sektion=4&format=html) 驱动为以下 Symbios/LSI Logic PCI SCSI 控制器提供支持：
+
 - 53C810
 - 53C810A
 - 53C815
@@ -787,6 +821,7 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 - 53C1510D
 
 [sym(4)](https://man.freebsd.org/cgi/man.cgi?query=sym&sektion=4&format=html) 支持的 SCSI 控制器既可以嵌入主板，也可以位于以下附加板卡之一：
+
 - ASUS SC-200, SC-896
 - Data Technology DTC3130 (all variants)
 - DawiControl DC2976UW
@@ -810,6 +845,7 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 对于 Tekram DC-310/U 和 DC-390F/U/UW/U2B/U2W/U3W PCI SCSI 主机适配器，请使用 sym(4) 驱动。
 
 [i386,amd64] [twa(4)](https://man.freebsd.org/cgi/man.cgi?query=twa&sektion=4&format=html) 驱动支持以下 SATA RAID 控制器：
+
 - AMCC's 3ware 9500S-4LP
 - AMCC's 3ware 9500S-8
 - AMCC's 3ware 9500S-8MI
@@ -833,6 +869,7 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 - AMCC's 3ware 9650SE-24M8
 
 [i386,amd64] [twe(4)](https://man.freebsd.org/cgi/man.cgi?query=twe&sektion=4&format=html) 驱动支持以下 PATA/SATA RAID 控制器：
+
 - AMCC's 3ware 5000 series
 - AMCC's 3ware 6000 series
 - AMCC's 3ware 7000-2
@@ -876,12 +913,14 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 ### 3.2 以太网接口
 
 [ae(4)](https://man.freebsd.org/cgi/man.cgi?query=ae&sektion=4&format=html) 驱动支持 Attansic/Atheros L2 PCIe FastEthernet 控制器，已知支持以下硬件：
+
 - ASUS EeePC 701
 - ASUS EeePC 900
 
 其他硬件与此驱动可能有也可能没有兼容性。
 
 [age(4)](https://man.freebsd.org/cgi/man.cgi?query=age&sektion=4&format=html) 驱动为基于 Attansic/Atheros L1 千兆以太网控制器芯片的 LOM 提供支持，包括：
+
 - ASUS M2N8-VMX
 - ASUS M2V
 - ASUS M3A
@@ -901,11 +940,13 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 - ASUS G2S
 
 [ale(4)](https://man.freebsd.org/cgi/man.cgi?query=ale&sektion=4&format=html) 设备驱动为以下以太网控制器提供支持：
+
 - Atheros AR8113 PCI Express Fast Ethernet controller
 - Atheros AR8114 PCI Express Fast Ethernet controller
 - Atheros AR8121 PCI Express Gigabit Ethernet controller
 
 [i386,pc98,ia64,amd64,powerpc] [aue(4)](https://man.freebsd.org/cgi/man.cgi?query=aue&sektion=4&format=html) 驱动支持的适配器包括：
+
 - Abocom UFE1000, DSB650TX_NA
 - Accton USB320-EC, SpeedStream
 - ADMtek AN986, AN8511
@@ -930,6 +971,7 @@ SAS 控制器芯片也出现在许多新的基于 AMD/Opteron 的系统上，如
 [i386,pc98,amd64,powerpc] [axe(4)](https://man.freebsd.org/cgi/man.cgi?query=axe&sektion=4&format=html) 驱动支持基于 ASIX Electronics AX88172/AX88178/AX88772 的 USB 以太网适配器，包括：
 
 AX88172：
+
 - AboCom UF200
 - Acer Communications EP1427X2
 - ATen UC210T
@@ -946,15 +988,18 @@ AX88172：
 - System TALKS Inc. SGC-X2UL
 
 AX88178：
+
 - Belkin F5D5055
 - Planex Communications GU1000T
 - Sitecom Europe LN-028
 
 AX88772：
+
 - Cisco-Linksys USB200Mv2
 - D-Link DUBE100B1
 
 [i386,amd64] [bce(4)](https://man.freebsd.org/cgi/man.cgi?query=bce&sektion=4&format=html) 驱动为基于 Broadcom NetXtreme II 系列千兆以太网控制器的各种网卡提供支持，包括以下：
+
 - Broadcom NetXtreme II BCM5706 1000Base-SX
 - Broadcom NetXtreme II BCM5706 1000Base-T
 - Broadcom NetXtreme II BCM5708 1000Base-SX
@@ -982,6 +1027,7 @@ AX88772：
 [amd64, i386] 基于 Broadcom BCM4401 的快速以太网适配器（[bfe(4)](https://man.freebsd.org/cgi/man.cgi?query=bfe&sektion=4&format=html) 驱动）
 
 [i386,pc98,sparc64,ia64,amd64] [bge(4)](https://man.freebsd.org/cgi/man.cgi?query=bge&sektion=4&format=html) 驱动为基于 Broadcom BCM570x 系列千兆以太网控制器芯片的各种网卡提供支持，包括以下：
+
 - 3Com 3c996-SX (1000baseSX)
 - 3Com 3c996-T (10/100/1000baseTX)
 - Dell PowerEdge 1750 integrated BCM5704C NIC (10/100/1000baseTX)
@@ -1000,16 +1046,19 @@ AX88772：
 - SysKonnect SK-9D41 (1000baseSX)
 
 [cas(4)](https://man.freebsd.org/cgi/man.cgi?query=cas&sektion=4&format=html) 驱动支持的芯片有：
+
 - National Semiconductor DP83065 Saturn Gigabit Ethernet
 - Sun Cassini Gigabit Ethernet
 - Sun Cassini+ Gigabit Ethernet
 
 目前已知以下附加卡可与 [cas(4)](https://man.freebsd.org/cgi/man.cgi?query=cas&sektion=4&format=html) 驱动配合工作：
+
 - Sun GigaSwift Ethernet 1.0 UTP (Cassini) (part no. 501-5902)
 - Sun GigaSwift Ethernet UTP (GCS) (part no. 501-6719)
 - Sun Quad GigaSwift Ethernet UTP (QGE) (part no. 501-6522)
 
 [i386,pc98,ia64,amd64,powerpc] [cdce(4)](https://man.freebsd.org/cgi/man.cgi?query=cdce&sektion=4&format=html) 驱动支持以下设备：
+
 - Prolific PL-2501 Host-to-Host Bridge Controller
 - Sharp Zaurus PDA
 - Terayon TJ-715 DOCSIS Cable Modem
@@ -1017,17 +1066,20 @@ AX88772：
 [amd64, i386] 基于 Crystal Semiconductor CS89x0 的网卡（[cs(4)](https://man.freebsd.org/cgi/man.cgi?query=cs&sektion=4&format=html) 驱动）
 
 [i386,pc98,ia64,amd64,powerpc] [cue(4)](https://man.freebsd.org/cgi/man.cgi?query=cue&sektion=4&format=html) 驱动支持基于 CATC USB-EL1210A 的 USB 以太网适配器，包括：
+
 - Belkin F5U011/F5U111
 - CATC Netmate
 - CATC Netmate II
 - SmartBridges SmartLink
 
 [i386,amd64] [cxgb(4)](https://man.freebsd.org/cgi/man.cgi?query=cxgb&sektion=4&format=html) 驱动支持基于 T3 和 T3B 芯片组的 10 千兆和 1 千兆以太网适配器：
+
 - Chelsio 10GBase-CX4
 - Chelsio 10GBase-LR
 - Chelsio 10GBase-SR
 
 [dc(4)](https://man.freebsd.org/cgi/man.cgi?query=dc&sektion=4&format=html) 驱动为以下芯片组提供支持：
+
 - DEC/Intel 21143
 - ADMtek AL981 Comet, AN985 Centaur, ADM9511 Centaur II and ADM9513 Centaur II
 - ASIX Electronics AX88140A and AX88141
@@ -1039,6 +1091,7 @@ AX88772：
 - Xircom X3201 (cardbus only)
 
 以下网卡目前已知可与 [dc(4)](https://man.freebsd.org/cgi/man.cgi?query=dc&sektion=4&format=html) 驱动配合工作：
+
 - 3Com OfficeConnect 10/100B (ADMtek AN985 Centaur-P)
 - Abocom FE2500
 - Accton EN1217 (98715A)
@@ -1079,6 +1132,7 @@ AX88772：
 - Xircom Cardbus Ethernet II 10/100
 
 [i386,pc98,ia64,amd64] [de(4)](https://man.freebsd.org/cgi/man.cgi?query=de&sektion=4&format=html) 驱动支持的适配器包括：
+
 - Adaptec ANA-6944/TX
 - Cogent EM100FX and EM440TX
 - Corega FastEther PCI-TX
@@ -1090,6 +1144,7 @@ AX88772：
 - ZNYX ZX3xx
 
 [i386,pc98] [ed(4)](https://man.freebsd.org/cgi/man.cgi?query=ed&sektion=4&format=html) 驱动支持以下以太网卡：
+
 - 3Com 3c503 Etherlink II
 - AR-P500 Ethernet
 - Accton EN1644 (old model), EN1646 (old model), EN2203 (old model) (110pin) (flags 0xd00000)
@@ -1182,9 +1237,11 @@ AX88772：
 支持 C-Bus、ISA、PCI 和 PC Card 设备。
 
 [ed(4)](https://man.freebsd.org/cgi/man.cgi?query=ed&sektion=4&format=html) 驱动不支持以下以太网卡：
+
 - Mitsubishi LAN Adapter B8895
 
 [em(4)](https://man.freebsd.org/cgi/man.cgi?query=em&sektion=4&format=html) 驱动支持基于 Intel 82540、82541ER、82541PI、82542、82543、82544、82545、82546、82546EB、82546GB、82547、82571、82572、82573 和 82574 控制器芯片的千兆以太网适配器：
+
 - Intel PRO/1000 CT Network Connection (82547)
 - Intel PRO/1000 F Server Adapter (82543)
 - Intel PRO/1000 Gigabit Server Adapter (82542)
@@ -1210,6 +1267,7 @@ AX88772：
 - Intel PRO/1000 XT Server Adapter (82544)
 
 [i386,pc98,amd64] [ep(4)](https://man.freebsd.org/cgi/man.cgi?query=ep&sektion=4&format=html) 驱动支持基于 3Com 3C5x9 Etherlink III Parallel Tasking 芯片组的以太网适配器，包括：
+
 - 3Com 3C1 CF
 - 3Com 3C509-TP, 3C509-BNC, 3C509-Combo, 3C509-TPO, 3C509-TPC ISA
 - 3Com 3C509B-TP, 3C509B-BNC, 3C509B-Combo, 3C509B-TPO, 3C509B-TPC ISA
@@ -1226,6 +1284,7 @@ AX88772：
 - Farallon EtherWave and EtherMac PC Card (P/n 595/895 with BLUE arrow)
 
 [i386,amd64] [ex(4)](https://man.freebsd.org/cgi/man.cgi?query=ex&sektion=4&format=html) 驱动支持以下以太网适配器：
+
 - Intel EtherExpress Pro/10 ISA
 - Intel EtherExpress Pro/10+ ISA
 - Olicom OC2220 Ethernet PC Card
@@ -1234,6 +1293,7 @@ AX88772：
 - Silicom EtherSerial LAN PC Card
 
 [i386,pc98,amd64] [fe(4)](https://man.freebsd.org/cgi/man.cgi?query=fe&sektion=4&format=html) 驱动支持的控制器和卡包括：
+
 - Allied Telesis RE1000, RE1000Plus, ME1500 (110-pin)
 - CONTEC C-NET(98)P2, C-NET (9N)E (110-pin), C-NET(9N)C (ExtCard)
 - CONTEC C-NET(PC)C PC Card Ethernet
@@ -1252,6 +1312,7 @@ AX88772：
 - Ungermann-Bass Access/PC N98C+(PC85152, PC85142), Access/NOTE N98(PC86132) (110-pin)
 
 [fxp(4)](https://man.freebsd.org/cgi/man.cgi?query=fxp&sektion=4&format=html) 驱动支持的适配器包括：
+
 - Intel EtherExpress PRO/10
 - Intel InBusiness 10/100
 - Intel PRO/100B / EtherExpressPRO/100 B PCI Adapter
@@ -1266,17 +1327,20 @@ AX88772：
 - Many on-board network interfaces on Intel motherboards
 
 [gem(4)](https://man.freebsd.org/cgi/man.cgi?query=gem&sektion=4&format=html) 驱动支持的芯片包括：
+
 - Apple GMAC
 - Sun ERI 10/100 Mbps Ethernet
 - Sun GEM Gigabit Ethernet
 
 目前已知以下附加卡可与 [gem(4)](https://man.freebsd.org/cgi/man.cgi?query=gem&sektion=4&format=html) 驱动配合工作：
+
 - Sun Gigabit Ethernet PCI 2.0/3.0 (GBE/P) (part no. 501-4373)
 - Sun Gigabit Ethernet SBus 2.0/3.0 (GBE/S) (part no. 501-4375)
 
 [hme(4)](https://man.freebsd.org/cgi/man.cgi?query=hme&sektion=4&format=html) 驱动支持许多 Sun UltraSPARC 工作站和服务器型号的板载以太网接口。
 
 [hme(4)](https://man.freebsd.org/cgi/man.cgi?query=hme&sektion=4&format=html) 驱动支持的卡包括：
+
 - Sun PCI SunSwift Adapter
 - Sun SBus SunSwift Adapter “( hme” and “SUNW,hme”)
 - Sun PCI Sun100BaseT Adapter 2.0
@@ -1285,6 +1349,7 @@ AX88772：
 - Sun SBus Quad FastEthernet Controller
 
 [i386] [ie(4)](https://man.freebsd.org/cgi/man.cgi?query=ie&sektion=4&format=html) 驱动支持以下基于 Intel i82586 芯片的 8 位和 16 位 ISA 以太网卡：
+
 - 3COM 3C507
 - AT&T EN100
 - AT&T Starlan 10
@@ -1293,24 +1358,29 @@ AX88772：
 - RACAL Interlan NI5210
 
 [igb(4)](https://man.freebsd.org/cgi/man.cgi?query=igb&sektion=4&format=html) 驱动支持基于 Intel 82575 和 82576 控制器芯片的千兆以太网适配器：
+
 - Intel Gigabit ET Dual Port Server Adapter (82576)
 - Intel Gigabit VT Quad Port Server Adapter (82575)
 
 [i386,amd64] [ixgb(4)](https://man.freebsd.org/cgi/man.cgi?query=ixgb&sektion=4&format=html) 驱动支持以下卡：
+
 - Intel PRO/10GbE LR Server Adapter
 - Intel PRO/10GbE SR Server Adapter
 
 [ixgbe(4)](https://man.freebsd.org/cgi/man.cgi?query=ixgbe&sektion=4&format=html) 驱动支持以下卡：
+
 - Intel(R) 10 Gigabit XF SR/AF Dual Port Server Adapter
 - Intel(R) 10 Gigabit XF SR/LR Server Adapter
 - Intel(R) 82598EB 10 Gigabit AF Network Connection
 - Intel(R) 82598EB 10 Gigabit AT CX4 Network Connection
 
 [jme(4)](https://man.freebsd.org/cgi/man.cgi?query=jme&sektion=4&format=html) 设备驱动为以下以太网控制器提供支持：
+
 - JMicron JMC250 PCI Express Gigabit Ethernet controller
 - JMicron JMC260 PCI Express Fast Ethernet controller
 
 [i386,pc98,ia64,amd64,powerpc] [kue(4)](https://man.freebsd.org/cgi/man.cgi?query=kue&sektion=4&format=html) 驱动支持基于 Kawasaki LSI KL5KLUSB101B 的 USB 以太网适配器，包括：
+
 - 3Com 3c19250
 - 3Com 3c460 HomeConnect Ethernet USB Adapter
 - ADS Technologies USB-10BT
@@ -1329,10 +1399,12 @@ AX88772：
 - SMC 2102USB, 2104USB
 
 [i386,pc98,amd64] [lge(4)](https://man.freebsd.org/cgi/man.cgi?query=lge&sektion=4&format=html) 驱动支持的适配器包括：
+
 - SMC TigerCard 1000 (SMC9462SX)
 - D-Link DGE-500SX
 
 [i386,amd64] [msk(4)](https://man.freebsd.org/cgi/man.cgi?query=msk&sektion=4&format=html) 驱动为基于 Marvell/SysKonnect Yukon II 千兆以太网控制器芯片的各种网卡提供支持，包括：
+
 - D-Link 550SX Gigabit Ethernet
 - D-Link 560T Gigabit Ethernet
 - Marvell Yukon 88E8021CU Gigabit Ethernet
@@ -1363,16 +1435,19 @@ AX88772：
 - SysKonnect SK-9Exx Gigabit Ethernet
 
 [i386,amd64] [mxge(4)](https://man.freebsd.org/cgi/man.cgi?query=mxge&sektion=4&format=html) 驱动支持基于 Myricom LANai Z8E 芯片的 10 千兆以太网适配器：
+
 - Myricom 10GBase-CX4 (10G-PCIE-8A-C, 10G-PCIE-8AL-C)
 - Myricom 10GBase-R (10G-PCIE-8A-R, 10G-PCIE-8AL-R)
 - Myricom 10G XAUI over ribbon fiber (10G-PCIE-8A-Q, 10G-PCIE-8AL-Q)
 
 [i386,pc98] [my(4)](https://man.freebsd.org/cgi/man.cgi?query=my&sektion=4&format=html) 驱动为基于 Myson 芯片组的各种网卡提供支持。支持的型号包括：
+
 - Myson MTD800 PCI Fast Ethernet chip
 - Myson MTD803 PCI Fast Ethernet chip
 - Myson MTD89X PCI Gigabit Ethernet chip
 
 [i386,amd64] [nfe(4)](https://man.freebsd.org/cgi/man.cgi?query=nfe&sektion=4&format=html) 驱动支持以下 NVIDIA MCP 板载适配器：
+
 - NVIDIA nForce MCP Networking Adapter
 - NVIDIA nForce MCP04 Networking Adapter
 - NVIDIA nForce 430 MCP12 Networking Adapter
@@ -1395,6 +1470,7 @@ AX88772：
 - NVIDIA nForce4 CK804 MCP9 Networking Adapter
 
 [nge(4)](https://man.freebsd.org/cgi/man.cgi?query=nge&sektion=4&format=html) 驱动支持基于 National Semiconductor DP83820 和 DP83821 的千兆以太网适配器，包括：
+
 - Addtron AEG320T
 - Ark PC SOHO-GA2500T (32-bit PCI) and SOHO-GA2000T (64-bit PCI)
 - Asante FriendlyNet GigaNIX 1000TA and 1000TPC
@@ -1407,6 +1483,7 @@ AX88772：
 - Trendware TEG-PCITX (32-bit PCI) and TEG-PCITX2 (64-bit PCI)
 
 [i386,amd64] [nve(4)](https://man.freebsd.org/cgi/man.cgi?query=nve&sektion=4&format=html) 驱动支持具有以下芯片组的主板的 NVIDIA MCP 板载适配器：
+
 - nForce
 - nForce2
 - nForce3
@@ -1415,6 +1492,7 @@ AX88772：
 [i386,amd64] [nxge(4)](https://man.freebsd.org/cgi/man.cgi?query=nxge&sektion=4&format=html) 驱动支持 [http://www.neterion.com/how/pricing.html](http://www.neterion.com/how/pricing.html) 中列出的 Neterion Xframe 10 千兆以太网适配器。
 
 [i386,pc98,ia64,amd64] [pcn(4)](https://man.freebsd.org/cgi/man.cgi?query=pcn&sektion=4&format=html) 驱动支持基于 AMD PCnet/FAST、PCnet/FAST+、PCnet/FAST III、PCnet/PRO 和 PCnet/Home 快速以太网芯片的适配器和嵌入式控制器：
+
 - AMD Am79C971 PCnet-FAST
 - AMD Am79C972 PCnet-FAST+
 - AMD Am79C973/Am79C975 PCnet-FAST III
@@ -1423,6 +1501,7 @@ AX88772：
 - Allied-Telesis LA-PCI
 
 [re(4)](https://man.freebsd.org/cgi/man.cgi?query=re&sektion=4&format=html) 驱动支持基于 RealTek RTL8139C+、RTL8169、RTL816xS、RTL811xS 和 RTL8101E 的快速以太网和千兆以太网适配器，包括：
+
 - Alloy Computer Products EtherGOLD 1439E 10/100 (8139C+)
 - Compaq Evo N1015v Integrated Ethernet (8139C+)
 - Corega CG-LAPCIGT Gigabit Ethernet (8169S)
@@ -1435,6 +1514,7 @@ AX88772：
 - Xterasys XN-152 10/100/1000 NIC (8169)
 
 [rl(4)](https://man.freebsd.org/cgi/man.cgi?query=rl&sektion=4&format=html) 驱动支持的适配器包括：
+
 - Accton “Cheetah” EN1207D (MPX 5030/5038; RealTek 8139 clone)
 - Allied Telesyn AT2550
 - Allied Telesyn AT2500TX
@@ -1468,12 +1548,14 @@ AX88772：
 - SOHO (PRAGMATIC) UE-1211C
 
 [i386,pc98,amd64] [rue(4)](https://man.freebsd.org/cgi/man.cgi?query=rue&sektion=4&format=html) 驱动支持基于 RealTek RTL8150 的 USB 以太网适配器，包括：
+
 - Buffalo (Melco Inc.) LUA-KTX
 - Green House GH-USB100B
 - LinkSys USB100M
 - Billionton 10/100 FastEthernet USBKR2
 
 [sf(4)](https://man.freebsd.org/cgi/man.cgi?query=sf&sektion=4&format=html) 驱动支持的适配器包括：
+
 - ANA-62011 64-bit single port 10/100baseTX adapter
 - ANA-62022 64-bit dual port 10/100baseTX adapter
 - ANA-62044 64-bit quad port 10/100baseTX adapter
@@ -1481,6 +1563,7 @@ AX88772：
 - ANA-62020 64-bit single port 100baseFX adapter
 
 [i386,pc98,ia64,amd64] [sis(4)](https://man.freebsd.org/cgi/man.cgi?query=sis&sektion=4&format=html) 驱动支持基于 Silicon Integrated Systems SiS 900 和 SiS 7016 的快速以太网适配器和嵌入式控制器，以及基于 National Semiconductor DP83815（MacPhyter）和 DP83816 芯片的快速以太网适配器。支持的适配器包括：
+
 - @Nifty FNECHARD IFC USUP-TX
 - MELCO LGY-PCI-TXC
 - Netgear FA311-TX (DP83815)
@@ -1489,6 +1572,7 @@ AX88772：
 - Soekris Engineering net45xx, net48xx, lan1621, and lan1641
 
 [i386,sparc64,pc98,amd64] [sk(4)](https://man.freebsd.org/cgi/man.cgi?query=sk&sektion=4&format=html) 驱动支持的适配器包括：
+
 - 3Com 3C940 single port, 1000baseT adapter
 - 3Com 3C2000-T single port, 1000baseT adapter
 - Belkin F5D5005 single port, 1000baseT adapter
@@ -1504,6 +1588,7 @@ AX88772：
 - SMC 9452TX single port, 1000baseT adapter
 
 [i386,amd64] [sn(4)](https://man.freebsd.org/cgi/man.cgi?query=sn&sektion=4&format=html) 驱动支持基于 SMC91Cxx 的 ISA 和 PCMCIA 卡，包括：
+
 - 3Com Megahertz X-Jack Ethernet PC Card XJ10BT, XJ10BC
 - 3Com Megahertz XJEM and CCEM series: CCEM3288C, CCEM3288T, CCEM3336, CEM3336C, CCEM3336T, XJEM1144C, XJEM1144T, XJEM3288C, XJEM3288T, XJEM3336
 - Farallon EtherMac PC Card 595a
@@ -1521,6 +1606,7 @@ AX88772：
 Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 895 卡。这些卡的正面带有蓝色箭头和 3Com 标志。正面带有红色箭头的 Farallon 595a 卡也称为 EtherWave 和 EtherMac，它们由 [sn(4)](https://man.freebsd.org/cgi/man.cgi?query=sn&sektion=4&format=html) 驱动支持。
 
 [pc98] [snc(4)](https://man.freebsd.org/cgi/man.cgi?query=snc&sektion=4&format=html) 驱动支持以下卡：
+
 - National Semiconductor DP83934AVQB
 - NEC PC-9801-83
 - NEC PC-9801-84
@@ -1534,11 +1620,13 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 [snc(4)](https://man.freebsd.org/cgi/man.cgi?query=snc&sektion=4&format=html) 驱动还包含对 National Semiconductor NS46C46（64 * 16 位微波串行 EEPROM）的支持。
 
 [i386,pc98,amd64] [ste(4)](https://man.freebsd.org/cgi/man.cgi?query=ste&sektion=4&format=html) 驱动支持基于 Sundance Technologies ST201 的快速以太网适配器和嵌入式控制器，包括：
+
 - D-Link DFE-530TXS
 - D-Link DFE-550TX
 - D-Link DFE-580TX
 
 [i386,amd64,sparc64] [stge(4)](https://man.freebsd.org/cgi/man.cgi?query=stge&sektion=4&format=html) 驱动为基于 Sundance/Tamarack TC9021 千兆以太网控制器芯片的各种网卡提供支持，包括：
+
 - Antares Microsystems Gigabit Ethernet
 - ASUS NX1101 Gigabit Ethernet
 - D-Link DL-4000 Gigabit Ethernet
@@ -1549,6 +1637,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - Tamarack TC9021 Gigabit Ethernet
 
 [i386,pc98,amd64,sparc64] [ti(4)](https://man.freebsd.org/cgi/man.cgi?query=ti&sektion=4&format=html) 驱动支持基于 Alteon Tigon I 和 II 芯片的千兆以太网适配器。ti(4) 驱动已用以下适配器测试过：
+
 - 3Com 3c985-SX Gigabit Ethernet adapter (Tigon 1)
 - 3Com 3c985B-SX Gigabit Ethernet adapter (Tigon 2)
 - Alteon AceNIC V Gigabit Ethernet adapter (1000baseSX)
@@ -1558,6 +1647,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - Netgear GA620T Gigabit Ethernet adapter (1000baseT)
 
 以下适配器也应受支持，但尚未测试：
+
 - Asante GigaNIX1000T Gigabit Ethernet adapter
 - Asante PCI 1000BASE-SX Gigabit Ethernet adapter
 - Farallon PN9000SX Gigabit Ethernet adapter
@@ -1565,12 +1655,14 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - Silicon Graphics PCI Gigabit Ethernet adapter
 
 [i386,pc98,amd64] [tl(4)](https://man.freebsd.org/cgi/man.cgi?query=tl&sektion=4&format=html) 驱动支持基于 Texas Instruments ThunderLAN 的以太网和快速以太网适配器，包括大量 Compaq PCI 以太网适配器。此外还支持：
+
 - Olicom OC-2135/2138 10/100 TX UTP adapter
 - Olicom OC-2325/OC-2326 10/100 TX UTP adapter
 - Racore 8148 10baseT/100baseTX/100baseFX adapter
 - Racore 8165 10/100baseTX adapter
 
 [tl(4)](https://man.freebsd.org/cgi/man.cgi?query=tl&sektion=4&format=html) 驱动还支持各种 Compaq Prosignia 服务器和 Compaq Deskpro 台式机的内置以太网适配器，包括：
+
 - Compaq Netelligent 10
 - Compaq Netelligent 10 T PCI UTP/Coax
 - Compaq Netelligent 10/100
@@ -1585,6 +1677,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 [amd64, i386, pc98] 基于 SMC 83c17x（EPIC）的以太网卡（[tx(4)](https://man.freebsd.org/cgi/man.cgi?query=tx&sektion=4&format=html) 驱动）
 
 [txp(4)](https://man.freebsd.org/cgi/man.cgi?query=txp&sektion=4&format=html) 驱动支持以下卡：
+
 - 3Com 3CR990-TX-95
 - 3Com 3CR990-TX-97
 - 3Com 3cR990B-TXM
@@ -1593,30 +1686,36 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - 3Com 3cR990B-SRV
 
 [i386,pc98,amd64] [udav(4)](https://man.freebsd.org/cgi/man.cgi?query=udav&sektion=4&format=html) 驱动支持以下适配器：
+
 - Corega FEther USB-TXC
 - ShanTou ST268 USB NIC
 
 [i386,pc98,amd64] [vge(4)](https://man.freebsd.org/cgi/man.cgi?query=vge&sektion=4&format=html) 驱动支持基于 VIA Networking VT3119 和 VT6122 的千兆以太网适配器，包括：
+
 - VIA Networking LAN-on-motherboard Gigabit Ethernet
 - ZyXEL GN650-T 64-bit PCI Gigabit Ethernet NIC (ZX1701)
 - ZyXEL GN670-T 32-bit PCI Gigabit Ethernet NIC (ZX1702)
 
 [vr(4)](https://man.freebsd.org/cgi/man.cgi?query=vr&sektion=4&format=html) 驱动支持基于 VIA Technologies Rhine I、Rhine II 和 Rhine III 的快速以太网适配器，包括：
+
 - AOpen/Acer ALN-320
 - D-Link DFE530-TX
 - Hawking Technologies PN102TX
 - Soekris Engineering net5501
 
 [i386,pc98,ia64,amd64] [vx(4)](https://man.freebsd.org/cgi/man.cgi?query=vx&sektion=4&format=html) 驱动支持以下卡：
+
 - 3Com 3c590 EtherLink III PCI
 - 3Com 3c592 EtherLink III EISA
 - 3Com 3c595 Fast EtherLink III PCI in 10 Mbps mode
 - 3Com 3c597 Fast EtherLink III EISA in 10 Mbps mode
 
 [i386,pc98,amd64] [wb(4)](https://man.freebsd.org/cgi/man.cgi?query=wb&sektion=4&format=html) 驱动支持基于 Winbond W89C840F 的快速以太网适配器和嵌入式控制器，包括：
+
 - Trendware TE100-PCIE
 
 [i386,amd64] [xe(4)](https://man.freebsd.org/cgi/man.cgi?query=xe&sektion=4&format=html) 驱动支持以下卡：
+
 - Xircom CreditCard Ethernet (PS-CE2-10)
 - Xircom CreditCard Ethernet + Modem 28 (PS-CEM-28)
 - Xircom CreditCard Ethernet + Modem 33 (CEM33)
@@ -1634,6 +1733,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 使用相同硬件的其他类似设备也可能受支持。
 
 [xl(4)](https://man.freebsd.org/cgi/man.cgi?query=xl&sektion=4&format=html) 驱动支持以下硬件：
+
 - 3Com 3c900-TPO
 - 3Com 3c900-COMBO
 - 3Com 3c905-TX
@@ -1683,6 +1783,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 受支持的卡列表可在 <http://customerproducts.atheros.com/customerproducts/default.asp> 找到。
 
 [bwi(4)](https://man.freebsd.org/cgi/man.cgi?query=bwi&sektion=4&format=html) 驱动支持基于 Broadcom BCM43xx 的无线设备，包括：
+
 - Apple Airport Extreme
 - Apple Airport Extreme
 - ASUS WL-138g
@@ -1706,6 +1807,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 [i386, amd64] Marvell Libertas IEEE 802.11b/g PCI 网络适配器（[malo(4)](https://man.freebsd.org/cgi/man.cgi?query=malo&sektion=4&format=html) 驱动）
 
 [i386,amd64] [ral(4)](https://man.freebsd.org/cgi/man.cgi?query=ral&sektion=4&format=html) 驱动支持基于 Ralink Technology RT2500、RT2501 和 RT2600 芯片组的 PCI/CardBus 无线适配器，包括：
+
 - A-Link WL54H
 - A-Link WL54PC
 - AirLink101 AWLC5025
@@ -1795,6 +1897,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 最新列表可在 <http://damien.bergamini.free.fr/ral/list.html> 找到。
 
 [i386,amd64] [rum(4)](https://man.freebsd.org/cgi/man.cgi?query=rum&sektion=4&format=html) 驱动支持基于 Ralink RT2501USB 和 RT2601USB 芯片组的 USB 2.0 无线适配器，包括：
+
 - 3Com Aolynk WUB320g
 - Abocom WUG2700
 - Airlink101 AWLL5025
@@ -1832,6 +1935,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - TP-LINK TL-WN321G
 
 [uath(4)](https://man.freebsd.org/cgi/man.cgi?query=uath&sektion=4&format=html) 驱动应可与以下适配器配合工作：
+
 - Li Compex WLU108AG
 - Li Compex WLU108G
 - Li D-Link DWL-G132
@@ -1855,6 +1959,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 最新列表可在 <http://customerproducts.atheros.com/customerproducts/default.asp> 找到。
 
 [upgt(4)](https://man.freebsd.org/cgi/man.cgi?query=upgt&sektion=4&format=html) 驱动支持基于 GW3887 芯片组的 USB 2.0 Conexant/Intersil PrismGT 系列无线适配器，其中包括：
+
 - Belkin F5D7050 (version 1000)
 - Cohiba Proto Board
 - D-Link DWL-G120 Cohiba
@@ -1867,6 +1972,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - Spinnaker Proto Board
 
 [i386,amd64] [ural(4)](https://man.freebsd.org/cgi/man.cgi?query=ural&sektion=4&format=html) 驱动支持基于 Ralink Technology RT2500USB 芯片组的 USB 2.0 无线适配器，包括：
+
 - AMIT WL532U
 - ASUS WL-167g
 - Belkin F5D7050 v2000
@@ -1898,6 +2004,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 最新列表可在 <http://ralink.rapla.net/> 找到。
 
 [urtw(4)](https://man.freebsd.org/cgi/man.cgi?query=urtw&sektion=4&format=html) 驱动支持基于 Realtek RTL8187B/L 的无线网络设备，包括：
+
 - Netgear WG111v2
 - Safehome WLG-1500SMA5
 - Shuttle XPC Accessory PN20
@@ -1909,6 +2016,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 [i386, amd64] Intel PRO/Wireless 3945ABG MiniPCI 网络适配器（[wpi(4)](https://man.freebsd.org/cgi/man.cgi?query=wpi&sektion=4&format=html) 驱动）
 
 [i386,amd64] 已知 [zyd(4)](https://man.freebsd.org/cgi/man.cgi?query=zyd&sektion=4&format=html) 驱动支持以下设备：
+
 - 3COM 3CRUSB10075
 - Acer WLAN-G-US1
 - Airlink+ AWLL3025
@@ -1956,10 +2064,12 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 ### 3.6 其他网络设备
 
 [i386,pc98] [ce(4)](https://man.freebsd.org/cgi/man.cgi?query=ce&sektion=4&format=html) 驱动支持以下型号的 Tau-PCI/32 WAN 适配器：
+
 - Cronyx Tau-PCI/32
 - Cronyx Tau-PCI/32-Lite
 
 [i386] [cx(4)](https://man.freebsd.org/cgi/man.cgi?query=cx&sektion=4&format=html) 驱动支持以下卡：
+
 - Cronyx Sigma-22, Sigma-24
 - Cronyx Sigma-100
 - Cronyx Sigma-400, Sigma-401, Sigma-404, Sigma-410, Sigma-440
@@ -1968,6 +2078,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - Cronyx Sigma-800, Sigma-801, Sigma-810, Sigma-840
 
 [i386,pc98] [cp(4)](https://man.freebsd.org/cgi/man.cgi?query=cp&sektion=4&format=html) 驱动支持以下型号的 Tau-PCI WAN 适配器：
+
 - Cronyx Tau-PCI
 - Cronyx Tau-PCI/R
 - Cronyx Tau-PCI-L
@@ -1981,12 +2092,14 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - Cronyx Tau-PCI-STS1
 
 [i386] [ctau(4)](https://man.freebsd.org/cgi/man.cgi?query=ctau&sektion=4&format=html) 驱动支持以下卡：
+
 - Cronyx Tau (RS-232/V.35)
 - Cronyx Tau/R (RS-530/RS-449)
 - Cronyx Tau/E1 (fractional E1)
 - Cronyx Tau/G703 (unframed E1)
 
 [i386] [cm(4)](https://man.freebsd.org/cgi/man.cgi?query=cm&sektion=4&format=html) 驱动支持以下卡型号：
+
 - SMC90c26
 - SMC90c56
 - SMC90c66 in '56 compatibility mode.
@@ -2002,8 +2115,8 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 [i386] AVM
 
 - A1
-- B1 ISA（已用 V2.0 测试）
-- B1 PCI（已用 V4.0 测试）
+- B1 ISA (tested with V2.0)
+- B1 PCI (tested with V4.0)
 - Fritz!Card classic
 - Fritz!Card PnP
 - Fritz!Card PCI
@@ -2044,7 +2157,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - S0/16
 - S0/16.3
 - S0/16.3 PnP
-- 16.3c ISA PnP（实验性）
+- 16.3c ISA PnP (experimental)
 - Teles PCI-TJ
 
 [i386] Traverse Technologies NETjet-S PCI
@@ -2069,8 +2182,8 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 
 [amd64, i386] 使用共享 IRQ 的 AST 4 端口串行卡
 
-- 使用共享 IRQ 的 ARNET 8 端口串行卡
-- ARNET（现为 Digiboard）Sync 570/i 高速串行
+- ARNET 8 port serial card using shared IRQ
+- ARNET (now Digiboard) Sync 570/i high-speed serial
 
 [i386] Boca 多端口串行卡
 
@@ -2088,6 +2201,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 [i386] DigiBoard 智能串行卡（digi 驱动）
 
 [amd64, i386, ia64] 基于 PCI 的多端口串行板（[puc(4)](https://man.freebsd.org/cgi/man.cgi?query=puc&sektion=4&format=html) 驱动）
+
 - [amd64, i386] Actiontech 56K PCI
 - [amd64, i386] Avlab Technology, PCI IO 2S and PCI IO 4S
 - [amd64, i386] Comtrol RocketPort 550
@@ -2117,10 +2231,14 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 [i386, amd64] 支持 Specialix SI/XIO/SX 多端口串行卡，包括较旧的 SIHOST2.x 和“增强型”（基于 transputer，又称 JET）主机卡（ISA、EISA 和 PCI）。请注意，目前不支持较新的 SX+ PCI 卡。（[si(4)](https://man.freebsd.org/cgi/man.cgi?query=si&sektion=4&format=html) 驱动）
 
 [pc98] 内置串行接口（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
+
+- PC-9801 on-board
 - PC-9821 2'nd CCU (flags 0x12000000)
 
-- COM2（flags 0x01000000）
-- COM3（flags 0x02000000）
+[pc98] NEC PC-9861K、PC-9801-101 和 Midori-Denshi MDC-926Rs（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
+
+- COM2 (flags 0x01000000)
+- COM3 (flags 0x02000000)
 
 [pc98] NEC PC-9801-120（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
 
@@ -2161,30 +2279,37 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 ### 3.9 声音设备
 
 [i386,amd64] [snd_ad1816(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_ad1816&sektion=4&format=html) 驱动支持以下声卡：
+
 - Analog Devices AD1816
 
 [i386] [snd_als4000(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_als4000&sektion=4&format=html) 驱动支持以下声卡：
+
 - Avance Logic ALS4000
 
 [i386,amd64] [snd_atiixp(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_atiixp&sektion=4&format=html) 驱动支持以下音频芯片组：
+
 - ATI IXP 200
 - ATI IXP 300
 - ATI IXP 400
 
 [sparc64] [snd_audiocs(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_audiocs&sektion=4&format=html) 驱动支持以下音频设备：
+
 - CS4231 on SBus based UltraSPARC
 - CS4231 on PCI/EBus based UltraSPARC
 
 [i386,amd64] [snd_cmi(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_cmi&sektion=4&format=html) 驱动支持以下声卡：
+
 - CMedia CMI8338A
 - CMedia CMI8338B
 - CMedia CMI8738
 - CMedia CMI8738B
 
 [i386,amd64] [snd_cs4281(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_cs4281&sektion=4&format=html) 驱动支持以下声卡：
+
 - Crystal Semiconductor CS4281
 
 [i386,amd64] [snd_csa(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_csa&sektion=4&format=html) 驱动支持以下声卡：
+
 - Crystal Semiconductor CS4280
 - Crystal Semiconductor CS4610
 - Crystal Semiconductor CS4611
@@ -2200,10 +2325,12 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 某些板载 CS4610 芯片搭配的是 CS423x ISA 编解码器而不是 CS4297 AC97 编解码器。此类配置尚不受 [snd_csa(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_csa&sektion=4&format=html) 驱动支持。
 
 [i386,amd64] [snd_ds1(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_ds1&sektion=4&format=html) 驱动支持以下声卡：
+
 - Yamaha DS-1
 - Yamaha DS-1E
 
 [i386,amd64] [snd_emu10k1(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_emu10k1&sektion=4&format=html) 驱动支持以下声卡：
+
 - Creative SoundBlaster Live! (EMU10K1 Chipset)
 - Creative SoundBlaster Audigy (EMU10K2 Chipset)
 - Creative SoundBlaster Audigy 2 (EMU10K2 Chipset)
@@ -2211,24 +2338,26 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 
 [i386,amd64] [snd_emu10kx(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_emu10kx&sektion=4&format=html) 驱动支持以下声卡：
 
-- Creative Sound Blaster Live!（EMU10K1 芯片组）。提供 PCM 和 MIDI 接口。
-- Creative Sound Blaster Audigy（CA0100 和 CA0101 芯片组）。提供 PCM 和两个 MIDI 接口。
-- Creative Sound Blaster Audigy 2 和 Creative Sound Blaster Audigy 4（CA0102 芯片组）。PCM 支持仅限于 48kHz/16 位立体声（不支持此芯片组的 192kHz/24 位部分）。
-- Creative Sound Blaster Audigy 2 Value（CA0108 芯片组）。PCM 支持仅限于 48kHz/16 位立体声（不支持此芯片组的 192kHz/24 位部分）。此卡不支持 MIDI。
+- Creative Sound Blaster Live! (EMU10K1 Chipset). Both PCM and MIDI interfaces are available.
+- Creative Sound Blaster Audigy (CA0100 and CA0101 Chipset). PCM and two MIDI interfaces available.
+- Creative Sound Blaster Audigy 2 and Creative Sound Blaster Audigy 4 (CA0102 Chipset). PCM support is limited to 48kHz/16 bit stereo (192kHz/24 bit part of this chipset is not supported).
+- Creative Sound Blaster Audigy 2 Value (CA0108 Chipset). PCM support is limited to 48kHz/16 bit stereo (192kHz/24 bit part of this chipset is not supported). There is no MIDI support for this card.
 
 [snd_emu10kx(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_emu10kx&sektion=4&format=html) 驱动确实支持以下声卡（尽管它们的名称与某些受支持的型号相似）：
 
-- Creative Sound Blaster Live! 24-Bit，FreeBSD 将其识别为
-- Creative Sound Blaster Audigy LS / ES，FreeBSD 将其识别为
-- 所有其他使用 -DAT 芯片组的 Creative 声卡。
-- 所有 Creative X-Fi 系列声卡。
+- Creative Sound Blaster Live! 24-Bit, identified by FreeBSD as
+- Creative Sound Blaster Audigy LS / ES, identified by FreeBSD as
+- All other Creative sound cards with -DAT chipsets.
+- All Creative X-Fi series sound cards.
 
 [i386,amd64] [snd_envy24(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_envy24&sektion=4&format=html) 驱动支持以下音频设备：
+
 - M-Audio Audiophile 2496
 - M-Audio Delta Dio 2496
 - Terratec DMX 6fire
 
 [i386,amd64] [snd_envy24ht(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_envy24ht&sektion=4&format=html) 驱动支持以下音频设备：
+
 - Audiotrak Prodigy 7.1
 - Audiotrak Prodigy 7.1 LT
 - Audiotrak Prodigy 7.1 XT
@@ -2244,6 +2373,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - Terratec PHASE 28
 
 [i386,sparc64,amd64] [snd_es137x(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_es137x&sektion=4&format=html) 驱动支持以下声卡：
+
 - Creative CT5880-A
 - Creative CT5880-C
 - Creative CT5880-D
@@ -2257,14 +2387,20 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - Ensoniq AudioPCI ES1373-8
 
 [i386,amd64] [snd_ess(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_ess&sektion=4&format=html) 驱动支持以下声卡：
+
 - Ensoniq ESS ISA PnP/non-PnP
 
 [i386,amd64] [snd_fm801(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_fm801&sektion=4&format=html) 驱动支持基于以下芯片组的音频设备：
+
 - Forte Media FM801
 
 [i386,amd64] [snd_gusc(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_gusc&sektion=4&format=html) 驱动支持以下声卡：
+
 - Gravis UltraSound MAX
 - Gravis UltraSound PnP
+
+[i386,amd64] [snd_hda(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_hda&sektion=4&format=html) 驱动支持许多兼容 Intel HDA 的音频芯片组，包括以下：
+
 - ATI SB450
 - ATI SB600
 - Intel 631x/632xESB
@@ -2289,6 +2425,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - VIA VT8251/8237A
 
 以下以及许多其他编解码器已经验证可用：
+
 - Analog Devices AD1981HD
 - Analog Devices AD1983
 - Analog Devices AD1984
@@ -2331,6 +2468,7 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - VIA VT1709
 
 [i386,amd64] [snd_ich(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_ich&sektion=4&format=html) 驱动支持以下音频设备：
+
 - AMD 768
 - AMD 8111
 - Intel 443MX
@@ -2351,15 +2489,18 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - SiS 7012
 
 [i386,amd64] [snd_maestro(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_maestro&sektion=4&format=html) 驱动支持以下 PCI 声卡：
+
 - ESS Technology Maestro-1
 - ESS Technology Maestro-2
 - ESS Technology Maestro-2E
 
 [i386,amd64] [snd_maestro3(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_maestro3&sektion=4&format=html) 驱动支持以下音频设备：
+
 - ESS Technology Allegro-1
 - ESS Technology Maestro3
 
 [i386] [snd_mss(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_mss&sektion=4&format=html) 驱动支持以下音频设备：
+
 - AD1845
 - AD1848
 - Aztech 2320
@@ -2379,3 +2520,459 @@ Farallon EtherWave 和 EtherMac 卡有两种类型。ep(4) 驱动支持 595 和 
 - OPTi 933
 - Yamaha OPL-SA2
 - Yamaha OPL-SA3
+
+[i386,amd64] [snd_neomagic(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_neomagic&sektion=4&format=html) 驱动支持以下音频设备：
+
+- NeoMagic 256AV
+- NeoMagic 256ZX
+
+[i386,amd64] [snd_sbc(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_sbc&sektion=4&format=html) 驱动支持以下声卡：
+
+- Avance Asound 110
+- Avance Logic ALS100+
+- Avance Logic ALS120
+- Creative SB16
+- Creative SB32
+- Creative AWE64
+- Creative AWE64 Gold
+- Creative ViBRA16C
+- Creative ViBRA16X
+- ESS ES1681
+- ESS ES1688
+- ESS ES1868
+- ESS ES1869
+- ESS ES1878
+- ESS ES1879
+- ESS ES1888
+
+[i386,amd64] [snd_solo(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_solo&sektion=4&format=html) 驱动支持以下声卡：
+
+- ESS Solo-1 (ES1938 Chipset)
+- ESS Solo-1E (ES1946 Chipset)
+
+请注意，较旧的带 ES18xx 芯片组的 ESS ISA 卡通过 snd_ess(4) 和/或 snd_sbc(4) 支持。
+
+[i386,amd64] [snd_spicds(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_spicds&sektion=4&format=html) 驱动支持以下编解码器：
+
+- AK4358
+- AK4381
+- AK4396
+- AK4524
+- AK4528
+- WM8770
+
+[i386,amd64] [snd_t4dwave(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_t4dwave&sektion=4&format=html) 驱动支持以下音频设备：
+
+- Acer Labs M5451
+- SIS 7018
+- Trident 4DWave DX
+- Trident 4DWave NX
+
+[i386,amd64] [snd_via8233(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_via8233&sektion=4&format=html) 驱动支持以下音频芯片组：
+
+- VIA VT8233
+- VIA VT8233A
+- VIA VT8233C
+- VIA VT8235
+- VIA VT8237
+- VIA VT8251
+
+[i386,amd64] [snd_via82c686(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_via82c686&sektion=4&format=html) 驱动支持基于以下芯片组的音频设备：
+
+- VIA 82C686A
+
+[i386,amd64] [snd_vibes(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_vibes&sektion=4&format=html) 驱动支持基于以下芯片组的音频设备：
+
+- S3 SonicVibes
+
+[pc98] NEC PC-9801-73、86 及兼容机（nss 驱动）
+
+- NEC A-MATE internal sound
+- Q-Vision WaveStar, WaveMaster
+
+[pc98] NEC X-MATE、CanBe、ValueStar 内置（mss 驱动）
+
+[pc98] Creative Technologies SoundBlaster(98)（[sb(4)](https://man.freebsd.org/cgi/man.cgi?query=sb&sektion=4&format=html) 驱动）
+
+[pc98] I-O DATA CD-BOX（[sb(4)](https://man.freebsd.org/cgi/man.cgi?query=sb&sektion=4&format=html) 驱动）
+
+[pc98] MPU-401 及兼容接口（mpu 驱动）
+
+- Q-Vision WaveStar
+
+### 3.10 摄像机和视频采集设备
+
+[i386,pc98] [bktr(4)](https://man.freebsd.org/cgi/man.cgi?query=bktr&sektion=4&format=html) 驱动支持基于 Brooktree Bt848/849/878/879 芯片的视频采集卡，以及 Pinnacle PCTV 卡，包括：
+
+- AOpen VA1000
+- AVerMedia AVerTV Studio
+- AVerMedia TF/FM-98
+- ATI TV Wonder VE
+- Hauppauge WinCast/TV
+- Hauppauge WinTV-Go-FM
+- Hauppauge WinTV-pci
+- Hauppauge WinTV-radio
+- Intel Smart Video Recorder III
+- KWORLD PCI TV Tuner
+- Miro PC TV
+- Pinnacle PCTV Pro
+- Pinnacle PCTV Rave
+- PixelView PlayTV PAK
+- PixelView PlayTV Pro (rev 4C, 9D)
+- SIGMA TV II
+- STB TV PCI Television Tuner
+- Super TV Tuner
+- TerraTec TValue
+- V-Stream XPERT TV-PVR 878
+- Video Highway XTreme
+- VideoLogic Captivator PCI
+
+[i386] Connectix QuickCam
+
+### 3.11 USB 设备
+
+[amd64, i386, ia64, pc98] 支持多种 USB 外设；已知可用的设备列于本节。由于大多数 USB 设备具有通用性，除少数例外，任何属于某一类别的设备都将受支持，即使此处未明确列出。
+
+> **注意**
+>
+> [amd64, i386, ia64, pc98] USB 以太网适配器可在列有[以太网接口](https://www.freebsd.org/releases/8.0R/hardware.html#ETHERNET)的章节中找到。
+
+> **注意**
+>
+> [amd64, i386, ia64, pc98] USB 蓝牙适配器可在[蓝牙](https://www.freebsd.org/releases/8.0R/hardware.html#BLUETOOTH)章节中找到。
+
+[i386,pc98,ia64,amd64,powerpc] [ohci(4)](https://man.freebsd.org/cgi/man.cgi?query=ohci&sektion=4&format=html) 驱动支持所有符合 OHCI v1.0 的控制器，包括：
+
+- AcerLabs M5237 (Aladdin-V)
+- AMD-756
+- OPTi 82C861 (FireLink)
+- NEC uPD 9210
+- CMD Tech 670 (USB0670)
+- CMD Tech 673 (USB0673)
+- NVIDIA nForce3
+- Sun PCIO-2 (RIO USB)
+
+[i386,pc98,ia64,amd64,powerpc] [uhci(4)](https://man.freebsd.org/cgi/man.cgi?query=uhci&sektion=4&format=html) 驱动支持所有符合 UHCI v1.1 的控制器，包括：
+
+- Intel 82371AB/EB (PIIX4)
+- Intel 82371SB (PIIX3)
+- VIA 83C572
+
+[amd64, i386, ia64, pc98] 使用 EHCI 接口的 USB 2.0 控制器（[ehci(4)](https://man.freebsd.org/cgi/man.cgi?query=ehci&sektion=4&format=html) 驱动）
+
+[amd64, i386, ia64, pc98] 集线器
+
+[amd64, i386, ia64, pc98] 键盘（[ukbd(4)](https://man.freebsd.org/cgi/man.cgi?query=ukbd&sektion=4&format=html) 驱动）
+
+[amd64, i386, pc98] 其他设备
+
+- Assist Computer Systems PC Camera C-M1
+- ActiveWire I/O Board
+- Creative Technology Video Blaster WebCam Plus
+- D-Link DSB-R100 USB 收音机（[ufm(4)](https://man.freebsd.org/cgi/man.cgi?query=ufm&sektion=4&format=html) 驱动）
+- Mirunet AlphaCam Plus
+
+[i386,pc98,amd64,powerpc] [urio(4)](https://man.freebsd.org/cgi/man.cgi?query=urio&sektion=4&format=html) 驱动支持以下设备：
+
+- Diamond MultiMedia Rio 500
+- Diamond MultiMedia Rio 600
+- Diamond MultiMedia Rio 800
+
+[i386,pc98,amd64] [umodem(4)](https://man.freebsd.org/cgi/man.cgi?query=umodem&sektion=4&format=html) 驱动支持的设备包括：
+
+- 3Com 5605
+- Curitel PC5740 Wireless Modem
+- Kyocera AH-K3001V Mobile Phone(WILLCOM)
+- Kyocera WX320K Mobile Phone(WILLCOM)
+- Metricom Ricochet GS USB wireless modem
+- Sierra MC5720 Wireless Modem
+- Yamaha Broadband Wireless Router RTW65b
+- ELSA MicroLink 56k USB modem
+- Sony Ericsson W810i phone
+
+[amd64, i386, ia64, pc98] 鼠标（[ums(4)](https://man.freebsd.org/cgi/man.cgi?query=ums&sektion=4&format=html) 驱动）
+
+[i386,pc98,amd64,powerpc] [ulpt(4)](https://man.freebsd.org/cgi/man.cgi?query=ulpt&sektion=4&format=html) 驱动为 USB 打印机和并口打印机转换线提供支持，包括以下：
+
+- ATen parallel printer adapter
+- Belkin F5U002 parallel printer adapter
+- Canon BJ F850, S600
+- Canon LBP-1310, 350
+- Entrega USB-to-parallel printer adapter
+- Hewlett-Packard HP Deskjet 3420 (P/N: C8947A #ABJ)
+- Oki Data MICROLINE ML660PS
+- Seiko Epson PM-900C, 880C, 820C, 730C
+
+[i386,pc98,amd64] [ubsa(4)](https://man.freebsd.org/cgi/man.cgi?query=ubsa&sektion=4&format=html) 驱动支持以下适配器：
+
+- AnyData ADU-500A EV-DO modem
+- AnyData ADU-E100A (no EV-DO mode support)
+- Belkin F5U103
+- Belkin F5U120
+- e-Tek Labs Kwik232
+- GoHubs GoCOM232
+- Peracom single port serial adapter
+
+[i386,pc98,amd64] [ubser(4)](https://man.freebsd.org/cgi/man.cgi?query=ubser&sektion=4&format=html) 驱动为 BWCT 控制台管理串行适配器提供支持。
+
+[i386,pc98,amd64] [uftdi(4)](https://man.freebsd.org/cgi/man.cgi?query=uftdi&sektion=4&format=html) 驱动支持以下适配器：
+
+- B&B Electronics USB->RS422/485 adapter
+- Elexol USB MOD1 and USB MOD3
+- HP USB-Serial adapter shipped with some HP laptops
+- Inland UAS111
+- QVS USC-1000
+- Buffalo PC-OP-RS / Kurouto-shikou KURO-RS universal remote
+- Prologix GPIB-USB Controller
+
+[i386,pc98,amd64] [uplcom(4)](https://man.freebsd.org/cgi/man.cgi?query=uplcom&sektion=4&format=html) 驱动支持以下适配器：
+
+- ATEN UC-232A
+- BAFO BF-800
+- BAFO BF-810
+- Belkin F5U257
+- ELECOM UC-SGT
+- HAL Corporation Crossam2+USB IR commander
+- Hama USB RS-232 Serial Adapter
+- Hamlet exagerate XURS232
+- IOGEAR UC-232A
+- I/O DATA USB-RSAQ
+- I/O DATA USB-RSAQ2
+- I/O DATA USB-RSAQ3
+- Mobile Action MA-620 Infrared Adapter
+- PLANEX USB-RS232 URS-03
+- RATOC REX-USB60
+- Radio Shack USB Serial Cable
+- Sandberg USB to Serial Link (model number 133-08)
+- SOURCENEXT KeikaiDenwa 8 (with and without charger)
+- Sony Ericsson USB Cable (Susteen USB Data Cable)
+- Willcom W-SIM DD PHS terminal.(WS002IN)
+
+[umct(4)](https://man.freebsd.org/cgi/man.cgi?query=umct&sektion=4&format=html) 驱动支持以下适配器：
+
+- Belkin F5U109
+- Belkin F5U409
+- D-Link DU-H3SP USB BAY Hub
+- Magic Control Technology USB-232
+- Sitecom USB-232
+
+[i386,pc98,amd64,powerpc] [umass(4)](https://man.freebsd.org/cgi/man.cgi?query=umass&sektion=4&format=html) 驱动支持 USB 大容量存储设备，包括：
+
+- ADTEC Stick Drive AD-UST32M, 64M, 128M, 256M
+- Denno FireWire/USB2 Removable 2.5-inch HDD Case MIFU-25CB20
+- FujiFilm Zip USB Drive ZDR100 USB A
+- GREEN HOUSE USB Flash Memory "PicoDrive" GH-UFD32M, 64M, 128M
+- Huawei Mobile (SD slot)
+- IBM 32MB USB Memory Key (P/N 22P5296)
+- IBM 256MB USB Drive (MSYSTEM DiskOnKey2)
+- IBM ThinkPad USB Portable CD-ROM Drive (P/N 33L5151)
+- I-O DATA USB CD/CD-R/CD-RW/DVD-R/DVD-RW/DVD-RAM/DVD-ROM Drive DVR-iUH2 (CDROM, DVD-RAM only)
+- I-O DATA USB x6 CD-RW Drive CDRW-i64/USB (CDROM only)
+- I-O DATA USB/IEEE1394 Portable HD Drive HDP-i30P/CI, HDP-i40P/CI
+- Iomega USB Zip 100/250 drive
+- Iomega Zip750 USB2.0 drive
+- Keian USB1.1/2.0 3.5-inch HDD Case KU350A
+- Kurouto Shikou USB 2.5-inch HDD Case GAWAP2.5PS-USB2.0
+- LaCie P3 HardDrive USB 200GB
+- Logitec LDR-H443U2 DVD-RAM/-R/+R/-RW/+RW drive
+- Logitec Mobile USB Memory LMC-256UD
+- Logitec USB1.1/2.0 HDD Unit SHD-E60U2
+- Logitec USB Double-Speed Floppy Drive LFD-31U2
+- Logitec USB/IEEE1394 DVD-RAM/R/RW Unit LDR-N21FU2 (CDROM only)
+- MELCO USB Flash Disk "ClipDrive", RUF-C32M, -C64M, -C128M, -C256M, -C512M
+- MELCO USB Flash Disk "PetitDrive", RUF-32M, -64M, -128M, -256Mm
+- MELCO USB2.0 Flash Disk "PetitDrive2", RUF-256M/U2, -512M/U2
+- MELCO USB2.0 MO Drive MO-CH640U2
+- Matshita CF-VFDU03 floppy drive
+- Merlin SM300 MP3/WMA Player (256Mb)
+- Microtech International, Inc. USB-SCSI-HD 50 USB to SCSI cable
+- Motorola E398 Mobile Phone (TransFlash memory card)
+- NOVAC USB2.0 2.5/3.5-inch HDD Case NV-HD351U
+- PNY Attache Flash Drive
+- Panasonic ("Matshita FDD CF-VFDU03")
+- Panasonic KXL-CB20AN Portable DVD-ROM/CD-R/RW
+- Panasonic KXL-CB35AN (DVD-ROM & CD-R/RW)
+- Panasonic USB2.0 Portable CD-RW Drive KXL-RW40AN (CDROM only)
+- Panasonic floppy drive
+- Qware BeatZkey! Pro
+- RATOC Systems USB2.0 Removable HDD Case U2-MDK1, U2-MDK1B
+- SanDisk SDDR-31 (Compact Flash)
+- SanDisk SDDR-75 (only Compact Flash port works)
+- Sitecom CN-300 MultiFlash (MMC/SD, SmartMedia, CF, MemoryStick)
+- Sony Portable CD-R/RW Drive CRX10U (CDROM only)
+- TEAC Portable USB CD-ROM Unit CD-110PU/210PU
+- Time DPA20B MP3 Player (1Gb)
+- Trek Thumbdrive 8MB
+- VAIO floppy drive (includes Y-E Data Flashbuster-U)
+- Y-E Data floppy drive (720/1.44/2.88Mb)
+
+支持的数码相机包括：
+
+- Asahi Optical (PENTAX) Optio 230 & 330
+
+[amd64, i386, pc98] 音频设备（[uaudio(4)](https://man.freebsd.org/cgi/man.cgi?query=uaudio&sektion=4&format=html) 驱动）
+
+[i386,pc98,amd64] [uvisor(4)](https://man.freebsd.org/cgi/man.cgi?query=uvisor&sektion=4&format=html) 驱动支持以下设备：
+
+- Aceeca Mez1000 RDA
+- Handspring Treo
+- Handspring Treo 600
+- Handspring Visor
+- Palm I705
+- Palm M125
+- Palm M130
+- Palm M500
+- Palm M505
+- Palm M515
+- Palm Tungsten T
+- Palm Tungsten Z
+- Palm Zire
+- Palm Zire 31
+- Sony Clie 4.0
+- Sony Clie 4.1
+- Sony Clie 5.0
+- Sony Clie PEG-S500C
+- Sony Clie NX60
+- Sony Clie S360
+- Sony Clie TJ37
+
+### 3.12 IEEE 1394（Firewire）设备
+
+[i386,sparc64,ia64,amd64,powerpc] [fwohci(4)](https://man.freebsd.org/cgi/man.cgi?query=fwohci&sektion=4&format=html) 驱动为 PCI/CardBus FireWire 接口卡提供支持。该驱动支持以下 IEEE 1394 OHCI 芯片组：
+
+- Adaptec AHA-894x/AIC-5800
+- Apple Pangea
+- Apple UniNorth
+- Intel 82372FB
+- IOGEAR GUF320
+- Lucent / Agere FW322/323
+- NEC uPD72861
+- NEC uPD72870
+- NEC uPD72871/2
+- NEC uPD72873
+- NEC uPD72874
+- National Semiconductor CS4210
+- Ricoh R5C551
+- Ricoh R5C552
+- Sony CX3022
+- Sony i.LINK (CXD3222)
+- Sun PCIO-2 (RIO 1394)
+- Texas Instruments PCI4410A
+- Texas Instruments PCI4450
+- Texas Instruments PCI4451
+- Texas Instruments TSB12LV22
+- Texas Instruments TSB12LV23
+- Texas Instruments TSB12LV26
+- Texas Instruments TSB43AA22
+- Texas Instruments TSB43AB21/A/AI/A-EP
+- Texas Instruments TSB43AB22/A
+- Texas Instruments TSB43AB23
+- Texas Instruments TSB82AA2
+- VIA Fire II (VT6306)
+
+[amd64, i386, sparc64] 串行总线协议 2（SBP-2）存储设备（[sbp(4)](https://man.freebsd.org/cgi/man.cgi?query=sbp&sektion=4&format=html) 驱动）
+
+### 3.13 蓝牙设备
+
+[i386,pc98,amd64] [ng_bt3c(4)](https://man.freebsd.org/cgi/man.cgi?query=ng_bt3c&sektion=4&format=html) 驱动为 3Com/HP 3CRWB6096-A PCCARD 蓝牙适配器提供支持。
+
+[i386,pc98,amd64] [ng_ubt(4)](https://man.freebsd.org/cgi/man.cgi?query=ng_ubt&sektion=4&format=html) 驱动支持所有符合蓝牙规范 v1.1 的蓝牙 USB 设备，包括：
+
+- 3Com 3CREB96
+- AIPTEK BR0R02
+- EPoX BT-DG02
+- Mitsumi Bluetooth USB adapter
+- MSI MS-6967
+- TDK Bluetooth USB adapter
+
+### 3.14 加密加速器
+
+[i386,pc98,amd64] [hifn(4)](https://man.freebsd.org/cgi/man.cgi?query=hifn&sektion=4&format=html) 驱动支持包含 Hifn 7751、7951、7811、7955 和 7956 芯片组的各种卡，例如：
+
+- Invertex AEON
+- Hifn 7751
+- PowerCrypt
+- XL-Crypt
+- NetSec 7751
+- Soekris Engineering vpn1201 and vpn1211
+- Soekris Engineering vpn1401 and vpn1411
+
+[i386,pc98,amd64] [safe(4)](https://man.freebsd.org/cgi/man.cgi?query=safe&sektion=4&format=html) 驱动支持包含以下任一芯片的卡：
+
+- SafeNet 1141
+- SafeNet 1741
+
+[i386,pc98,amd64] [ubsec(4)](https://man.freebsd.org/cgi/man.cgi?query=ubsec&sektion=4&format=html) 驱动支持包含以下任一芯片的卡：
+
+- Bluesteel 5501
+- Bluesteel 5601
+- Broadcom BCM5801
+- Broadcom BCM5802
+- Broadcom BCM5805
+- Broadcom BCM5820
+- Broadcom BCM5821
+- Broadcom BCM5822
+- Broadcom BCM5823
+- Broadcom BCM5825
+
+### 3.15 其他设备
+
+[amd64, i386, pc98] 传真调制解调器/PCCARD
+
+- Netgear WG111v2
+- Safehome WLG-1500SMA5
+- Shuttle XPC Accessory PN20
+- MELCO IGM-PCM56K/IGM-PCM56KH
+- Nokia Card Phone 2.0 (gsm900/dcs1800 HSCSD terminal)
+
+[amd64, i386, pc98] 软驱（[fdc(4)](https://man.freebsd.org/cgi/man.cgi?query=fdc&sektion=4&format=html) 驱动）
+
+[amd64, i386] 兼容 VGA 的显卡（[vga(4)](https://man.freebsd.org/cgi/man.cgi?query=vga&sektion=4&format=html) 驱动）
+
+> **注意**
+>
+> 关于特定显卡以及与 **Xorg** 兼容性的信息，可在 <http://www.x.org/> 找到。
+
+[amd64, i386, ia64, pc98] 键盘，包括：
+
+- [i386] AT 风格键盘（[atkbd(4)](https://man.freebsd.org/cgi/man.cgi?query=atkbd&sektion=4&format=html) 驱动）
+- [amd64, i386] PS/2 键盘（[atkbd(4)](https://man.freebsd.org/cgi/man.cgi?query=atkbd&sektion=4&format=html) 驱动）
+- [pc98] 标准键盘
+- [amd64, i386, ia64, pc98] USB 键盘（[ukbd(4)](https://man.freebsd.org/cgi/man.cgi?query=ukbd&sektion=4&format=html) 驱动）
+
+[amd64, i386, ia64, pc98] 指点设备，包括：
+
+- [amd64, i386, pc98] 总线鼠标及兼容设备（[mse(4)](https://man.freebsd.org/cgi/man.cgi?query=mse&sektion=4&format=html) 驱动）
+- [amd64, i386] PS/2 鼠标及兼容设备，包括许多笔记本电脑指点设备（[psm(4)](https://man.freebsd.org/cgi/man.cgi?query=psm&sektion=4&format=html) 驱动）
+- 串行鼠标及兼容设备
+- [amd64, i386, ia64, pc98] USB 鼠标（[ums(4)](https://man.freebsd.org/cgi/man.cgi?query=ums&sektion=4&format=html) 驱动）
+
+> **注意**
+>
+> [moused(8)](https://man.freebsd.org/cgi/man.cgi?query=moused&sektion=8&format=html) 有更多关于在 FreeBSD 中使用指点设备的信息。有关在 **Xorg** 中使用指点设备的信息可在 <http://www.x.org/> 找到。
+
+[amd64, i386] “PC 标准”并口（[ppc(4)](https://man.freebsd.org/cgi/man.cgi?query=ppc&sektion=4&format=html) 驱动）
+
+[pc98] “PC-9821 标准”并口（[ppc(4)](https://man.freebsd.org/cgi/man.cgi?query=ppc&sektion=4&format=html) 驱动）
+
+[i386, amd64] PC 兼容游戏杆（[joy(4)](https://man.freebsd.org/cgi/man.cgi?query=joy&sektion=4&format=html) 驱动）
+
+[pc98] SoundBlaster(98) 的游戏杆端口（[joy(4)](https://man.freebsd.org/cgi/man.cgi?query=joy&sektion=4&format=html) 驱动）
+
+[i386, pc98] PHS 数据通信卡/PCCARD
+
+- NTT DoCoMo P-in Comp@ct
+- Panasonic KX-PH405
+- SII MC-P200
+
+[i386] 与 [Virtual Computers](http://www.vcc.com/) 的 HOT1 兼容的基于 Xilinx XC6200 的可重配置硬件卡（xrpu 驱动）。
+
+[pc98] NEC PC-98 Note 的电源管理控制器（pmc 驱动）
+
+---
+
+此文件及其他版本相关文档可从 [http://www.FreeBSD.org/](http://www.FreeBSD.org/) 下载。
+
+关于 FreeBSD 的问题，请在联系 <questions@FreeBSD.org> 之前阅读[文档](http://www.FreeBSD.org/docs.html)。
+
+关于此文档的问题，请发送电子邮件至 <doc@FreeBSD.org>。

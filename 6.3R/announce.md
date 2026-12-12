@@ -1,49 +1,53 @@
 # FreeBSD 6.3-RELEASE 发行公告
 
 **日期：** 2008 年 1 月 18 日星期五 14:00:11 -0500
-**发件人：** Ken Smith [kensmith@FreeBSD.org](mailto:kensmith@FreeBSD.org)
-**收件人：** [freebsd-announce@FreeBSD.org](mailto:freebsd-announce@FreeBSD.org)
-**主题：** [FreeBSD-Announce] FreeBSD 6.3 已发布
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 6.3-RELEASE 现已发布。此版本继续 6-STABLE 分支的开发，提供了性能和稳定性改进、大量错误修复以及新功能。其中一些亮点：
+**发件人：** Ken Smith <kensmith@FreeBSD.org>
+
+**收件人：** freebsd-announce@FreeBSD.org
+
+**主题：** [FreeBSD-Announce] FreeBSD 6.3 发布
+
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 6.3-RELEASE 已可获取。此发行版延续了 6-STABLE 分支的开发，提供了性能和稳定性改进、许多错误修复和新功能。部分亮点如下：
 
 - KDE 更新至 3.5.8，GNOME 更新至 2.20.1，Xorg 更新至 7.3
 - BIND 更新至 9.3.4
 - sendmail 更新至 8.14.2
-- 从 OpenBSD/NetBSD 移植了 [lagg(4)](https://man.freebsd.org/cgi/man.cgi?query=lagg&sektion=4&manpath=FreeBSD+6.3-RELEASE) 驱动
-- 重新实现了 unionfs 文件系统
-- [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+6.3-RELEASE) 现支持 upgrade 命令
+- [lagg(4)](https://man.freebsd.org/cgi/man.cgi?query=lagg&sektion=4&format=html) 驱动从 OpenBSD/NetBSD 移植
+- unionfs 文件系统重新实现
+- [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 现在支持 `upgrade` 命令
 
-有关新功能和已知问题的完整列表，请参见在线发行说明和勘误列表，地址如下：
+有关新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
 
-- [http://www.FreeBSD.org/releases/6.3R/relnotes.html](http://www.freebsd.org/releases/6.3R/relnotes.html)
-- [http://www.FreeBSD.org/releases/6.3R/errata.html](http://www.freebsd.org/releases/6.3R/errata.html)
+[http://www.FreeBSD.org/releases/6.3R/relnotes.html](http://www.FreeBSD.org/releases/6.3R/relnotes.html)
 
-有关 FreeBSD 发布工程活动的更多信息，请参见：
+[http://www.FreeBSD.org/releases/6.3R/errata.html](http://www.FreeBSD.org/releases/6.3R/errata.html)
 
-[http://www.FreeBSD.org/releng/](http://www.freebsd.org/releng/)
+有关 FreeBSD 发布工程活动的更多信息，请参阅：
 
-FreeBSD 安全团队计划对 6.3-RELEASE 提供支持至 2010 年 1 月 31 日。
+[http://www.FreeBSD.org/releng/](http://www.FreeBSD.org/releng/)
+
+FreeBSD 安全团队计划支持 6.3-RELEASE 至 2010 年 1 月 31 日。
 
 ## 献辞
 
-FreeBSD 6.3-RELEASE 谨献给 Dr. Jun-ichiro Hagino，他在互联网社区中以 itojun 之名广为人知，以纪念其在 IPv6 协议上富有远见的工作以及对互联网和 BSD 社区的众多其他贡献。
+FreeBSD 6.3-RELEASE 谨献给 Jun-ichiro Hagino 博士以资纪念。他在整个互联网社区中以 itojun 之名著称，因其在 IPv6 协议上的远见卓识以及对互联网和 BSD 社区的许多其他贡献而闻名。
 
 ## 可用性
 
-FreeBSD 6.3-RELEASE 现已为 alpha、amd64、i386、pc98 和 sparc64 架构提供。它可以从可引导 ISO 镜像安装或通过网络安装；所需文件可通过 FTP 或 BitTorrent 下载，具体见下文所述。虽然某些较小的 FTP 镜像可能不包含所有架构，但通常都会包含较常见的架构，如 i386 和 amd64。
+FreeBSD 6.3-RELEASE 现已适用于 alpha、amd64、i386、pc98 和 sparc64 架构。它可以从可引导 ISO 镜像或通过网络安装；所需文件可通过 FTP 或 BitTorrent 下载，如下文各节所述。虽然一些较小的 FTP 镜像站点可能不包含所有架构，但它们通常都会包含较常见的架构，例如 i386 和 amd64。
 
 发行版 ISO 镜像的 MD5 和 SHA256 哈希值附在本消息末尾。
 
-大多数架构的发行版 ISO 镜像内容发生了变化。以 i386 架构为例，存在名为“bootonly”、“disc1”、“disc2”、“disc3”和“docs”的 ISO 镜像。“bootonly”镜像适用于引导机器进行基于 FTP 或 NFS 的网络安装。“disc1”、“disc2”和“disc3”镜像用于进行包含基本软件包集合的完整安装，安装过程中无需访问 FTP 或 NFS 服务器。此外，“disc1”支持引导进入基于 live CD 的文件系统和系统救援模式。“docs”镜像包含所有支持语言的所有文档。大多数用户会发现“disc1”、“disc2”和“disc3”即可满足需求。如果你打算从源码安装 Ports 而非使用发行版附带的预编译软件包，则仅需“disc1”。
+发行版所提供的 ISO 镜像内容在大多数架构上发生了变化。以 i386 架构为例，有名为“bootonly”、“disc1”、“disc2”、“disc3”和“docs”的 ISO 镜像。“bootonly”镜像适合引导机器以通过 FTP 或 NFS 进行基于网络的安装。“disc1”、“disc2”和“disc3”镜像用于完整安装，其中包含一组基本软件包，安装过程中不需要访问 FTP 或 NFS 服务器。此外，“disc1”支持引导进入基于 Live CD 的文件系统和系统救援模式。“docs”镜像包含所有受支持语言的文档。大多数人会发现只需要“disc1”、“disc2”和“disc3”。如果你打算从源代码安装 Ports，而不是使用发行版中预构建的软件包，则只需要“disc1”。
 
-也可从多家供应商处购买 CD-ROM 形式的 FreeBSD 6.3-RELEASE。将提供基于 FreeBSD 6.3 的产品的供应商之一是：
+FreeBSD 6.3-RELEASE 也可以从若干供应商处购买 CD-ROM。将提供基于 FreeBSD 6.3 产品的供应商之一是：
 
 - FreeBSD Mall, Inc. [http://www.freebsdmall.com/](http://www.freebsdmall.com/)
 
 ## BitTorrent
 
-6.3-RELEASE 的 ISO 可通过 BitTorrent 下载。下载这些镜像的 torrent 文件集合位于：
+6.3-RELEASE 的 ISO 镜像可通过 BitTorrent 获取。用于下载镜像的 torrent 文件集合可在以下地址获取：
 
 [http://torrents.freebsd.org:8080/](http://torrents.freebsd.org:8080/)
 
@@ -53,40 +57,49 @@ FreeBSD 6.3-RELEASE 现已为 alpha、amd64、i386、pc98 和 sparc64 架构提�
 
 [ftp://ftp.freebsd.org/pub/FreeBSD/](ftp://ftp.freebsd.org/pub/FreeBSD/)
 
-但在尝试中央 FTP 站点之前，请先访问以下地址查看区域镜像：
+不过，在尝试中央 FTP 站点之前，请先访问以下地址检查你所在地区的镜像：
 
-**ftp://ftp.\<你的域\>.FreeBSD.org/pub/FreeBSD**
+`ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
 
-任何额外的镜像站点将标记为 `ftp2`、`ftp3` 等。
+任何其他镜像站点将标记为 ftp2、ftp3 等。
 
-有关 FreeBSD 镜像站点的更多信息，请参见：
+有关 FreeBSD 镜像站点的更多信息，可在以下地址找到：
 
-[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)
+[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)
 
-有关安装 FreeBSD 的说明，请参见 FreeBSD 手册第 2 章。它为 FreeBSD 新用户提供了完整的安装指南，可在以下网址在线获取：
+有关安装 FreeBSD 的说明，请参阅《FreeBSD 手册》第 2 章。它为 FreeBSD 新用户提供了完整的安装演练，可在以下地址在线阅读：
 
-[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/install.html)
+[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html)
 
 ## FreeBSD Update
 
-从 FreeBSD 6.3 开始，[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+6.3-RELEASE) 工具支持对运行早期 FreeBSD 发行版、发行候选和测试版的 i386 和 amd64 系统进行二进制升级。从较旧发行版（特别是早于 6.3-RC1 的版本）升级到 FreeBSD 6.3 的用户需要下载更新版本的 freebsd-update(8) 以支持升级到新发行版。
+从 FreeBSD 6.3 开始，[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具支持对运行早期 FreeBSD 发行版、发行候选版和测试版的 i386 和 amd64 系统进行二进制升级。从较旧发行版（尤其是低于 6.3-RC1 的版本）升级到 FreeBSD 6.3 的用户，需要下载支持升级到新发行版的更新版 freebsd-update(8)。
 
 ```sh
 # fetch http://people.freebsd.org/~cperciva/freebsd-update-upgrade.tgz
 ```
 
-强烈建议下载并验证 tarball 的数字签名（由 FreeBSD 安全官的 PGP 密钥签名）。
+强烈建议下载并验证压缩包的数字化签名（由 FreeBSD 安全官的 PGP 密钥签名）。
 
 ```sh
 # fetch http://people.freebsd.org/~cperciva/freebsd-update-upgrade.tgz.asc
+```
+
+```sh
 # gpg --verify freebsd-update-upgrade.tgz.asc freebsd-update-upgrade.tgz
 ```
 
-新的 freebsd-update(8) 可按以下方式解压并运行：
+然后可以按如下方式解压并运行新的 freebsd-update(8)：
 
 ```sh
 # tar -xf freebsd-update-upgrade.tgz
+```
+
+```sh
 # sh freebsd-update.sh -f freebsd-update.conf -r 6.3-RELEASE upgrade
+```
+
+```sh
 # sh freebsd-update.sh -f freebsd-update.conf install
 ```
 
@@ -96,41 +109,44 @@ FreeBSD 6.3-RELEASE 现已为 alpha、amd64、i386、pc98 和 sparc64 架构提�
 # shutdown -r now
 ```
 
-最后，需要再次运行 freebsd-update.sh 以安装新的用户空间组件，并需要再次重启系统：
+最后，需要再次运行 freebsd-update.sh 以安装新的用户态组件，并最后一次重启系统：
 
 ```sh
 # sh freebsd-update.sh -f freebsd-update.conf install
+```
+
+```sh
 # shutdown -r now
 ```
 
-更多信息，请参见：
+更多信息请参阅：
 
 [http://www.daemonology.net/blog/2007-11-10-freebsd-minor-version-upgrade.html](http://www.daemonology.net/blog/2007-11-10-freebsd-minor-version-upgrade.html)
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或工时，以资助 FreeBSD 6.3 的发布工程活动，包括 FreeBSD 基金会、FreeBSD Systems、Hewlett-Packard、Yahoo!、Network Appliances 和 Sentex Communications。
+许多公司为 FreeBSD 6.3 的发布工程活动捐赠了设备、网络访问或工时，包括 FreeBSD 基金会、FreeBSD Systems、Hewlett-Packard、Yahoo!、Network Appliances 和 Sentex Communications。
 
 6.3-RELEASE 的发布工程团队包括：
 
 | 姓名 | 职责 |
 | :--- | :--- |
-| Ken Smith [kensmith@FreeBSD.org](mailto:kensmith@FreeBSD.org) | 发布工程、amd64/i386/sparc64 发布构建、镜像站点协调 |
-| Robert Watson [rwatson@FreeBSD.org](mailto:rwatson@FreeBSD.org) | 发布工程、安全 |
-| Maxime Henrion [mux@FreeBSD.org](mailto:mux@FreeBSD.org) | 发布工程 |
-| Bruce A. Mah [bmah@FreeBSD.org](mailto:bmah@FreeBSD.org) | 发布工程、文档 |
-| George Neville-Neil [gnn@FreeBSD.org](mailto:gnn@FreeBSD.org) | 发布工程 |
-| Hiroki Sato [hrs@FreeBSD.org](mailto:hrs@FreeBSD.org) | 发布工程、文档 |
-| Murray Stokely [murray@FreeBSD.org](mailto:murray@FreeBSD.org) | 发布工程 |
-| Wilko Bulte [wilko@FreeBSD.org](mailto:wilko@FreeBSD.org) | Alpha 发布构建 |
-| Takahashi Yoshihiro [nyan@FreeBSD.org](mailto:nyan@FreeBSD.org) | PC98 发布构建 |
-| Kris Kennaway [kris@FreeBSD.org](mailto:kris@FreeBSD.org) | 软件包构建 |
-| Joe Marcus Clarke [marcus@FreeBSD.org](mailto:marcus@FreeBSD.org) | 软件包构建 |
-| Erwin Lansing [erwin@FreeBSD.org](mailto:erwin@FreeBSD.org) | 软件包构建 |
-| Mark Linimon [linimon@FreeBSD.org](mailto:linimon@FreeBSD.org) | 软件包构建 |
-| Pav Lucistnik [pav@FreeBSD.org](mailto:pav@FreeBSD.org) | 软件包构建 |
-| Colin Percival [cperciva@FreeBSD.org](mailto:cperciva@FreeBSD.org) | 安全官 |
-| Peter Wemm [peter@FreeBSD.org](mailto:peter@FreeBSD.org) | BitTorrent 协调 |
+| Ken Smith <kensmith@FreeBSD.org> | 发布工程，amd64、i386、sparc64 发行构建，镜像站点协调 |
+| Robert Watson <rwatson@FreeBSD.org> | 发布工程、安全 |
+| Maxime Henrion <mux@FreeBSD.org> | 发布工程 |
+| Bruce A. Mah <bmah@FreeBSD.org> | 发布工程、文档 |
+| George Neville-Neil <gnn@FreeBSD.org> | 发布工程 |
+| Hiroki Sato <hrs@FreeBSD.org> | 发布工程、文档 |
+| Murray Stokely <murray@FreeBSD.org> | 发布工程 |
+| Wilko Bulte <wilko@FreeBSD.org> | alpha 发行构建 |
+| Takahashi Yoshihiro <nyan@FreeBSD.org> | PC98 发行构建 |
+| Kris Kennaway <kris@FreeBSD.org> | 软件包构建 |
+| Joe Marcus Clarke <marcus@FreeBSD.org> | 软件包构建 |
+| Erwin Lansing <erwin@FreeBSD.org> | 软件包构建 |
+| Mark Linimon <linimon@FreeBSD.org> | 软件包构建 |
+| Pav Lucistnik <pav@FreeBSD.org> | 软件包构建 |
+| Colin Percival <cperciva@FreeBSD.org> | 安全官 |
+| Peter Wemm <peter@FreeBSD.org> | BitTorrent 协调 |
 
 ## 商标
 

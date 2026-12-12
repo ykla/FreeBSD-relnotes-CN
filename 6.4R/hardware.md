@@ -4,11 +4,11 @@ FreeBSD 的硬件说明针对不同平台进行了定制，因为许多设备仅
 
 FreeBSD 6.4-RELEASE 的硬件说明可在以下平台获取：
 
-- [alpha](hardware-alpha.md)
-- [amd64](hardware-amd64.md)
-- [i386](hardware-i386.md)
-- [pc98](hardware-pc98.md)
-- [powerpc](hardware-powerpc.md)
-- [sparc64](hardware-sparc64.md)
+- [alpha](https://www.freebsd.org/releases/6.4R/hardware-alpha/)
+- [amd64](https://www.freebsd.org/releases/6.4R/hardware-amd64/)
+- [i386](https://www.freebsd.org/releases/6.4R/hardware-i386/)
+- [pc98](https://www.freebsd.org/releases/6.4R/hardware-pc98/)
+- [powerpc](https://www.freebsd.org/releases/6.4R/hardware-powerpc/)
+- [sparc64](https://www.freebsd.org/releases/6.4R/hardware-sparc64/)
 
-当前正在开发的所有平台列表可在 [支持的平台](https://www.freebsd.org/platforms/) 页面上找到。
+当前所有正在开发中的平台列表可在[支持的平台](https://www.freebsd.org/platforms/)页面查看。

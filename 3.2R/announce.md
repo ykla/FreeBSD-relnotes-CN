@@ -18,11 +18,11 @@ ftp://ftp.FreeBSD.org/pub/FreeBSD
 
 或通过以下网页访问：
 
-http://www.freebsdmall.com
+<http://www.freebsdmall.com>
 
 以及
 
-http://www.cdrom.com
+<http://www.cdrom.com>
 
 还有直接从 Walnut Creek CDROM 获取：
 
@@ -38,9 +38,9 @@ Concord CA, 94520 USA
 
 **技术支持**：+1 925 603-1234
 
-**电子邮件**：info@cdrom.com
+**电子邮件**：<info@cdrom.com>
 
-**网址**：http://www.cdrom.com/
+**网址**：<http://www.cdrom.com/>
 
 此外，FreeBSD 还可通过匿名 FTP 从以下国家的[镜像站点](https://www.FreeBSD.org/handbook/mirrors.html)获取：阿根廷、澳大利亚、巴西、保加利亚、加拿大、捷克、丹麦、爱沙尼亚、芬兰、法国、德国、香港、匈牙利、冰岛、爱尔兰、以色列、日本、韩国、拉脱维亚、马来西亚、荷兰、波兰、葡萄牙、罗马尼亚、俄罗斯、斯洛文尼亚、南非、西班牙、瑞典、中国台湾、泰国、乌克兰和英国（很可能还有几个我甚至从未听说过的国家 :)）。
 

@@ -1,13 +1,13 @@
 # FreeBSD 6.4-RELEASE 发行公告
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 6.4-RELEASE 现已发布。目前 6.4-RELEASE 预计是 6-STABLE 的最后一个发行版。部分亮点：
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 6.4-RELEASE 现已发布。目前 6.4-RELEASE 预计是 6-STABLE 的最后一个发行版。部分亮点如下：
 
 - 全新且大幅改进的 NFS 锁管理器（NLM）客户端
 - 支持 Camellia 加密算法
-- 引导加载程序进行了多项更改，其中包括允许从 USB 设备启动，以及在支持 GPT 的 BIOS 上从带 GPT 标签的设备启动
-- 提供 amd64/i386 的 DVD 安装 ISO 镜像
+- 引导加载程序的更改使得可以从 USB 设备启动，以及在启用 GPT 的 BIOS 上从带 GPT 标签的设备启动等
+- amd64/i386 的 DVD 安装 ISO 镜像
 - KDE 更新至 3.5.10，GNOME 更新至 2.22.3
-- 更新了 BIND、sendmail、OpenPAM 等
+- BIND、sendmail、OpenPAM 等的更新
 
 有关新功能和已知问题的完整列表，请参见在线发行说明和勘误列表，地址如下：
 
@@ -22,7 +22,7 @@ FreeBSD 安全团队计划对 6.4-RELEASE 提供支持至 2010 年 11 月 30 日
 
 ## 可用性
 
-FreeBSD 6.4-RELEASE 现可用于 amd64、i386、pc98 和 sparc64 架构。alpha 架构的构建尚未完成，将在稍后公布。FreeBSD 6.4-RELEASE 可从可引导 ISO 镜像安装或通过网络安装；所需文件可通过 FTP 或 BitTorrent 下载，如下文所述。虽然某些较小的 FTP 镜像可能不包含所有架构，但通常都会包含较常见的架构，如 i386 和 amd64。
+FreeBSD 6.4-RELEASE 现可用于 amd64、i386、pc98 和 sparc64 架构。alpha 架构的构建尚未完成，将在稍后公布。FreeBSD 6.4-RELEASE 可从可引导 ISO 镜像安装，也可通过网络安装；所需文件可通过 FTP 或 BitTorrent 下载，如下文所述。虽然某些较小的 FTP 镜像可能不包含所有架构，但通常都会包含较常见的架构，如 i386 和 amd64。
 
 发行版 ISO 镜像的 MD5 和 SHA256 哈希值附在本消息末尾。
 
@@ -34,9 +34,9 @@ FreeBSD 6.4-RELEASE 现可用于 amd64、i386、pc98 和 sparc64 架构。alpha 
 
 ## BitTorrent
 
-6.4-RELEASE 的 ISO 可通过 BitTorrent 下载。下载这些镜像的 torrent 文件集合位于：
+6.4-RELEASE 的 ISO 镜像可通过 BitTorrent 下载。用于下载这些镜像的 torrent 文件集合位于：
 
-[http://torrents.freebsd.org:8080](http://torrents.freebsd.org:8080/)
+[http://torrents.freebsd.org:8080](http://torrents.freebsd.org:8080)
 
 ## FTP
 
@@ -63,9 +63,9 @@ FreeBSD 6.4-RELEASE 现可用于 amd64、i386、pc98 和 sparc64 架构。alpha 
 - [ftp://ftp9.us.freebsd.org/pub/FreeBSD/](ftp://ftp9.us.freebsd.org/pub/FreeBSD/)
 - [ftp://ftp11.us.freebsd.org/pub/FreeBSD/](ftp://ftp11.us.freebsd.org/pub/FreeBSD/)
 
-但在尝试这些站点之前，你可能需要先访问以下地址查看区域镜像：
+不过在尝试这些站点之前，你可能想先访问以下地址查看你所在区域的镜像：
 
-**ftp://ftp.\<你的域\>.FreeBSD.org/pub/FreeBSD**
+`ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
 
 任何额外的镜像站点将标记为 `ftp2`、`ftp3` 等。
 
@@ -73,19 +73,19 @@ FreeBSD 6.4-RELEASE 现可用于 amd64、i386、pc98 和 sparc64 架构。alpha 
 
 [http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)
 
-有关安装 FreeBSD 的说明，请参见 FreeBSD 手册第 2 章。它为新用户提供了完整的安装指南，可在以下网址在线获取：
+有关安装 FreeBSD 的说明，请参见 FreeBSD 手册第 2 章。该章为 FreeBSD 新用户提供完整的安装演练，可在以下网址在线获取：
 
 [http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/install.html)
 
 ## FreeBSD Update
 
-[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+6.4-RELEASE) 工具支持对运行早期 FreeBSD 发行版的 i386 和 amd64 系统进行二进制升级。运行 6.3-RELEASE、6.4-BETA、6.4-RC1 或 6.4-RC2 的系统可按如下方式升级：
+[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具支持对运行早期 FreeBSD 发行版的 i386 和 amd64 系统进行二进制升级。运行 6.3-RELEASE、6.4-BETA、6.4-RC1 或 6.4-RC2 的系统可按如下方式升级：
 
 ```sh
 # freebsd-update upgrade -r 6.4-RELEASE
 ```
 
-在此过程中，FreeBSD Update 可能要求用户协助合并一些配置文件，或确认自动执行的合并是否正确。
+在此过程中，FreeBSD Update 可能会要求用户协助合并一些配置文件，或确认自动执行的合并是否正确。
 
 ```sh
 # freebsd-update install
@@ -97,7 +97,7 @@ FreeBSD 6.4-RELEASE 现可用于 amd64、i386、pc98 和 sparc64 架构。alpha 
 # shutdown -r now
 ```
 
-重启后，需要再次运行 `freebsd-update` 以安装新的用户空间组件，并需要再次重启系统：
+重启后，需要再次运行 `freebsd-update` 以安装新的用户空间组件，并再次重启系统：
 
 ```sh
 # freebsd-update install
@@ -106,7 +106,7 @@ FreeBSD 6.4-RELEASE 现可用于 amd64、i386、pc98 和 sparc64 架构。alpha 
 
 注意，FreeBSD Update 将下载的升级文件存储在 **/var/db/freebsd-update**，因此在运行 `freebsd-update` 之前，**/var** 中至少应有 400MB 的可用空间；如果 **/var** 分区太小，可使用 `freebsd-update` 的 `-d` 选项指定将升级文件存储到其他目录。
 
-更多信息，请参见：
+更多信息请参见：
 
 [http://www.daemonology.net/blog/2007-11-10-freebsd-minor-version-upgrade.html](http://www.daemonology.net/blog/2007-11-10-freebsd-minor-version-upgrade.html)
 

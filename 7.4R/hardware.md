@@ -915,6 +915,7 @@ EPSON PC-386/486/586 系列（与 NEC PC-9801 系列兼容）受支持。
 - Mitsumi 专有 CD-ROM 接口（所有型号）（[mcd(4)](https://man.freebsd.org/cgi/man.cgi?query=mcd&sektion=4&format=html)）
 
 ### 3.2 以太网接口
+
 [ale(4)](https://man.freebsd.org/cgi/man.cgi?query=ale&sektion=4&format=html) 设备驱动为以下以太网控制器提供支持：
 
 - Atheros AR8113 PCI Express 快速以太网控制器
@@ -2097,6 +2098,7 @@ EPSON PC-386/486/586 系列（与 NEC PC-9801 系列兼容）受支持。
 [amd64 i386] 基于 8250、16450 和 16550 的“PC 标准”串行端口（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
 
 [uart(4)](https://man.freebsd.org/cgi/man.cgi?query=uart&sektion=4&format=html) 驱动支持以下类别的 UART：
+
 - NS8250：基于 8250、16450、16550、16650、16750 或 16950 UART 的标准硬件。
 - SCC：**scc(4)** 设备驱动支持的串行通信控制器。
 
@@ -2553,6 +2555,7 @@ EPSON PC-386/486/586 系列（与 NEC PC-9801 系列兼容）受支持。
 - VideoLogic Captivator PCI
 
 [i386] Connectix QuickCam
+
 ### 3.12 USB 设备
 
 [amd64, i386, ia64, pc98] 支持多种 USB 外围设备；已知可用的设备列于本节。由于大多数 USB 设备具有通用性，除少数例外，某一类别的任何设备都将受支持，即使未在此明确列出。

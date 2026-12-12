@@ -1,133 +1,121 @@
 # FreeBSD 5.5-RELEASE alpha 安装说明
 
-- 原文链接：[FreeBSD/alpha 5.5-RELEASE Installation Instructions](https://www.freebsd.org/releases/5.5R/installation-alpha/)
+原文链接：[FreeBSD/alpha 5.5-RELEASE Installation Instructions](https://www.freebsd.org/releases/5.5R/installation-alpha/)
 
-**The FreeBSD Project**
+**FreeBSD 项目**
 
-版权所有 © 2000, 2001, 2002, 2003, 2004, 2005, 2006 The FreeBSD Documentation Project
+版权所有 © 2000, 2001, 2002, 2003, 2004, 2005, 2006 FreeBSD 文档项目
 
-```ini
-$FreeBSD: releng/5.5/release/doc/en_US.ISO8859-1/installation/alpha/article.sgml 185279 2008-11-25 02:19:13Z hrs $
-```
-
-FreeBSD 是 FreeBSD 基金会的注册商标。
-
-IBM、AIX、EtherJet、Netfinity、OS/2、PowerPC、PS/2、S/390 和 ThinkPad 是 International Business Machines Corporation 在美国及其他国家的商标。
-
-许多制造商和销售商用来区分其产品的名称被主张为商标。凡是在本文件中出现这些名称，并且 FreeBSD 项目知晓其商标主张时，这些名称后均标注了“™”或“®”符号。
-
-## 摘要
-
-本文简要说明如何安装 FreeBSD/alpha 5.5-RELEASE，并着重介绍获取 FreeBSD 发行版的方法。同时提供了一些故障排除和常见问题解答。
+> 本文简要说明如何安装 FreeBSD/alpha 5.5-RELEASE，并着重介绍获取 FreeBSD 发行版的方法。同时提供了一些故障排除和常见问题解答。
 
 ## 1 安装 FreeBSD
 
-本节介绍安装全新 FreeBSD 发行版的过程。这些说明着重于获取 FreeBSD 5.5-RELEASE 发行版以及开始安装过程。FreeBSD 手册中的 [“安装 FreeBSD”](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html) 章节提供了关于安装程序本身的更深入信息，包括带截图的引导式操作指南。
+本节介绍安装全新 FreeBSD 发行版的过程。这些说明着重于获取 FreeBSD 5.5-RELEASE 发行版以及开始安装过程。《FreeBSD 手册》中的[“安装 FreeBSD”](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/install.html)章节提供了关于安装程序本身的更深入信息，包括带截图的引导式操作演示。
 
-如果你是从早期版本的 FreeBSD 升级，请参阅 [第 3 节](#3-升级-freebsd) 获取升级说明。
+如果你是从早期版本的 FreeBSD 升级，请参阅[第 3 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#UPGRADING)获取升级说明。
 
 ### 1.1 准备工作
 
-最重要的预安装步骤可能是阅读 FreeBSD 提供的各种说明文档。关于本次 FreeBSD 发行版的文档路线图可在 **README.TXT** 中找到，该文件通常与本文档位于同一位置；大多数文档（如发行说明和硬件兼容列表）也可在安装程序的“文档”菜单中访问。
+最重要的预安装步骤可能是阅读 FreeBSD 提供的各种说明文档。关于本次 FreeBSD 发行版的文档路线图可在 `README.TXT` 中找到，该文件通常与本文档位于同一位置；大多数文档（如发行说明和硬件兼容列表）也可在安装程序的“文档”菜单中访问。
 
-如果你有互联网连接，还可以从 [FreeBSD 项目网站](http://www.FreeBSD.org/) 获取 FreeBSD [FAQ](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/faq/) 和 [手册](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/) 的在线版本。
+如果你有互联网连接，还可以从 [FreeBSD 项目网站](http://www.freebsd.org/) 获取 FreeBSD [FAQ](http://www.freebsd.org/doc/en_US.ISO8859-1/books/faq/) 和[手册](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/)的在线版本。
 
-这套文档看起来可能令人生畏，但花时间阅读它们将节省你大量时间。熟悉可用的资源在安装过程中遇到问题时也会有所帮助。
+这套文档看起来可能令人生畏，但花时间阅读它们将以数倍的方式节省你的时间。熟悉可用的资源在安装过程中遇到问题时也会有所帮助。
 
-即使最周密的计划有时也会出错，因此如果遇到问题，请参阅 [第 4 节](#4-故障排除)，其中包含有价值的故障排除信息。你还应该在安装前阅读最新的 **ERRATA.TXT** 副本，因为它会提醒你注意特定发行版在发布后报告的任何问题。
+即使最周密的计划有时也会出错，因此如果遇到问题，请参阅[第 4 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#TROUBLE)，其中包含有价值的故障排除信息。你还应该在安装前阅读最新的 `ERRATA.TXT` 副本，因为它会提醒你注意特定发行版在发布后报告的任何问题。
 
->**重要**
+> **重要**
 >
-> 尽管 FreeBSD 尽力防止数据意外丢失，但如果操作失误，仍然极有可能 *清除整个磁盘*。在进入最终的 FreeBSD 安装菜单之前，请确保已充分备份所有重要数据。
+> 尽管 FreeBSD 会尽力防止意外丢失数据，但如果你操作失误，这次安装仍然完全可能**抹掉你的整个磁盘**。除非你先充分备份了所有重要数据，否则请不要进入最后的 FreeBSD 安装菜单。
 
 ### 1.2 硬件要求
 
-FreeBSD/alpha 支持 **HARDWARE.TXT** 中所述的平台。
+适用于 Alpha/AXP 的 FreeBSD 支持 `HARDWARE.TXT` 中描述的平台。
 
-你需要为 FreeBSD/alpha 准备一块专用磁盘。目前无法与其他操作系统共享磁盘。此磁盘需要连接到 SRM 固件支持的 SCSI 控制器，或连接到 IDE 磁盘（假设你的机器中的 SRM 支持从 IDE 磁盘启动）。
+FreeBSD/alpha 需要一块专用磁盘。目前无法与其他操作系统共用一块磁盘。该磁盘需要连接到 SRM 固件支持的 SCSI 控制器，或者，如果机器中的 SRM 支持从 IDE 磁盘引导，也可以使用 IDE 磁盘。
 
-你的根文件系统 *必须* 位于磁盘的第一个分区（分区 `a`）才能启动。
+要使磁盘可引导，你的根文件系统**必须**位于该磁盘的第一个分区（分区 `a`）上。
 
-你需要平台的 SRM 控制台固件。在某些情况下，可以在 AlphaBIOS（或 ARC）固件和 SRM 之间切换。在其他情况下，需要从供应商网站下载新固件。
+你需要适用于你平台的 SRM 控制台固件。在某些情况下，可以在 AlphaBIOS（或 ARC）固件与 SRM 之间切换。在另一些情况下，则需要从厂商网站下载新固件。
 
-如果你不熟悉为 FreeBSD 配置硬件，务必阅读 **HARDWARE.TXT** 文件；其中包含 FreeBSD 支持哪些硬件的重要信息。
+如果你不熟悉如何为 FreeBSD 配置硬件，请务必阅读 `HARDWARE.TXT` 文件；其中包含有关 FreeBSD 支持哪些硬件的重要信息。
 
 ### 1.3 软盘镜像说明
 
-根据你选择的 FreeBSD 安装方式，可能需要创建一组软盘（通常是三张）来启动安装过程。本节简要说明如何从 CDROM 安装或从互联网创建这些软盘。注意，在从 CDROM 启动安装的常见情况下，如果你的机器支持可启动 CDROM，本节所述步骤不需要，可以跳过。
+根据你选择安装 FreeBSD 的方式，你可能需要制作一组软盘（通常三张）来开始安装过程。本节简要说明如何从 CDROM 安装或通过互联网制作这些软盘。请注意，常见的从 CDROM 在支持可引导 CDROM 的机器上安装 FreeBSD 的情形，不需要本节所述的步骤，可以跳过。
 
-对于大多数 CDROM 或网络安装，你需要从 **floppies/** 目录复制到实际软盘上的只有 **boot.flp** 和 **kernX.flp** 镜像（用于 1.44MB 软盘）。
+对于大多数 CDROM 或网络安装，你只需从 `floppies/` 目录把 `boot.flp` 和 `kernX.flp` 镜像（用于 1.44MB 软盘）复制到实际软盘上。
 
-通过网络获取这些镜像很简单。只需从 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 或手册的 [FTP 站点](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html) 部分列出的众多镜像之一，或 [http://mirrorlist.FreeBSD.org/](http://mirrorlist.FreeBSD.org/) 网页上获取 `release`/floppies/boot.flp 和所有 `release`/floppies/kernX.flp 文件。
+通过网络获取这些镜像很容易。只需从 [ftp://ftp.FreeBSD.org/](ftp://ftp.freebsd.org/)、《手册》的 [FTP 站点](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)一节列出的众多镜像之一，或 [http://mirrorlist.FreeBSD.org/](http://mirrorlist.freebsd.org/) 网页获取 `release/floppies/boot.flp` 以及所有 `release/floppies/kernX.flp` 文件。
 
-准备几张空白、刚格式化的软盘，将 **boot.flp** 镜像复制到一张软盘，将 **kernX.flp** 文件复制到其他软盘。这些镜像 *不是* DOS 文件。你不能简单地将它们作为常规文件复制到 DOS 或 UFS 软盘上，需要使用 DOS 下的 `fdimage.exe`（参见 CDROM 上的 **tools** 目录或 FreeBSD FTP 镜像）或 UNIX 中的 [dd(1)](http://www.freebsd.org/cgi/man.cgi?query=dd&sektion=1&manpath=FreeBSD+5.5-RELEASE) 命令进行“镜像”复制。
+准备几张空白、刚格式化过的软盘，用镜像方式把 `boot.flp` 复制到其中一张，把 `kernX.flp` 文件复制到其余软盘。这些镜像**不是** DOS 文件。你不能像普通文件那样简单地复制到 DOS 或 UFS 软盘，而需要在 DOS 下用 `fdimage.exe`（见 CDROM 或 FreeBSD FTP 镜像上的 `tools` 目录），或在 UNIX 下用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 命令，把它们以“镜像”方式复制到软盘。
 
-例如，从 DOS 创建内核软盘镜像，可以执行类似以下操作：
+例如，在 DOS 下制作内核软盘镜像，可以这样做：
 
 ```sh
 C> fdimage boot.flp a:
 ```
 
-假设你已将 `fdimage.exe` 和 `boot.flp` 复制到某个目录。当然，对 **kernX.flp** 文件也是如此。
+这里假设你已把 `fdimage.exe` 和 `boot.flp` 复制到某个目录中。当然，对 `kernX.flp` 文件也应照做。
 
-如果从 UNIX 机器创建启动软盘，可能会发现以下命令有效：
+如果你在 UNIX 机器上制作引导软盘，可能会发现：
 
 ```sh
 # dd if=floppies/boot.flp of=/dev/rfd0
 ```
 
-或：
+或
 
 ```sh
 # dd if=floppies/boot.flp of=/dev/fd0
 ```
 
-或：
+或
 
 ```sh
 # dd if=floppies/boot.flp of=/dev/floppy
 ```
 
-具体取决于你的硬件和操作系统环境（不同版本的 UNIX 对软盘驱动器有不同的命名）。
+都可以正常工作，具体取决于你的硬件和操作系统环境（不同版本的 UNIX 对软盘驱动器有不同的命名）。
 
 ### 1.4 从 CDROM 或互联网安装 FreeBSD
 
-最简单的安装方式是从 CDROM 安装。如果你有受支持的 CDROM 驱动器和 FreeBSD 安装 CDROM，可以直接从 CDROM 启动 FreeBSD。将 CDROM 放入驱动器并输入以下命令启动安装（如有必要，替换为适当的 CDROM 驱动器名称）：
+最简单的安装方式是使用 CDROM。如果你有受支持的 CDROM 驱动器和 FreeBSD 安装光盘，可以直接从 CDROM 引导 FreeBSD。将光盘放入驱动器，并输入以下命令开始安装（必要时替换为相应的 CDROM 驱动器名称）：
 
 ```sh
->>> boot dka0
+>>>boot dka0
 ```
 
-或者，你可以从软盘启动安装。应使用 [第 1.3 节](#13-软盘镜像说明) 中的说明从 **floppies/boot.flp** 和 **floppies/kernX.flp** 文件构建一组 FreeBSD 启动软盘。在 SRM 控制台提示符（`>>>`）下，只需插入 **boot.flp** 软盘并输入以下命令启动安装：
+另外，你也可以从软盘引导安装。应按[第 1.3 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#FLOPPIES)中的说明，用 `floppies/boot.flp` 和 `floppies/kernX.flp` 文件制作一套 FreeBSD 引导软盘，然后开始安装。在 SRM 控制台提示符（`>>>`）下，插入 `boot.flp` 软盘并输入以下命令开始安装：
 
 ```sh
->>> boot dva0
+>>>boot dva0
 ```
 
-在提示时插入其他软盘，最终将到达安装程序的第一个屏幕。
+按提示插入其他软盘，最终会进入安装程序的首屏。
 
 ### 1.5 各种安装类型的详细说明
 
-一旦你以某种方式进入初始安装屏幕，应该能够按照各种菜单提示进行操作。如果你以前从未使用过 FreeBSD 安装程序，也建议阅读“文档”子菜单中的一些文档以及第一个菜单上的通用“Usage”说明。
+无论你以何种方式进入初始安装界面，接下来都应该能够按照菜单提示继续操作。如果你以前从未使用过 FreeBSD 安装程序，也建议你阅读“文档”子菜单中的一些文档，以及第一个菜单中的一般“用法”说明。
 
->**注意**
+> **注意**
 >
-> 如果在某个屏幕卡住，按 **F1** 键可获取该特定章节的在线文档。
+> 如果卡在某个界面，请按 `F1` 键获取与该部分相关的联机文档。
 
-如果你从未安装过 FreeBSD，建议使用“Standard”安装模式，因为它确保你会经过所有重要的检查清单项。如果你对 FreeBSD 安装过程非常熟悉并且 *确切* 知道要做什么，可使用“Express”或“Custom”安装选项。如果你要升级现有系统，使用“Upgrade”选项。
+如果你以前从未安装过 FreeBSD（即使安装过也一样），“标准”（Standard）安装模式是最受推荐的，因为它确保你会依次访问所有重要的清单项目。如果你对 FreeBSD 安装过程已经相当熟悉，并且**确切**知道自己想做什么，可以使用“快速”（Express）或“自定义”（Custom）安装选项。如果你要升级现有系统，请使用“升级”（Upgrade）选项。
 
-FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 和 UFS 分区作为安装媒体；以下列出每种媒体类型的安装提示。
+FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 和 UFS 分区作为安装介质；下面列出了从各类介质安装的更多提示。
 
-安装过程完成后，你可以通过在 SRM 提示符下输入类似以下命令来启动 FreeBSD/alpha：
+安装过程完成后，你可以在 SRM 提示符下输入类似下面的命令来启动 FreeBSD/alpha：
 
 ```sh
->>> boot dkc0
+>>>boot dkc0
 ```
 
-此命令指示固件从指定磁盘启动。要查找机器中磁盘的 SRM 名称，使用命令 `show devices`：
+这会指示固件引导指定的磁盘。要查找机器中磁盘的 SRM 名称，请使用 `show device` 命令：
 
 ```sh
->>> show devices
+>>>show device
 dka0.0.0.4.0               DKA0           TOSHIBA CD-ROM XM-57  3476
 dkc0.0.0.1009.0            DKC0                       RZ1BB-BS  0658
 dkc100.1.0.1009.0          DKC100             SEAGATE ST34501W  0015
@@ -138,15 +126,15 @@ pqa0.0.0.4.0               PQA0                       PCI EIDE
 pqb0.0.1.4.0               PQB0                       PCI EIDE
 ```
 
-此示例来自 Digital Personal Workstation 433au，显示连接到机器的三个磁盘。第一个是 CDROM `dka0`，另外两个是磁盘 `dkc0` 和 `dkc100`。
+此示例来自一台 Digital Personal Workstation 433au，显示了连接到该机器的三块磁盘。第一块是名为 `dka0` 的 CDROM，另外两块是磁盘，分别名为 `dkc0` 和 `dkc100`。
 
-可以使用 `-file` 和 `-flags` 选项指定要加载的内核文件和使用的启动选项，例如：
+你可以使用 `-file` 和 `-flags` 选项指定要加载的内核文件和引导选项，例如：
 
 ```sh
 >>> boot -file kernel.old -flags s
 ```
 
-要使 FreeBSD/alpha 自动启动，使用以下命令：
+要让 FreeBSD/alpha 自动引导，请使用以下命令：
 
 ```sh
 >>> set boot_osflags a
@@ -156,43 +144,43 @@ pqb0.0.1.4.0               PQB0                       PCI EIDE
 
 #### 1.5.1 从网络 CDROM 安装
 
-如果你只想从本地 CDROM 驱动器安装，请参阅 [第 1.4 节](#14-从-cdrom-或互联网安装-freebsd)。如果你的系统没有 CDROM 驱动器，想使用另一台你有网络连接的机器的 CDROM 驱动器中的 FreeBSD 发行版 CD，有几种方式：
+如果你只是想从本地 CDROM 驱动器安装，请参阅[第 1.4 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#START-INSTALLATION)。如果你的系统没有 CDROM 驱动器，而想使用另一台与你网络连通的机器上的 FreeBSD 发行光盘，也有几种做法：
 
-- 如果你可以直接从某台 FreeBSD 机器的 CDROM 驱动器通过 FTP 安装 FreeBSD，操作很简单：确保 FTP 服务器正在运行，然后使用 [vipw(8)](http://www.freebsd.org/cgi/man.cgi?query=vipw&sektion=8&manpath=FreeBSD+5.5-RELEASE) 命令在密码文件中添加以下行：
+- 如果你能直接从某台 FreeBSD 机器的 CDROM 驱动器 FTP 安装 FreeBSD，那就很简单：确保 FTP 服务器正在运行，然后（使用 [vipw(8)](https://man.freebsd.org/cgi/man.cgi?query=vipw&sektion=8&format=html) 命令）只需在口令文件中加入以下行：
 
-```sh
-ftp:*:99:99::0:0:FTP:/cdrom:/sbin/nologin
-```
+  ```sh
+  ftp:*:99:99::0:0:FTP:/cdrom:/sbin/nologin
+  ```
 
-在运行安装的机器上，进入 Options 菜单并将 Release Name 设置为 `any`。然后选择 `FTP` 作为 Media 类型，并在 ftp 站点菜单中选择“URL”后输入 `ftp://machine`。
+  在运行安装程序的机器上，进入“选项”菜单，将 Release Name 设为 `any`。然后在 ftp 站点菜单中选择“URL”，选择介质类型 `FTP`，并输入 `ftp://machine`（其中 *machine* 为那台机器的名称）。
 
->**警告**
->
-> 这可能允许本地网络（或互联网）上的任何人对此机器进行“匿名 FTP”连接，这可能不是所希望的。
+  > **警告**
+  >
+  > 这可能允许本地网络（或互联网）上的任何人以“匿名 FTP”方式连接这台机器，而这也许并非你所希望的。
 
-- 如果你更愿意使用 NFS 直接将 CDROM 导出给你要安装的机器，需要先在 **/etc/exports** 文件中（在有 CDROM 驱动器的机器上）添加条目。以下示例允许 `ziggy.foo.com` 在安装期间通过 NFS 直接挂载 CDROM：
+- 如果你更愿意直接用 NFS 将 CDROM 导出给要安装的机器，你需要先在（装有 CDROM 的机器上）`/etc/exports` 文件中加入一条记录。下面的示例允许机器 `ziggy.foo.com` 在安装期间直接通过 NFS 挂载该 CDROM：
 
-```sh
-/cdrom          -ro             ziggy.foo.com
-```
+  ```sh
+  /cdrom          -ro             ziggy.foo.com
+  ```
 
-有 CDROM 的机器还必须配置为 NFS 服务器。如果你不确定如何操作，那么 NFS 安装可能不是最佳选择，除非你愿意阅读 [rc.conf(5)](http://www.freebsd.org/cgi/man.cgi?query=rc.conf&sektion=5&manpath=FreeBSD+5.5-RELEASE) 并进行适当配置。假设这部分顺利完成，在目标机器安装时应能输入 `cdrom-host:/cdrom` 作为 NFS 安装的路径，例如 `wiggy:/cdrom`。
+  当然，装有 CDROM 的机器还必须配置为 NFS 服务器；如果你不确定如何配置，那么除非你愿意阅读 [rc.conf(5)](https://man.freebsd.org/cgi/man.cgi?query=rc.conf&sektion=5&format=html) 并正确配置，否则 NFS 安装可能不是你的最佳选择。假设这一步进展顺利，在安装目标机器时，你可以为 NFS 安装输入 `cdrom-host:/cdrom` 作为路径，例如 `wiggy:/cdrom`。
 
 #### 1.5.2 从软盘安装
 
-如果必须从软盘安装（无论是由于硬件不受支持还是因为你喜欢用困难的方式做事），必须先为安装准备一些软盘。
+如果你必须从软盘安装（可能是因为硬件不受支持，也可能只是喜欢折腾），首先需要准备一些软盘。
 
-首先，按照 [第 1.3 节](#13-软盘镜像说明) 的说明制作启动软盘。
+首先，按[第 1.3 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#FLOPPIES)所述制作引导软盘。
 
-其次，仔细阅读 [第 2 节](#2-发行版格式) 并特别注意“Distribution Format”部分，因为它描述了哪些文件需要放到软盘上，哪些可以安全跳过。
+其次，仔细阅读[第 2 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#LAYOUT)，特别留意“发行版格式”一节，因为它说明了需要放到软盘上哪些文件，以及可以安全跳过哪些文件。
 
-接下来，你至少需要足够多的 1.44MB 软盘来容纳 **bin**（二进制发行版）目录中的所有文件。如果在 DOS 下准备这些软盘，这些软盘 *必须* 使用 MS-DOS 命令 `FORMAT` 格式化。如果使用 Windows，使用 Windows 文件管理器的格式化命令。
+接下来，你至少需要足够多的 1.44MB 软盘来容纳 `bin`（二进制发行版）目录中的所有文件。如果你是在 DOS 下准备这些软盘，则**必须**使用 MS-DOS 的 `FORMAT` 命令格式化。如果你使用 Windows，请使用 Windows 文件管理器的格式化命令。
 
->**重要**
+> **重要**
 >
-> 软盘通常以“出厂预格式化”形式销售。虽然方便，但过去用户报告的许多问题都源于使用不当格式化的媒体。请自行重新格式化以确保无误。
+> 软盘常常是“出厂已格式化”的。这虽然方便，但过去用户报告的许多问题正是由格式不正确的介质造成的。为保险起见，请自己重新格式化一遍。
 
-如果从另一台 FreeBSD 机器创建软盘，格式化仍然是个好主意，尽管不需要在每个软盘上放置 DOS 文件系统。可以使用 [disklabel(8)](http://www.freebsd.org/cgi/man.cgi?query=disklabel&sektion=8&manpath=FreeBSD+5.5-RELEASE) 和 [newfs(8)](http://www.freebsd.org/cgi/man.cgi?query=newfs&sektion=8&manpath=FreeBSD+5.5-RELEASE) 命令在软盘上放置 UFS 文件系统：
+如果你是在另一台 FreeBSD 机器上制作软盘，格式化仍然是个好主意，尽管你不必在每张软盘上放一个 DOS 文件系统。你可以使用 [disklabel(8)](https://man.freebsd.org/cgi/man.cgi?query=disklabel&sektion=8&format=html) 和 [newfs(8)](https://man.freebsd.org/cgi/man.cgi?query=newfs&sektion=8&format=html) 命令在软盘上创建 UFS 文件系统，如下面的命令序列所示：
 
 ```sh
 # fdformat -f 1440 fd0
@@ -200,142 +188,142 @@ ftp:*:99:99::0:0:FTP:/cdrom:/sbin/nologin
 # newfs -i 65536 /dev/fd0
 ```
 
-为 DOS 或 UFS 格式化软盘后，需要将文件复制到它们上面。发行版文件的大小使得一张软盘可容纳一个文件。每个发行版应放在软盘上各自的子目录中，例如：**a:\bin\bin.inf**、**a:\bin\bin.aa**、**a:\bin\bin.ab**……
+把软盘格式化为 DOS 或 UFS 之后，你需要把文件复制上去。发行版文件经过切分，一张软盘正好容纳一个文件。每个发行版应放在软盘上各自的子目录中，例如：`a:\bin\bin.inf`、`a:\bin\bin.aa`、`a:\bin\bin.ab`……
 
->**重要**
+> **重要**
 >
-> **bin.inf** 文件也需要放在 **bin** 集的第一张软盘上，因为安装程序会读取它以确定在获取和拼接发行版时还要查找多少个附加部分。将发行版放到软盘上时，**distname.inf** 文件 *必须* 占据每个发行版集的第一张软盘。
+> `bin.inf` 文件也必须放在 `bin` 集合的第一张软盘上，因为安装程序要读取它，以确定在获取和拼接发行版时需要查找多少个分片。把发行版放到软盘上时，`distname.inf` 文件**必须**位于每个发行版集合的第一张软盘上。
 
-到达安装的 Media 屏幕时，选择“Floppy”，系统会提示你完成其余步骤。
+进入安装程序的介质选择界面后，选择“Floppy”，其余步骤会有提示。
 
 #### 1.5.4 从 QIC/SCSI 磁带安装
 
-从磁带安装时，安装程序期望文件简单地以 tar 格式存储在磁带上。因此，在获取你感兴趣的发行版的所有文件后，使用 [tar(1)](http://www.freebsd.org/cgi/man.cgi?query=tar&sektion=1&manpath=FreeBSD+5.5-RELEASE) 将它们写入磁带，命令类似于：
+从磁带安装时，安装程序期望文件以 tar 格式直接写入磁带，因此在获取你所需发行版的所有文件后，只需使用 [tar(1)](https://man.freebsd.org/cgi/man.cgi?query=tar&sektion=1&format=html) 将它们写入磁带，命令大致如下：
 
 ```sh
 # cd /where/you/have/your/dists
 # tar cvf /dev/sa0 dist1 .. dist2
 ```
 
-进行安装时，还应确保在某个临时目录中留出足够空间以容纳所创建磁带的 *全部* 内容。由于磁带的非随机访问特性，这种安装方法需要相当多的临时存储空间。你应该预计需要与磁带上写入的内容同样多的临时存储空间。
+安装时，还应确保为某个临时目录（你可以选择）留出足够空间，以容纳所创建磁带的**全部**内容。由于磁带不支持随机访问，这种安装方式需要相当多的临时存储空间。你应预计所需的临时空间与你写入磁带的数据量相当。
 
->**注意**
+> **注意**
 >
-> 进行安装时，必须在从启动软盘启动 *之前* 将磁带放入驱动器。否则安装“探测”可能无法找到它。
+> 进行安装时，磁带必须**在**从引导软盘引导**之前**就放入驱动器。否则安装程序的“探测”可能找不到它。
 
-现在按照 [第 1.3 节](#13-软盘镜像说明) 的说明创建启动软盘并继续安装。
+现在，按[第 1.3 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#FLOPPIES)所述制作引导软盘，然后继续安装。
 
-#### 1.5.5 通过网络使用 FTP 或 NFS 安装
+#### 1.5.5 通过 FTP 或 NFS 从网络安装
 
-按照第一节所述制作启动软盘后，可以使用三种连接类型之一通过网络加载其余安装内容：串口、并口或以太网。
+按第一节所述制作好引导软盘后，你可以通过三种连接方式之一从网络加载其余安装内容：串口、并口或以太网。
 
 ##### 1.5.5.1 串口
 
-SLIP 支持相当原始，主要限于硬连线链路，例如两台计算机之间运行的串行电缆。该链路必须是硬连线的，因为 SLIP 安装目前不提供拨号功能。如果需要使用调制解调器拨号或以其他方式与链路对话后再连接，应使用 PPP 工具。
+SLIP 支持相当原始，主要限于硬连线链路，例如两台计算机之间的串行电缆。链路必须是硬连线的，因为 SLIP 安装目前不提供拨号功能。如果你需要用调制解调器拨出，或先与链路对话再连接，则应改用 PPP 工具。
 
-如果使用 PPP，确保手头有互联网服务提供商的 IP 地址和 DNS 信息，因为你在安装过程的早期就需要知道这些信息。你可能还需要知道自己的 IP 地址，不过 PPP 支持动态地址协商，如果 ISP 支持，可能可以直接从 ISP 获取此信息。
+如果你使用 PPP，请确保手边有互联网服务提供商的 IP 地址和 DNS 信息，因为在安装过程的早期就会用到。你可能还需要知道自己的 IP 地址，不过 PPP 支持动态地址协商，如果 ISP 支持，可以直接从 ISP 获取该信息。
 
-你还需要了解如何使用各种“AT 命令”通过特定品牌的调制解调器拨号，因为 PPP 拨号器仅提供非常简单的终端仿真程序。
+你还需要知道如何使用各种“AT 命令”以通过你的调制解调器拨出，因为 PPP 拨号器只提供一个非常简单的终端模拟器。
 
 ##### 1.5.5.2 并口
 
-如果有到另一台 FreeBSD 或 Linux 机器的硬连线连接，还可以考虑通过“laplink”式并口电缆安装。并口的数据传输率远高于串行线路通常可能的速率（最高 50k/sec），因此安装更快。以这种方式使用点对点并口电缆时，通常不需要使用“真实”IP 地址，一般只需为链路两端使用 RFC 1918 风格的地址（例如 `10.0.0.1`、`10.0.0.2` 等）。
+如果有到另一台 FreeBSD 或 Linux 机器的硬连线连接，你也可以考虑通过“laplink”式并口电缆安装。并口的数据速率比串口通常能达到的高得多（可达 50k/秒），因此安装更快。以这种方式使用点对点并口电缆时，通常不需要使用“真实”的 IP 地址，一般只需在链路两端使用 RFC 1918 风格的地址（如 `10.0.0.1`、`10.0.0.2` 等）。
 
->**重要**
+> **重要**
 >
-> 如果使用 Linux 机器而非 FreeBSD 机器作为 PLIP 对端，还需在 TCP/IP 设置屏幕的“ifconfig 附加选项”字段中指定 `link0`，以兼容 Linux 略有差异的 PLIP 协议。
+> 如果你使用 Linux 机器而不是 FreeBSD 机器作为 PLIP 对端，你还必须在 TCP/IP 设置界面的“ifconfig 额外选项”字段中指定 `link0`，以兼容 Linux 略有不同的 PLIP 协议。
 
 ##### 1.5.5.3 以太网
 
-FreeBSD 支持大多数常见的以太网卡；支持的网卡列表作为 FreeBSD 硬件说明的一部分提供（参见启动软盘的“文档”菜单或 CDROM 顶级目录中的 **HARDWARE.TXT**）。如果使用受支持的 PCMCIA 以太网卡之一，还要确保在笔记本电脑开机 *之前* 插入。遗憾的是，FreeBSD 目前在安装期间不支持“热插拔”PCMCIA 卡。
+FreeBSD 支持大多数常见的以太网卡；受支持网卡的表格包含在 FreeBSD 硬件说明中（见引导软盘“文档”菜单中或 CDROM 根目录下的 `HARDWARE.TXT`）。如果你使用的是受支持的 PCMCIA 以太网卡，请务必在笔记本电脑开机**之前**插入。遗憾的是，FreeBSD 目前不支持在安装期间“热插拔”PCMCIA 卡。
 
-你还需要知道你在网络上的 IP 地址、子网的 `netmask` 值以及你的机器名称。系统管理员可以告诉你哪些值适合你的特定网络设置。如果要通过名称而非 IP 地址引用其他主机，还需要名称服务器，可能还需要网关地址（如果使用 PPP，则是提供商的 IP 地址）以便与之通信。如果要通过 HTTP 代理进行 FTP 安装（见下文），还需要代理地址。
+你还需要知道自己在网络中的 IP 地址、子网的 `netmask` 值以及机器名。系统管理员可以告诉你哪些值适合你的特定网络设置。如果你打算用名称而不是 IP 地址引用其他主机，还需要一个名称服务器，可能还需要网关地址（如果你使用 PPP，就是提供商的 IP 地址）来与它通信。如果你想通过 HTTP 代理以 FTP 方式安装（见下文），还需要代理的地址。
 
-如果你不知道这些问题的答案，那么在尝试此类安装之前应该 *先* 与系统管理员讨论。在活动的网络上使用随机选择的 IP 地址或网络掩码几乎肯定无法工作，并且可能会招致系统管理员的一番训诫。
+如果你不知道这些问题的答案，那么在尝试此类安装**之前**，你真的应该先咨询系统管理员。在正在运行的网络上随便选择一个 IP 地址或子网掩码几乎注定失败，而且很可能招来管理员的一顿说教。
 
-一旦某种网络连接正常工作，安装就可以通过 NFS 或 FTP 继续。
+一旦某种网络连接正常工作，安装就可以通过 NFS 或 FTP 继续进行。
 
 ##### 1.5.5.4 NFS 安装提示
 
-NFS 安装相当直接：只需将你想要的 FreeBSD 发行版文件复制到某个服务器上，然后将 NFS 媒体选择指向它。
+NFS 安装相当直接：只需把你想要的 FreeBSD 发行版文件复制到某台服务器上，然后在 NFS 介质选择中指向它。
 
-如果此服务器仅支持“特权端口”访问（这通常是 Sun 和 Linux 工作站的默认设置），你可能需要在 Options 菜单中设置此选项才能继续安装。
+如果该服务器只支持“特权端口”访问（这通常是 Sun 和 Linux 工作站的默认设置），你可能需要先在“选项”菜单中设置此项，安装才能继续。
 
-如果以太网卡质量较差导致传输速率很慢，你可能还希望切换相应的 Options 标志。
+如果你有一块质量不佳、传输速率很慢的以太网卡，也可以切换相应的“选项”标志。
 
-为使 NFS 安装正常工作，服务器还必须支持“子目录挂载”，例如，如果 FreeBSD 发行版目录位于 `wiggy:/usr/archive/stuff/FreeBSD`，则 `wiggy` 必须允许直接挂载 `/usr/archive/stuff/FreeBSD`，而不仅仅是 `/usr` 或 `/usr/archive/stuff`。
+为使 NFS 安装正常工作，服务器还必须支持“子目录挂载”，例如，如果你的 FreeBSD 发行版目录位于 `wiggy:/usr/archive/stuff/FreeBSD`，那么 `wiggy` 必须允许直接挂载 `/usr/archive/stuff/FreeBSD`，而不仅仅是 `/usr` 或 `/usr/archive/stuff`。
 
-在 FreeBSD 的 **/etc/exports** 文件中，这由 `-alldirs` 选项控制。其他 NFS 服务器可能有不同的约定。如果从服务器收到 `Permission Denied` 消息，则很可能没有正确启用此功能。
+在 FreeBSD 的 `/etc/exports` 文件中，这由 `-alldirs` 选项控制。其他 NFS 服务器可能有不同的约定。如果你从服务器收到 `Permission Denied` 消息，很可能是因为没有正确启用此项。
 
 ##### 1.5.5.5 FTP 安装提示
 
-可以从任何包含相当新的 FreeBSD 版本的镜像站点进行 FTP 安装。安装期间的 FTP 站点菜单提供了几乎适用于世界上任何位置的合理选择列表。
+FTP 安装可以从任何包含较新 FreeBSD 版本的镜像站点进行。安装期间，FTP 站点菜单中提供了适合世界上几乎所有地点的完整选项菜单。
 
-如果你要从此菜单中未列出的其他 FTP 站点安装，或者无法正确配置名称服务器，还可以通过在该菜单中选择“URL”选项来指定自己的 URL。URL 可以包含主机名或 IP 地址，因此在没有名称服务器的情况下，类似以下的形式也可以工作：
+如果你要从该菜单未列出的其他 FTP 站点安装，或者在正确配置名称服务器时遇到困难，也可以在该菜单中选择“URL”来自行指定 URL。URL 可以包含主机名或 IP 地址，因此在没有名称服务器的情况下，类似下面的内容也可以使用：
 
 ```sh
 ftp://216.66.64.162/pub/FreeBSD/releases/alpha/4.2-RELEASE
 ```
 
-有三种 FTP 安装模式可供使用：
+你可以使用三种 FTP 安装模式：
 
-- **FTP**：此方法使用标准的“Active”模式进行传输，由服务器向客户端发起连接。这在大多数防火墙下无法工作，但通常在不支持被动模式的旧 FTP 服务器上效果最佳。如果被动模式连接挂起，请尝试此模式。
-- **FTP Passive**：设置 FTP“Passive”模式，阻止服务器向客户端打开连接。此选项最适合需要通过不允许在随机端口地址上进行传入连接的防火墙的用户。
-- **通过 HTTP 代理的 FTP**：此选项指示 FreeBSD 使用 HTTP 连接到代理进行所有 FTP 操作。代理将翻译请求并将其发送到 FTP 服务器。这允许用户通过完全不允许 FTP 但提供 HTTP 代理的防火墙。除了 FTP 服务器外，还必须指定代理的主机名。
+- FTP：此方法使用标准的“主动”传输模式，由服务器发起与客户端的连接。这种方式无法穿过大多数防火墙，但通常最适合不支持被动模式的旧 FTP 服务器。如果你的连接在被动模式下挂起，可以试试这个。
+- FTP 被动模式：此模式设置 FTP 的“被动”模式，阻止服务器向客户端发起连接。对于需要通过不允许随机端口入站连接的防火墙的用户，这是最佳选择。
+- 通过 HTTP 代理进行 FTP：此选项指示 FreeBSD 使用 HTTP 连接代理来执行所有 FTP 操作。代理会转换请求并将其发送给 FTP 服务器。这使用户能够穿过完全不允许 FTP、但提供 HTTP 代理的防火墙。除了 FTP 服务器之外，你还必须指定代理的主机名。
 
-在极少数情况下，如果有不通过 HTTP 的 FTP 代理，可以将 URL 指定为类似以下形式：
+  在极少数情况下，如果你的 FTP 代理不经过 HTTP，可以将 URL 指定为类似：
 
-```sh
-ftp://foo.bar.com:port/pub/FreeBSD
-```
+  ```sh
+  ftp://foo.bar.com:port/pub/FreeBSD
+  ```
 
-在上述 URL 中，`port` 是代理 FTP 服务器的端口号。
+  在上面的 URL 中，*port* 是代理 FTP 服务器的端口号。
 
 #### 1.5.6 串口控制台用户提示
 
-如果你想在仅使用串口的机器上安装 FreeBSD（例如你没有或不想使用 VGA 卡），请按照以下步骤操作：
+如果你想仅使用串口在机器上安装 FreeBSD（例如你没有 VGA 卡或不想使用它），请按以下步骤操作：
 
-1. 将某种 ANSI（vt100）兼容终端或终端仿真程序连接到正在安装 FreeBSD 的 PC 的 **COM1** 端口。
-2. 拔下键盘（没错，就是这样！），然后在键盘拔下的情况下，根据你拥有的安装媒体类型，尝试从软盘或安装 CDROM 启动。
-3. 如果串口控制台没有任何输出，请重新插上键盘。如果从 CDROM 启动，听到蜂鸣声后即进入步骤 5。
-4. 如果从软盘启动，当磁盘访问停止时，插入第一张 **kernX.flp** 磁盘并按 **Enter**。当此磁盘访问完成时，插入下一张 **kernX.flp** 磁盘并按 **Enter**，重复此操作直到所有 **kernX.flp** 磁盘都已插入。当磁盘活动完成时，重新插入 **boot.flp** 软盘并按 **Enter**。
-5. 听到蜂鸣声后，按数字键 **6**，然后输入：
+1. 将某种 ANSI（vt100）兼容终端或终端模拟程序连接到正在安装 FreeBSD 的 PC 的 `COM1` 端口。
+2. 拔下键盘（是的，没错！），然后在拔下键盘的状态下，根据你拥有的安装介质类型，尝试从软盘或安装光盘引导。
+3. 如果串口控制台上没有任何输出，请重新插上键盘。如果你是从 CDROM 引导，在听到蜂鸣声后立即转到[第 5 步](https://www.freebsd.org/releases/5.5R/installation-alpha/#HITSPACE)。
+4. 如果从软盘引导，当磁盘访问停止时，插入第一张 `kernX.flp` 磁盘并按 `Enter`。当该磁盘访问结束后，插入下一张 `kernX.flp` 磁盘并按 `Enter`，重复此操作直至所有 `kernX.flp` 磁盘都已插入。磁盘活动结束后，重新插入 `boot.flp` 软盘并按 `Enter`。
+5. 听到蜂鸣声后，输入数字 `6`，然后输入
 
-```sh
-boot -h
-```
+   ```sh
+   boot -h
+   ```
 
-现在你应该肯定可以在串口上看到所有内容。如果仍然不行，请检查串口电缆以及终端仿真程序或实际终端设备的设置。它应设置为 9600 波特、8 位、无奇偶校验。
+   此时你一定能在串口上看到所有内容。如果仍然不行，请检查串口线缆以及终端模拟程序或实际终端设备的设置。应设置为 9600 波特率、8 位、无奇偶校验。
 
 ### 1.6 Alpha/AXP 架构用户问答
 
-#### 1.6.1 我可以从 ARC 或 Alpha BIOS 控制台启动吗？
+**1.6.1** 我可以从 ARC 或 Alpha BIOS 控制台引导吗？
 
-不可以。FreeBSD 与 Compaq Tru64 和 VMS 一样，只能从 SRM 控制台启动。
+不可以。与 Compaq Tru64 和 VMS 一样，FreeBSD 只能从 SRM 控制台引导。
 
-#### 1.6.2 救命！我没有空间！需要先删除所有内容吗？
+**1.6.2** 救命！我没有空间！需要先删除所有内容吗？
 
-遗憾的是，是的。
+很遗憾，是的。
 
-#### 1.6.3 我可以挂载我的 Compaq Tru64 或 VMS 扩展分区吗？
+**1.6.3** 我可以挂载 Compaq Tru64 或 VMS 扩展分区吗？
 
-目前不可以。
+不可以，目前不行。
 
-#### 1.6.4 对 Compaq Tru64 (OSF/1) 二进制文件的支持如何？
+**1.6.4** 对 Compaq Tru64（OSF/1）二进制程序的支持如何？
 
-FreeBSD 可以使用 [emulators/osf1_base](http://www.freebsd.org/cgi/url.cgi?ports/emulators/osf1_base/pkg-descr) port/软件包很好地运行 Tru64 应用程序。
+使用 `emulators/osf1_base` port/软件包，FreeBSD 可以很好地运行 Tru64 应用程序。
 
-#### 1.6.5 对 Linux 二进制文件的支持如何？
+**1.6.5** 对 Linux 二进制程序的支持如何？
 
-FreeBSD 可以在 [emulators/linux_base](http://www.freebsd.org/cgi/url.cgi?ports/emulators/linux_base/pkg-descr) port/软件包的协助下运行 AlphaLinux 二进制文件。
+借助 `emulators/linux_base` port/软件包，FreeBSD 可以运行 AlphaLinux 二进制程序。
 
-#### 1.6.6 对 NT Alpha 二进制文件的支持如何？
+**1.6.6** 对 NT Alpha 二进制程序的支持如何？
 
-FreeBSD 无法原生运行 NT 应用程序，尽管它能够挂载 NT 分区。
+FreeBSD 无法原生运行 NT 应用程序，但可以挂载 NT 分区。
 
 ## 2 发行版格式
 
-典型的 FreeBSD 发行版目录如下所示（具体细节可能因版本、架构和其他因素而异）：
+典型的 FreeBSD 发行版目录大致如下（具体细节可能因版本、架构等因素而异）：
 
 ```sh
 ERRATA.HTM      README.TXT      compat1x        dict            kernel
@@ -347,49 +335,48 @@ INSTALL.TXT     catpages        compat4x        games           src
 README.HTM      cdrom.inf       crypto          info            tools
 ```
 
-这些相同文件也包含在多盘套装的第一张 CDROM 中，但在磁盘上的布局略有不同。在大多数架构上，安装 CDROM 除发行版文件外还包含“live filesystem”。live filesystem 在修复或故障排除现有 FreeBSD 安装时很有用（参见 [第 4 节](#4-故障排除)）。
+这些文件同样包含在多盘安装集的第一张 CDROM 中，只是在光盘上的布局略有不同。在大多数架构上，安装光盘除了发行版文件外，还包含一个“live 文件系统”。live 文件系统在修复或排查现有 FreeBSD 安装的问题时很有用（用法见[第 4 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#TROUBLE)）。
 
-**floppies** 目录对无法从 CDROM 媒体启动（但能通过其他方式读取 CDROM）的用户特别有用。从 **floppies** 目录生成一组 1.44MB 启动软盘很容易（参见 [第 1.3 节](#13-软盘镜像说明) 了解操作说明），并使用这些软盘从 CDROM、FTP 或 NFS 启动安装。安装期间所需的其余数据将根据你的选择自动获取。如果以前从未安装过 FreeBSD，还应完整阅读本文档（安装说明）文件。
+对于无法从 CDROM 介质引导（但能通过其他方式读取 CDROM）的用户，`floppies` 目录特别有用。从 `floppies` 目录生成一套 1.44MB 引导软盘很容易（操作方法见[第 1.3 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#FLOPPIES)），并可用它们从 CDROM、FTP 或 NFS 开始安装。安装期间所需的其余数据将根据你的选择自动获取。如果你以前从未安装过 FreeBSD，可能还想完整阅读本文档（安装说明）文件。
 
-如果你要尝试其他类型的安装，或仅仅出于好奇想了解发行版的组织方式，以下是对其中一些项目的更详细描述：
+如果你打算进行其他类型的安装，或者只是好奇发行版是如何组织的，下面更详细地描述了其中一些项目：
 
-1. **\*.TXT** 和 **\*.HTM** 文件包含文档（例如，本文档同时包含在 **INSTALL.TXT** 和 **INSTALL.HTM** 中），应在开始安装前阅读。**\*.TXT** 文件是纯文本，而 **\*.HTM** 文件是几乎所有 Web 浏览器都可读取的 HTML 文件。某些发行版可能还包含其他格式的文档，如 PDF 或 PostScript。
-2. **docbook.css** 是某些 Web 浏览器用于格式化 HTML 文档的层叠样式表（CSS）文件。
-3. **base**、**catpages**、**crypto**、**dict**、**doc**、**games**、**info**、**manpages**、**proflibs** 和 **src** 目录包含 FreeBSD 本身的主要发行版组件，并被拆分为较小的文件以便于打包到软盘上（如有必要）。
-4. **compat1x**、**compat20**、**compat21**、**compat22**、**compat3x** 和 **compat4x** 目录包含与旧版本兼容的发行版，以单个 gzip 压缩的 tar 文件形式分发——可以在发行时安装，也可以稍后运行其 **install.sh** 脚本安装。
-5. **floppies/** 子目录包含软盘安装镜像；有关使用它们的更多信息，请参见 [第 1.3 节](#13-软盘镜像说明)。
-6. **packages** 和 **ports** 目录包含 FreeBSD 软件包和 Ports。可以通过运行以下命令从 packages 目录安装软件包：
+1. `*.TXT` 和 `*.HTM` 文件包含文档（例如本文档同时包含在 `INSTALL.TXT` 和 `INSTALL.HTM` 中），应在开始安装前阅读。`*.TXT` 文件是纯文本，而 `*.HTM` 文件是几乎任何 Web 浏览器都能读取的 HTML 文件。某些发行版还可能包含其他格式的文档，如 PDF 或 PostScript。
+2. `docbook.css` 是级联样式表（CSS）文件，供某些 Web 浏览器格式化 HTML 文档时使用。
+3. `base`、`catpages`、`crypto`、`dict`、`doc`、`games`、`info`、`manpages`、`proflibs` 和 `src` 目录包含 FreeBSD 本身的主要发行版组件，为了便于打包到软盘上（如有必要），它们被切分成较小的文件。
+4. `compat1x`、`compat20`、`compat21`、`compat22`、`compat3x` 和 `compat4x` 目录包含与旧版本兼容的发行版，以单个 gzip 压缩的 tar 文件分发——它们可以在发行时安装，也可以稍后运行其 `install.sh` 脚本安装。
+5. `floppies/` 子目录包含软盘安装镜像；使用它们的更多信息见[第 1.3 节](https://www.freebsd.org/releases/5.5R/installation-alpha/#FLOPPIES)。
+6. `packages` 和 `ports` 目录包含 FreeBSD 的软件包集合和 Ports 集合。可以通过运行以下命令从 packages 目录安装软件包：
 
-```sh
-# /stand/sysinstall configPackages
-```
+   ```sh
+   # /stand/sysinstall configPackages
+   ```
 
-软件包也可以通过将 **packages**/ 中的各个文件名传递给 [pkg_add(1)](http://www.freebsd.org/cgi/man.cgi?query=pkg_add&sektion=1&manpath=FreeBSD+5.5-RELEASE) 命令来安装。
+   也可以将 `packages`/ 中的各个文件名传给 [pkg_add(1)](https://man.freebsd.org/cgi/man.cgi?query=pkg_add&sektion=1&format=html) 命令来安装软件包。
 
-Ports 可以像任何其他发行版一样安装，解压后约需 190MB。有关 Ports 的更多信息可从 <http://www.FreeBSD.org/ports/> 获取，如果已安装 **doc** 发行版，也可以在本地 **/usr/share/doc/handbook** 获取。
+   Ports 集合可以像任何其他发行版一样安装，解压后约需 190MB 空间。有关 Ports 集合的更多信息，可以从 [http://www.FreeBSD.org/ports/](http://www.freebsd.org/ports/) 获取，如果你安装了 `doc` 发行版，也可以在本地的 `/usr/share/doc/handbook` 中获取。
+7. 最后，`tools` 目录包含各种 DOS 工具，用于探测磁盘几何参数、安装引导管理器等。它完全是可选的，仅为方便用户而提供。
 
-7. 最后，**tools** 目录包含各种 DOS 工具，用于发现磁盘几何结构、安装引导管理器等。它是纯可选的，仅为用户方便而提供。
-
-典型的发行版目录（例如 **info** 发行版）内部如下所示：
+典型的发行版目录（例如 `info` 发行版）内部如下所示：
 
 ```sh
 CHECKSUM.MD5    info.ab         info.ad         info.inf        install.sh
 info.aa         info.ac         info.ae         info.mtree
 ```
 
-**CHECKSUM.MD5** 文件包含每个文件的 MD5 签名，以防怀疑数据损坏，纯粹供参考。实际安装不使用它，也不需要与发行版文件的其余部分一起复制。**info.a*** 文件是拆分的 gzip 压缩 tar 文件，其内容可以通过以下方式查看：
+`CHECKSUM.MD5` 文件包含每个文件的 MD5 签名，用于怀疑数据损坏时参考，仅供参考。实际安装过程不会使用它，也不需随其他发行版文件一起复制。`info.a*` 文件是切分后的 gzip 压缩 tar 文件，其内容可以通过以下命令查看：
 
 ```sh
 # cat info.a* | tar tvzf -
 ```
 
-安装期间，它们会由安装过程自动拼接和解压。
+安装期间，安装过程会自动拼接并解压它们。
 
-**info.inf** 文件也是必需的，因为安装程序会读取它以确定在获取和拼接发行版时要查找多少个部分。将发行版放到软盘上时，**.inf** 文件 *必须* 占据每个发行版集的第一张软盘！
+`info.inf` 文件也是必需的，因为安装程序要读取它，以确定在获取和拼接发行版时需要查找多少个分片。把发行版放到软盘上时，`.inf` 文件**必须**位于每个发行版集合的第一张软盘上！
 
-**info.mtree** 文件是另一个非必需文件，仅供用户参考。它包含 *解压后* 发行版文件的 MD5 签名，以后可与 [mtree(8)](http://www.FreeBSD.org/cgi/man.cgi?query=mtree&sektion=8&manpath=FreeBSD+5.5-RELEASE) 程序一起使用，以验证安装权限和校验和是否与文件可能进行的任何修改相符。与 **base** 发行版一起使用时，这可以是检测系统特洛伊木马攻击的绝佳方法。
+`info.mtree` 文件是另一个非必需文件，仅供用户参考。它包含**解包后**发行版文件的 MD5 签名，稍后可与 [mtree(8)](https://man.freebsd.org/cgi/man.cgi?query=mtree&sektion=8&format=html) 程序配合，对照文件可能发生的任何改动来验证安装权限和校验和。与 `base` 发行版配合使用时，这是检测系统是否遭受特洛伊木马攻击的绝佳方法。
 
-最后，**install.sh** 文件供那些希望在安装后安装发行版的用户使用。例如，要在系统安装后从 CDROM 安装 info 发行版，可以执行：
+最后，`install.sh` 文件供那些希望在安装完成后再安装发行版的用户使用。例如，要在系统安装完成后从 CDROM 安装 info 发行版，可以这样做：
 
 ```sh
 # cd /cdrom/info
@@ -398,82 +385,84 @@ info.aa         info.ac         info.ae         info.mtree
 
 ## 3 升级 FreeBSD
 
-这些说明描述从旧版本 FreeBSD 进行二进制升级的过程。
+本节说明从旧版 FreeBSD 进行二进制升级的步骤。
 
->**警告**
+> **警告**
 >
-> 尽管 FreeBSD 升级过程尽力防止数据意外丢失，但仍然极有可能通过此安装 *清除整个磁盘*！在未充分备份所有重要数据文件之前，请不要接受最终确认请求。
+> 尽管 FreeBSD 升级过程会尽力防止意外丢失数据，但这次安装仍然完全可能**抹掉你的整个磁盘**！除非你已经充分备份了所有重要数据文件，否则请不要接受最后的确认请求。
 
->**重要**
+> **重要**
 >
-> 这些说明假设你使用的是与你要升级到的 FreeBSD 版本一起提供的 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.5-RELEASE) 版本。使用不匹配的 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.5-RELEASE) 版本几乎肯定会出问题，并且已知会使系统处于不可用状态。最常见的此类错误是使用现有安装中的旧 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.5-RELEASE) 副本升级到较新版本的 FreeBSD。这 *不* 推荐。
+> 本说明假设你使用的是与要升级到的 FreeBSD 版本配套的 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html)。使用版本不匹配的 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 几乎必然出问题，并且曾导致系统无法使用。这方面最常见的错误，是使用现有安装中的旧版 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 来升级到较新的 FreeBSD 版本。**不**建议这样做。
 
->**警告**
+> **警告**
 >
-> 目前不支持从 FreeBSD 4-STABLE 二进制升级到 FreeBSD 5.5-RELEASE。FreeBSD 4-STABLE 中存在某些文件可能会造成干扰，但二进制升级不会删除它们。一个值得注意的例子是旧的 **/usr/include/g++** 目录会导致 C++ 程序编译错误（或根本无法编译）。
+> 目前不支持从 FreeBSD 4-STABLE 二进制升级到 FreeBSD 5.5-RELEASE。FreeBSD 4-STABLE 中存在一些文件，它们可能造成干扰，但二进制升级不会将其删除。一个显著例子是旧的 `/usr/include/g++` 目录会导致 C++ 程序编译错误（甚至完全无法编译）。
+>
+> 这些升级说明供从较新的 FreeBSD 5.5-STABLE 快照升级的用户使用。
 
-### 3.1 概述
+### 3.1 简介
 
-升级过程将用户选择的发行版替换为与新版 FreeBSD 对应的发行版。它保留标准系统配置数据，以及用户数据、已安装的软件包和其他软件。
+升级过程会用新 FreeBSD 发行版对应的内容替换用户选择的发行版。它会保留标准系统配置数据，以及用户数据、已安装的软件包和其他软件。
 
-考虑升级的管理员应在开始升级之前完整研究本节。否则可能导致升级失败或数据丢失。
+我们建议打算升级的管理员在开始之前完整阅读本节。否则可能导致升级失败或数据丢失。
 
 #### 3.1.1 升级概述
 
-发行版的升级是通过将组件的新版本解压到先前版本之上来执行的。属于旧发行版的文件不会被删除。
+发行版的升级是通过在新版本组件之上解压旧版本的方式进行的。属于旧发行版的文件不会被删除。
 
-系统配置通过保留并恢复以下文件的先前版本来进行保护：**Xaccel.ini**、**XF86Config**、**adduser.conf**、**aliases**、**aliases.db**、**amd.map**、**crontab**、**csh.cshrc**、**csh.login**、**csh.logout**、**cvsupfile**、**dhclient.conf**、**disktab**、**dm.conf**、**dumpdates**、**exports**、**fbtab**、**fstab**、**ftpusers**、**gettytab**、**gnats**、**group**、**hosts**、**hosts.allow**、**hosts.equiv**、**hosts.lpd**、**inetd.conf**、**localtime**、**login.access**、**login.conf**、**mail**、**mail.rc**、**make.conf**、**manpath.config**、**master.passwd**、**motd**、**namedb**、**networks**、**newsyslog.conf**、**nsmb.conf**、**nsswitch.conf**、**pam.conf**、**passwd**、**periodic**、**ppp**、**printcap**、**profile**、**pwd.db**、**rc.conf**、**rc.conf.local**、**rc.firewall**、**rc.local**、**remote**、**resolv.conf**、**rmt**、**sendmail.cf**、**sendmail.cw**、**services**、**shells**、**skeykeys**、**spwd.db**、**ssh**、**syslog.conf**、**ttys**、**uucp**。
+系统配置通过保留并恢复以下文件的旧版本来保存：
 
-与新版本对应的这些文件版本被移动到 **/etc/upgrade/**。系统管理员可以审阅这些新版本并根据需要合并组件。请注意，这些文件中有许多是相互依赖的，最佳的合并过程是将所有站点特定的数据从当前文件复制到新文件中。
+`Xaccel.ini`、`XF86Config`、`adduser.conf`、`aliases`、`aliases.db`、`amd.map`、`crontab`、`csh.cshrc`、`csh.login`、`csh.logout`、`cvsupfile`、`dhclient.conf`、`disktab`、`dm.conf`、`dumpdates`、`exports`、`fbtab`、`fstab`、`ftpusers`、`gettytab`、`gnats`、`group`、`hosts`、`hosts.allow`、`hosts.equiv`、`hosts.lpd`、`inetd.conf`、`localtime`、`login.access`、`login.conf`、`mail`、`mail.rc`、`make.conf`、`manpath.config`、`master.passwd`、`motd`、`namedb`、`networks`、`newsyslog.conf`、`nsmb.conf`、`nsswitch.conf`、`pam.conf`、`passwd`、`periodic`、`ppp`、`printcap`、`profile`、`pwd.db`、`rc.conf`、`rc.conf.local`、`rc.firewall`、`rc.local`、`remote`、`resolv.conf`、`rmt`、`sendmail.cf`、`sendmail.cw`、`services`、`shells`、`skeykeys`、`spwd.db`、`ssh`、`syslog.conf`、`ttys`、`uucp`
 
-升级过程期间，管理员会被提示输入一个位置，**/etc/** 中的所有文件都将保存到该位置。如果对其他文件进行了本地修改，以后可以从该位置检索它们。
+这些文件的新版本对应内容会被移到 `/etc/upgrade/` 中。系统管理员可以浏览这些新版本并按需合并。请注意，其中许多文件相互依赖，最好的合并方法是把当前文件中的所有站点特定数据复制到新文件中。
 
-### 3.2 升级步骤
+在升级过程中，管理员会被要求指定一个位置，用于保存 `/etc/` 中的所有文件。如果其他文件曾做过本地修改，之后可以从该位置找回。
 
-本节详细介绍升级过程。特别关注与正常安装有重大不同的项目。
+### 3.2 步骤
+
+本节详细介绍升级过程，特别关注与常规安装有实质差异的项目。
 
 #### 3.2.1 备份
 
-升级前应备份用户数据和系统配置。虽然升级过程尽力防止意外错误，但仍可能部分或完全破坏数据和配置信息。
+升级前应备份用户数据和系统配置。尽管升级过程会尽力避免意外失误，但仍有可能部分或完全破坏数据和配置信息。
 
 #### 3.2.2 挂载文件系统
 
-进入磁盘标签编辑器时，会列出指定磁盘的文件系统设备。在开始升级之前，管理员应记下设备名称和对应的挂载点。应在此处输入这些挂载点。*不要* 为任何文件系统设置“newfs flag”，因为这会导致数据丢失。
+进入磁盘标签编辑器时，会列出所选磁盘的文件系统设备。在开始升级之前，管理员应记下设备名及对应的挂载点，并在此处输入这些挂载点。**不要**为任何文件系统设置“newfs 标志”，否则会导致数据丢失。
 
 #### 3.2.3 选择发行版
 
-选择发行版时，没有必须选择哪些的约束。作为一般规则，应选择 `base` 发行版进行更新，如果已安装手册页，则选择 `man` 发行版。如果管理员希望添加额外功能，可以选择超出最初安装范围的其他发行版。
+选择发行版时，没有必须选择哪些的限制。一般原则是，升级时应选择 `base` 发行版；如果已经安装了手册页，则还应选择 `man` 发行版。如果管理员希望增加额外功能，也可以选择原先未安装的其他发行版。
 
-#### 3.2.4 安装后
+#### 3.2.4 安装之后
 
-安装过程完成后，管理员会被提示检查新的配置文件。此时应进行检查以确保系统配置有效。特别应检查 **/etc/rc.conf** 和 **/etc/fstab** 文件。
+安装过程完成后，管理员会被要求检查新的配置文件。此时应进行核对，确保系统配置有效。特别要检查 `/etc/rc.conf` 和 `/etc/fstab` 文件。
 
 ### 3.3 从源代码升级
 
-对允许更多灵活性和复杂性的升级方法感兴趣的用户，可参阅 FreeBSD 手册中的 [The Cutting Edge](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/cutting-edge.html)。此过程涉及从源代码重新构建整个 FreeBSD。它需要可靠的网络连接、额外的磁盘空间和时间，但对于网络和其他更复杂的安装具有优势。这与用于跟踪 -STABLE 或 -CURRENT 开发分支的过程大致相同。
+如果你希望采用更灵活、更精细的升级方式，可以参阅《FreeBSD 手册》中的[前沿（The Cutting Edge）](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/cutting-edge.html)一章。该过程涉及从源代码重新构建整个 FreeBSD。它需要可靠的网络连接、额外的磁盘空间和时间，但对网络和其他更复杂的安装有其优势。这大致与跟踪 -STABLE 或 -CURRENT 开发分支所用的过程相同。
 
-**/usr/src/UPDATING** 包含从源代码更新 FreeBSD 系统的重要信息。它列出了 FreeBSD 变更导致的可能影响升级的各种问题。
+`/usr/src/UPDATING` 包含有关从源代码更新 FreeBSD 系统的重要信息。它列出了因 FreeBSD 变更而产生、可能影响升级的各种问题。
 
-## 4 故障排除
+## 4 疑难解答
 
-### 4.1 修复现有 FreeBSD 安装
+### 4.1 修复现有的 FreeBSD 安装
 
-FreeBSD 在 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.5-RELEASE) 安装程序的顶部菜单中提供“fixit”选项。它提供一个带有 FreeBSD 基本系统中常见程序的 shell；此环境对修复或故障排除现有 FreeBSD 安装很有用。要使用 fixit 模式，你还需要 **fixit.flp** 软盘（以与启动软盘相同的方式生成）或“live filesystem”CDROM。在多盘 FreeBSD 发行版中，live filesystem 镜像通常位于安装盘上。请注意，使用 fixit 选项需要一些 UNIX 系统管理经验。
+FreeBSD 的 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 安装程序主菜单中提供“fixit”选项。它提供一个包含 FreeBSD 基本系统中常用程序的 shell；该环境对于修复或排查现有 FreeBSD 安装的问题很有用。要使用 fixit 模式，你还需要以制作引导软盘相同方式生成的 `fixit.flp` 软盘，或“live 文件系统”CDROM。在多盘 FreeBSD 发行版中，live 文件系统镜像通常位于安装盘上。请注意，使用 fixit 选项需要一定的 UNIX 系统管理经验。
 
-通常有两种调用 fixit 模式的方式。能从 FreeBSD 安装 CDROM 启动的用户应这样做，然后从主 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.5-RELEASE) 菜单中选择“fixit”项。然后从 fixit 菜单中选择“CDROM/DVD”选项。
+通常有两种进入 fixit 模式的方式。能够从 FreeBSD 安装光盘引导的用户，应直接引导，然后在 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 主菜单中选择“fixit”项，接着在 fixit 菜单中选择“CDROM/DVD”选项。
 
-无法从 CDROM 启动但能从软盘启动的用户需要更多步骤。除安装所需的 **boot.flp** 和 **kernX.flp** 软盘外，还需以与其他软盘相同的方式创建 **fixit.flp** 软盘。按照从软盘启动安装程序的说明操作，直到到达主 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.5-RELEASE) 菜单。此时从主 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.5-RELEASE) 菜单中选择“fixit”项。然后从 fixit 菜单中选择“Floppy”选项，并在提示时插入 **fixit.flp** 软盘。
+无法从 CDROM 引导、但能从软盘引导的用户则需要多几个步骤。除了安装所需的 `boot.flp` 和 `kernX.flp` 磁盘外，还要以制作其他软盘的相同方式制作 `fixit.flp` 软盘。按照从软盘引导安装程序的说明操作，直至到达 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 主菜单。此时选择主菜单中的“fixit”项，然后在 fixit 菜单中选择“Floppy”选项，并在提示时插入 `fixit.flp` 软盘。
 
-CDROM 和软盘 fixit 环境相似但不完全相同。两者都提供一个 shell，其中包含可用于检查、修复和查看文件系统及其内容的各种命令。CDROM 版本的 fixit 通过 live filesystem 提供 FreeBSD 基本系统中可用的所有命令和程序。相比之下，由于空间限制，软盘 fixit 环境只能提供命令的子集。
+CDROM 和软盘的 fixit 环境相似但不完全相同。两者都提供一个 shell，其中包含多种可用于检查、修复和查看文件系统及其内容的命令。CDROM 版 fixit 通过 live 文件系统提供 FreeBSD 基本系统中的所有命令和程序。相比之下，由于空间限制，软盘版 fixit 环境只能提供一部分命令。
 
-在软盘版本的 fixit 中，一些独立实用程序可在 **/stand** 或 **/mnt2/stand** 中找到。在 CDROM 版本的 fixit 中，这些相同程序可在 **/stand** 或 **/mnt2/rescue** 中找到（以及 live filesystem 中的其余程序，可在 **/mnt** 下找到）。
+在软盘版 fixit 中，一些独立工具位于 `/stand` 或 `/mnt2/stand`。在 CDROM 版 fixit 中，同样的程序位于 `/stand` 或 `/mnt2/rescue`（以及 live 文件系统中的其余程序，它们位于 `/mnt` 下）。
 
-### 4.2 Alpha/AXP 架构用户常见安装问题
+### 4.2 Alpha/AXP 架构用户的常见安装问题
 
----
+此文件及其他与发行相关的文档可从 [ftp://ftp.FreeBSD.org/](ftp://ftp.freebsd.org/) 下载。
 
-此文件及其他与发布相关的文档可从 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 下载。
+如有 FreeBSD 相关问题，请先阅读[文档](http://www.freebsd.org/docs.html)再联系 [questions@FreeBSD.org](mailto:questions@FreeBSD.org)。
 
-如有关于 FreeBSD 的问题，请先阅读 [文档](http://www.freebsd.org/docs.html)，再联系 <[questions@FreeBSD.org](mailto:questions@FreeBSD.org)>。
-
-如有关于此文档的问题，请发送电子邮件至 <[doc@FreeBSD.org](mailto:doc@FreeBSD.org)>。
+如有关于本文档的问题，请发送电子邮件至 [doc@FreeBSD.org](mailto:doc@FreeBSD.org)。

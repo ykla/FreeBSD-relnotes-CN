@@ -4,7 +4,7 @@
 
 **FreeBSD 3.0-RELEASE**
 
-这是我们 3.0-CURRENT 的首个发行版，主要面向早期采用者和开发者。部分文档可能尚未更新，若发现此类情况请报告。当然，任何安装失败或崩溃也应尽快报告：发邮件至 freebsd-bugs@FreeBSD.org，或使用 send-pr 命令（偏好网页界面的人也可以访问此页面）。
+这是我们 3.0-CURRENT 的首个发行版，主要面向早期采用者和开发者。部分文档可能尚未更新，若发现此类情况请报告。当然，任何安装失败或崩溃也应尽快报告：发邮件至 <freebsd-bugs@FreeBSD.org>，或使用 send-pr 命令（偏好网页界面的人也可以访问此页面）。
 
 有关 FreeBSD 以及 3.0-RELEASE 目录结构的信息（尤其是从软盘安装时！），请参见 ABOUT.TXT。安装说明请参见 INSTALL.TXT 和 HARDWARE.TXT 文件。
 
@@ -86,7 +86,7 @@
 
 - 实现了 SA_NOCLDWAIT 标志，其特色是 System V 选项：进程可以表达它不希望为死去的子进程获得僵尸进程或 SIGCHLD 的意愿。
 
-- poll(2) 的实现已就位，其核心取自 NetBSD 的实现。select() 和 poll() 系统调用都使用 poll 的设备、文件及 vnode 操作例程。
+- [poll(2)](https://man.freebsd.org/cgi/man.cgi?query=poll&sektion=2&format=html) 的实现已就位，其核心取自 NetBSD 的实现。select() 和 poll() 系统调用都使用 poll 的设备、文件及 vnode 操作例程。
 
 - 实现了 [issetugid(2)](https://man.freebsd.org/cgi/man.cgi?query=issetugid&sektion=2&format=html)，与 OpenBSD 同名调用相似。我们在比 OpenBSD 更多的情况下设置该标志——我们的实现略微更偏执。
 
@@ -116,7 +116,7 @@
 
 - 实现了中断驱动的配置钩子机制。这允许驱动把部分配置推迟到中断完全启用之后。由于避免了像子设备探测（例如 SCSI 总线探测）那样的忙等待，这加快了启动速度。
 
-- 内核中的 [timeout(9)](https://man.freebsd.org/cgi/man.cgi?query=timeout&sektion=9&format=html) 系统已被全面改造。这使 callout 的插入和删除达到 O(1)，而在 softclock 中要完成的工作量为 O(哈希链长度)。原始论文见：http://www.cs.berkeley.edu/~amc/research/timer/
+- 内核中的 [timeout(9)](https://man.freebsd.org/cgi/man.cgi?query=timeout&sektion=9&format=html) 系统已被全面改造。这使 callout 的插入和删除达到 O(1)，而在 softclock 中要完成的工作量为 O(哈希链长度)。原始论文见：<http://www.cs.berkeley.edu/~amc/research/timer/>
 
 - 驱动缓冲区排队方式有所改动，以处理有序事务。在完全支持之后，这将用于在文件系统代码中对数据和元数据写入进行排序。
 
@@ -152,7 +152,7 @@
 - 97/8/27：修正 vacation 与 sendmail 相关的安全问题（SNI）
 - 97/8/29：子进程退出时 inetd 睡眠更少，使 DoS 攻击困难得多。
 - 97/8/29：fts 现在能防竞争，并新增 find -execdir（仅限 -current）
-- 97/8/31：游戏从 setuid 改为 setgid。这使任何游戏漏洞都变得无害（只有记分文件仍易受攻击）。请向 eivind@FreeBSD.org 报告任何问题（记分文件属主问题已知）
+- 97/8/31：游戏从 setuid 改为 setgid。这使任何游戏漏洞都变得无害（只有记分文件仍易受攻击）。请向 <eivind@FreeBSD.org> 报告任何问题（记分文件属主问题已知）
 - 97/12/3：加入 Intel 建议的 F00F 缺陷修复。如果你没有 Pentium，可用 NO_F00F_HACK 内核选项禁用它。
 - 98/1/20：现已纳入对 LAND 攻击更稳健的防护。
 
@@ -172,7 +172,7 @@ Perl4 现已被 Perl5 取代，成为系统的标准组成部分。
 
 [fdisk(8)](https://man.freebsd.org/cgi/man.cgi?query=fdisk&sektion=8&format=html) 现在把磁盘 slice 编号为 1 到 4，而不再是从 0 到 3。这使它与 **/dev** 中设备名所用的编号保持一致。
 
-Amd 自动挂载器已从 1993 年的 4.4BSD 版本更新为 am-utils 的最新当前版本。映射选项略有变化，并支持新的配置文件 **/etc/amd.conf**。请参见“man 5 amd.conf”。
+Amd 自动挂载器已从 1993 年的 4.4BSD 版本更新为 am-utils 的最新当前版本。映射选项略有变化，并支持新的配置文件 **/etc/amd.conf**。请参见 [amd.conf(5)](https://man.freebsd.org/cgi/man.cgi?query=amd.conf&sektion=5&format=html)。
 
 用于制作自定义 FreeBSD 启动软盘和“迷你系统”的“picobsd”软件包已并入 **/usr/src/release/picobsd**。更多信息请参见 file:/usr/src/release/picobsd/README.html。
 
@@ -198,7 +198,7 @@ Xntpd 的系统日志记录已移入它自己的 facility（LOG_NTP，用户空�
 
 系统文件现在属主为用户 `root`、组 `wheel`。UID 0 比 `bin` 受到的保护大得多，尤其是在 NFS 上。
 
-**/bin/sh** 的信号与 trap 处理已重做。除其他改进外，这使 tty 模式的 emacs 在被 system(2)（即邮件代理）调用时能正常工作。还修复了几个语法错误。[已合并：同样存在于 2.2-STABLE 分支的 2.2.8 及后续发行版中]
+**/bin/sh** 的信号与 trap 处理已重做。除其他改进外，这使 tty 模式的 emacs 在被 [system(2)](https://man.freebsd.org/cgi/man.cgi?query=system&sektion=2&format=html)（即邮件代理）调用时能正常工作。还修复了几个语法错误。[已合并：同样存在于 2.2-STABLE 分支的 2.2.8 及后续发行版中]
 
 [systat(1)](https://man.freebsd.org/cgi/man.cgi?query=systat&sektion=1&format=html)、[iostat(8)](https://man.freebsd.org/cgi/man.cgi?query=iostat&sektion=8&format=html)、[rpc.rstatd(8)](https://man.freebsd.org/cgi/man.cgi?query=rpc.rstatd&sektion=8&format=html) 和 [vmstat(8)](https://man.freebsd.org/cgi/man.cgi?query=vmstat&sektion=8&format=html) 已被改造，改用新的 [devstat(3)](https://man.freebsd.org/cgi/man.cgi?query=devstat&sektion=3&format=html) 库和 [devstat(9)](https://man.freebsd.org/cgi/man.cgi?query=devstat&sektion=9&format=html) 统计子系统。除其他增强外，这些工具（好吧，[rpc.rstatd(8)](https://man.freebsd.org/cgi/man.cgi?query=rpc.rstatd&sektion=8&format=html) 除外）现在打印更有用的统计信息，并且能看到系统中所有设备的统计，而不只是前 8 个。
 
@@ -431,7 +431,7 @@ FreeBSD 目前不支持 IBM 的微通道（MCA）总线。
 
 你可以从 `ftp.FreeBSD.org`（FreeBSD 官方发行站点）ftp 获取 FreeBSD 及其任何或全部可选软件包。
 
-镜像 FreeBSD 软件的其他站点请参见文件 MIRROR.SITES。请从网络上离你最近的站点 ftp 下载发行版。我们随时欢迎更多镜像站点！如果你想成为官方镜像站点，请联系 freebsd-admin@FreeBSD.org 了解详情。
+镜像 FreeBSD 软件的其他站点请参见文件 MIRROR.SITES。请从网络上离你最近的站点 ftp 下载发行版。我们随时欢迎更多镜像站点！如果你想成为官方镜像站点，请联系 <freebsd-admin@FreeBSD.org> 了解详情。
 
 如果你无法访问互联网，只能依靠电子邮件，那么仍可以通过向 `ftpmail@ftpmail.vix.com` 发送邮件来获取文件——在消息中写上关键字“help”，即可获得如何通过这种机制获取文件的更多信息。但请务必注意，这最终会通过邮件传送*数十兆字节*的数据，只应作为绝对的最后手段！
 
@@ -446,7 +446,7 @@ FreeBSD 3.0-RELEASE 和 2.2.x-RELEASE 的 CD 可以通过 CDROM 订购，渠道�
         1-800-786-9907, +1-925-674-0783, +1-925-674-0821 (FAX)
 ```
 
-或通过互联网联系 orders@cdrom.com 或 http://www.cdrom.com。他们当前的目录可以通过 ftp 从以下地址获取：
+或通过互联网联系 <orders@cdrom.com> 或 <http://www.cdrom.com>。他们当前的目录可以通过 ftp 从以下地址获取：
 
 ```sh
         ftp://ftp.cdrom.com/cdrom/catalog
@@ -477,7 +477,7 @@ FreeBSD 3.0-RELEASE 和 2.2.x-RELEASE 的 CD 可以通过 CDROM 订购，渠道�
 
 我们一向珍视你的建议、错误报告和代码贡献——发现了任何问题请不要犹豫，尽管报告（如果可以，最好附上修复！）。
 
-在有互联网邮件连接的机器上提交错误报告的首选方法是使用 send-pr 命令，或使用 http://www.FreeBSD.org/send-pr.html 上的 CGI 脚本。我们的忠实 bugfiler 程序会尽职地归档错误报告，你可以放心，我们会尽快尽力回复所有报告的错误。以这种方式归档的错误也会显示在我们网站的支持栏目中，因此它们既是有价值的错误报告，也是对其他用户可能遇到的问题的“路标”。
+在有互联网邮件连接的机器上提交错误报告的首选方法是使用 send-pr 命令，或使用 <http://www.FreeBSD.org/send-pr.html> 上的 CGI 脚本。我们的忠实 bugfiler 程序会尽职地归档错误报告，你可以放心，我们会尽快尽力回复所有报告的错误。以这种方式归档的错误也会显示在我们网站的支持栏目中，因此它们既是有价值的错误报告，也是对其他用户可能遇到的问题的“路标”。
 
 如果由于某种原因你无法使用 send-pr 命令提交错误报告，可以试着发送到：
 
@@ -497,13 +497,13 @@ FreeBSD 3.0-RELEASE 和 2.2.x-RELEASE 的 CD 可以通过 CDROM 订购，渠道�
 
 `freebsd-announce@FreeBSD.org`
 
-所有邮件列表，任何愿意的人都可以自由加入。向 MajorDomo@FreeBSD.org 发送邮件，并在消息正文的某一行单独写上关键字 `help`。这会告诉你更多关于加入各种列表、访问归档等方面的信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，请给 majordomo 发邮件询问它们！
+所有邮件列表，任何愿意的人都可以自由加入。向 <MajorDomo@FreeBSD.org> 发送邮件，并在消息正文的某一行单独写上关键字 `help`。这会告诉你更多关于加入各种列表、访问归档等方面的信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，请给 majordomo 发邮件询问它们！
 
 ## 6. 致谢
 
 FreeBSD 是来自世界各地几十乃至数百位个人的集体劳动成果，他们辛勤工作，才有这个发行版。FreeBSD 项目人员的完整名单请见：
 
-http://www.FreeBSD.org/handbook/staff.html
+<http://www.FreeBSD.org/handbook/staff.html>
 
 或者，如果你装入了 doc 发行版：
 
@@ -511,7 +511,7 @@ file:/usr/share/doc/handbook/staff.html
 
 特别感谢：
 
-http://www.FreeBSD.org/handbook/donors.html 上列出的捐赠者。
+<http://www.FreeBSD.org/handbook/donors.html> 上列出的捐赠者。
 
 Justin M. Seger，几乎凭一己之力把 Ports 集合转换为 ELF。
 

@@ -2,9 +2,9 @@
 
 ## 引言
 
-这是 FreeBSD 6.4 的具体发布计划。有关发布工程过程的更多通用信息，请参阅网站上的 [发布工程](https://www.freebsd.org/releng/) 部分。
+这是 FreeBSD 6.4 的具体发布计划。有关发布工程流程的更多通用信息，请参阅网站上的[发布工程](https://www.freebsd.org/releng/)部分。
 
-关于发布工程过程或质量保证问题的常规讨论，请发送至公开的 [freebsd-qa](mailto:FreeBSD-qa@FreeBSD.org) 邮件列表。[MFC](https://docs.freebsd.org/en/books/faq/#mfc-glossary) 请求应发送至 [re@FreeBSD.org](mailto:re@FreeBSD.org)。
+关于发布工程流程或质量保证问题的常规讨论，请发送至公开的 [freebsd-qa](mailto:FreeBSD-qa@FreeBSD.org) 邮件列表。[MFC](https://docs.freebsd.org/en/books/faq/#mfc-glossary) 请求应发送至 [re@FreeBSD.org](mailto:re@FreeBSD.org)。
 
 ## 计划
 
@@ -28,6 +28,6 @@
 | 公告 | ~~2008 年 10 月 6 日~~ | 2008 年 11 月 28 日 | 在大多数镜像站点接收到文件后发出公告。 |
 | 移交至 secteam | 待定 | 2008 年 12 月 12 日 | `RELENG_6_4` 分支将在公告后一两周内移交给 FreeBSD 安全官团队。 |
 
-## 更多信息
+## 附加信息
 
 - [FreeBSD 发布工程网站](https://www.freebsd.org/releng/)

@@ -137,7 +137,7 @@ MODIFY_MAILER_FLAGS(`LOCAL', `+S')dnl
 
 [sendmail(8)](https://man.freebsd.org/cgi/man.cgi?query=sendmail&sektion=8&format=html) 的配置构建工具安装在 **/usr/share/sendmail/cf/** 中。
 
-OpenSSH 已升级到 2.2.0。[ssh-add(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-add&sektion=1&format=html) 和 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html) 现在可以处理 DSA 密钥。新增了可与 ssh.com 客户端等互操作的 sftp 服务器。[scp(1)](https://man.freebsd.org/cgi/man.cgi?query=scp&sektion=1&format=html) 现在可以处理大于 2GB 的文件。与其他 ssh2 客户端/服务器的互操作性已得到改进。sshd 中新增了一项功能，��于限制未认证 SSH 连接的最大数量。
+OpenSSH 已升级到 2.2.0。[ssh-add(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-add&sektion=1&format=html) 和 [ssh-agent(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh-agent&sektion=1&format=html) 现在可以处理 DSA 密钥。新增了可与 ssh.com 客户端等互操作的 sftp 服务器。[scp(1)](https://man.freebsd.org/cgi/man.cgi?query=scp&sektion=1&format=html) 现在可以处理大于 2GB 的文件。与其他 ssh2 客户端/服务器的互操作性已得到改进。sshd 中新增了一项功能，用于限制未认证 SSH 连接的最大数量。
 
 编译器链现在使用 FSF 提供的 C/C++ 运行时初始化代码。此更改带来了与各种 egcs 和 gcc Port 生成的代码以及 FSF 官方公开源代码更好的兼容性。
 
@@ -325,7 +325,7 @@ FreeBSD 目前运行在各种基于 ISA、VLB、EISA、MCA 和 PCI 总线的 PC 
 
 目前支持以下 CD-ROM 类型系统：
 
-- `(cd)` SCSI 接口（也包�� ProAudio Spectrum 和 SoundBlaster SCSI）
+- `(cd)` SCSI 接口（也包括 ProAudio Spectrum 和 SoundBlaster SCSI）
 - `(matcd)` Matsushita/Panasonic（Creative SoundBlaster）专有接口（562/563 型号）
 - `(scd)` Sony 专有接口（所有型号）
 - `(acd)` ATAPI IDE 接口
@@ -639,7 +639,7 @@ FreeBSD 目前运行在各种基于 ISA、VLB、EISA、MCA 和 PCI 总线的 PC 
 
 - Genius 和 Mustek 手持扫描仪。
 
-- 基于 Xilinx XC6200 的可重配置硬件���，兼容 Virtual Computers（www.vcc.com）的 HOT1
+- 基于 Xilinx XC6200 的可重配置硬件卡，兼容 Virtual Computers（www.vcc.com）的 HOT1
 
 - 支持 Dave Mills 的实验性 Loran-C 接收器。
 
@@ -672,7 +672,7 @@ FreeBSD 目前运行在各种基于 ISA、VLB、EISA、MCA 和 PCI 总线的 PC 
 
 你可以从 ftp.FreeBSD.org 获取 FreeBSD 及其全部或部分可选软件包，这是 FreeBSD 的官方发行站点。
 
-有关镜像 FreeBSD 软件的其他位置，请参阅 `MIRROR.SITES` 文件。请从离你最近（就网络而言）的站点 FTP 获取发行版。我们始终欢迎额外的镜像站点！如果你想成为官方镜像站点，请联系 freebsd-admin@FreeBSD.org 了解详情。
+有关镜像 FreeBSD 软件的其他位置，请参阅 `MIRROR.SITES` 文件。请从离你最近（就网络而言）的站点 FTP 获取发行版。我们始终欢迎额外的镜像站点！如果你想成为官方镜像站点，请联系 <freebsd-admin@FreeBSD.org> 了解详情。
 
 ### 3.2. 光盘
 
@@ -686,7 +686,7 @@ Concord CA 94520
 
 电话：1-800-786-9907、+1-925-674-0783、+1-925-674-0821（传真）
 
-或通过互联网从 orders@osd.bsdi.com 或 <http://www.freebsdmall.com> 订购。
+或通过互联网从 <orders@osd.bsdi.com> 或 <http://www.freebsdmall.com> 订购。
 
 每张 -RELEASE CD 的价格为 $39.95，订阅 FreeBSD 后为 $24.95。FreeBSD SNAPshot CD 在有货时为 $39.95，订阅 FreeBSD-SNAP 后为 $14.95（-RELEASE 与 -SNAP 订阅完全独立）。订阅后，你将在新版本发布时自动收到更新。每张光盘发货时才会从你的信用卡扣款，你可以随时取消订阅，无需承担进一步义务。
 
@@ -711,31 +711,31 @@ Concord CA 94520
 
 如果由于某种原因你无法使用 send-pr 命令提交错误报告，可以尝试发送到：
 
-freebsd-bugs@FreeBSD.org
+<freebsd-bugs@FreeBSD.org>
 
 请注意，send-pr 本身是一个 shell 脚本，应该很容易移植，甚至到完全不同的系统。我们更希望你使用这个接口，因为它便于跟踪问题报告。不过，在提交之前，请尽量确认问题是否已经被修复。
 
 否则，如有任何疑问或技术支持问题，请发送邮件至：
 
-freebsd-questions@FreeBSD.org
+<freebsd-questions@FreeBSD.org>
 
 如果你在跟进 -stable 的开发工作，绝对应该加入 -stable 邮件列表，以便及时了解可能影响你使用和维护系统方式的近期开发和变更：
 
-freebsd-stable@FreeBSD.org
+<freebsd-stable@FreeBSD.org>
 
 此外，作为一个志愿者项目，我们总是乐于见到愿意伸出援手的人——我们想要的改进已经远远超出我们自己的处理能力！如需就技术问题联系我们，或提供帮助，请发送邮件至：
 
-freebsd-hackers@FreeBSD.org
+<freebsd-hackers@FreeBSD.org>
 
 请注意，这些邮件列表的流量可能**相当**大。如果你的邮件访问较慢或费用较高，且只关注 FreeBSD 的重要事件，你可能会更愿意改订阅：
 
-freebsd-announce@FreeBSD.org
+<freebsd-announce@FreeBSD.org>
 
-任何愿意加入的人都可以自由订阅所有邮件列表。向 MajorDomo@FreeBSD.org 发送邮件，并在邮件正文中单独一行写入关键字 `help`。这样你会获得关于加入各种列表、访问归档等更多信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，你可以向 majordomo 发邮件询问它们！
+任何愿意加入的人都可以自由订阅所有邮件列表。向 <MajorDomo@FreeBSD.org> 发送邮件，并在邮件正文中单独一行写入关键字 `help`。这样你会获得关于加入各种列表、访问归档等更多信息。还有许多面向特殊兴趣小组的邮件列表未在此提及，你可以向 majordomo 发邮件询问它们！
 
 ## 6. 致谢
 
-FreeBSD 凝聚了来自世界各地的许多个人（即使不是数百人，也有数十人）的累积工作，他们非常努力地为你带来了这个发行版。有关 FreeBSD 项目工作人员的完整列表，请参阅：
+FreeBSD 凝聚了来自世界各地的数十人乃至数百人的累积工作，他们非常努力地为你带来了这个发行版。有关 FreeBSD 项目工作人员的完整列表，请参阅：
 
 <http://www.FreeBSD.org/handbook/staff.html>
 
