@@ -216,6 +216,7 @@ AMI 在以下区域可用：
 ```sh
 /aws/service/freebsd/arm64/base/ufs/13.2/RELEASE
 ```
+
 AMI 也可从 Amazon Marketplace 获取：<https://aws.amazon.com/marketplace/pp/B09291VW11>
 
 * Google Compute Engine(TM):

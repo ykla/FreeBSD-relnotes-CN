@@ -2,21 +2,26 @@
 
 ## 摘要
 
-本文简要说明如何安装 FreeBSD 14.1-RELEASE 以及从早期版本升级系统。
+本文简要说明如何安装 FreeBSD 14.1-RELEASE，以及如何升级运行早期版本的系统。
+
+## 目录
+
+- [安装 FreeBSD](#安装-freebsd)
+- [升级 FreeBSD](#升级-freebsd)
 
 ## 安装 FreeBSD
 
-FreeBSD 手册中的 [安装 FreeBSD](https://docs.freebsd.org/en/books/handbook/bsdinstall/) 一章提供了关于安装程序本身的更深入信息，包括带截图的引导式操作说明。
+FreeBSD 手册中的 [安装 FreeBSD](https://docs.freebsd.org/en/books/handbook/bsdinstall/) 一章提供了关于安装程序本身的更详细资料，包括带截图的引导式操作说明。
 
 ## 升级 FreeBSD
 
-如果要从之前的 FreeBSD 版本升级，请仔细阅读 [发行说明](https://www.freebsd.org/releases/14.1R/relnotes/) 中的升级章节，了解重要的不兼容性问题。
+如果要从之前的 FreeBSD 版本升级，请仔细阅读[发行说明](https://www.freebsd.org/releases/14.1R/relnotes/)中的升级章节，了解值得注意的不兼容性问题。
 
 ## 从源代码升级
 
-基于源代码的更新过程请参阅 [从源代码更新 FreeBSD](https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld)。
+基于源代码进行更新的步骤见[从源代码更新 FreeBSD](https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld)。
 
-对于 Git，请使用 `releng/14.1` 分支，后续的安全公告和勘误通知将应用于此分支。
+使用 Git 时请使用 `releng/14.1` 分支，后续的安全公告或勘误通知都将应用于该分支。
 
 ## 使用“FreeBSD Update”升级
 
@@ -34,13 +39,13 @@ FreeBSD 手册中的 [安装 FreeBSD](https://docs.freebsd.org/en/books/handbook
 # freebsd-update install
 ```
 
-系统现在必须使用新安装的内核重新启动，然后才能更新非内核组件。
+系统现在必须使用新安装的内核重新启动，之后才能更新非内核组件。
 
 ```sh
 # shutdown -r now
 ```
 
-重新启动后，需要再次运行 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 来安装新的用户空间组件：
+重新启动后，需要再次运行 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 以安装新的用户空间组件：
 
 ```sh
 # freebsd-update install
@@ -48,7 +53,7 @@ FreeBSD 手册中的 [安装 FreeBSD](https://docs.freebsd.org/en/books/handbook
 
 此时，由于系统库的更新，从早期 FreeBSD 版本升级的系统用户会被 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 提示重新构建或重新安装所有第三方应用程序（例如从 Ports 树安装的 Port 或由 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 安装的软件包）。
 
-更新已安装的第三方应用程序后（同样，仅当 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 打印了表明需要这样做的消息时），再次运行 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 以删除旧的（不再使用的）系统库：
+更新已安装的第三方应用程序后（同样，仅当 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 打印了表明需要这样做的消息时），再次运行 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html)，以便删除旧的（不再使用的）系统库：
 
 ```sh
 # freebsd-update install

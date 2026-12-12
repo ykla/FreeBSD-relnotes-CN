@@ -1,8 +1,8 @@
 # FreeBSD 13.5-RELEASE 签名校验文件
 
-## 已签名的校验和签名
+## 已签名的校验和文件
 
-本页面包含 FreeBSD 13.5-RELEASE 的 PGP 签名校验和文件链接。
+本页面包含 FreeBSD 13.5 的 PGP 签名校验和文件链接。
 
 ## 安装镜像校验和
 
@@ -28,8 +28,8 @@
 
 ## SD 卡镜像校验和
 
-| 板名称 | `SHA512` | `SHA256` |
-| :----- | :------- | :------- |
+| 板名 | `SHA512` | `SHA256` |
+| :--- | :------- | :------- |
 | GENERICSD | [SHA512](https://www.freebsd.org/releases/13.5R/checksums/CHECKSUM.SHA512-FreeBSD-13.5-RELEASE-arm-armv7-GENERICSD.asc) | [SHA256](https://www.freebsd.org/releases/13.5R/checksums/CHECKSUM.SHA256-FreeBSD-13.5-RELEASE-arm-armv7-GENERICSD.asc) |
 | PINE64 | [SHA512](https://www.freebsd.org/releases/13.5R/checksums/CHECKSUM.SHA512-FreeBSD-13.5-RELEASE-arm64-aarch64-PINE64.asc) | [SHA256](https://www.freebsd.org/releases/13.5R/checksums/CHECKSUM.SHA256-FreeBSD-13.5-RELEASE-arm64-aarch64-PINE64.asc) |
 | PINE64-LTS | [SHA512](https://www.freebsd.org/releases/13.5R/checksums/CHECKSUM.SHA512-FreeBSD-13.5-RELEASE-arm64-aarch64-PINE64-LTS.asc) | [SHA256](https://www.freebsd.org/releases/13.5R/checksums/CHECKSUM.SHA256-FreeBSD-13.5-RELEASE-arm64-aarch64-PINE64-LTS.asc) |

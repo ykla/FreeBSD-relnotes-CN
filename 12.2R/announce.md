@@ -4,24 +4,24 @@
 
 FreeBSD 发布工程团队很高兴地宣布 FreeBSD 12.2-RELEASE 现已发布。这是 stable/12 分支的第三个版本。
 
-部分亮点如下：
+部分亮点：
 
-* 引入了对无线网络栈和各种驱动程序的更新，以提供更好的 802.11n 和 802.11ac 支持。
-* 新增了 **ice(4)** 驱动程序，支持 Intel 100Gb 以太网卡。
-* **jail(8)** 工具已更新，允许在 Jail 环境中运行 Linux。
-* OpenSSL 已更新至 1.1.1h。
-* OpenSSH 已更新至 7.9p1。
-* `clang`、`llvm`、`lld`、`lldb`、`compiler-rt` 工具和 `libc++` 已更新至 10.0.1。
-* 以及更多……
+- 无线网络协议栈和多个驱动的更新已引入，以提供更好的 802.11n 和 802.11ac 支持。
+- 新增 **ice(4)** 驱动，支持 Intel 100Gb 以太网卡。
+- **jail(8)** 工具已更新，允许在 Jail 环境中运行 Linux。
+- OpenSSL 更新至 1.1.1h 版本。
+- OpenSSH 更新至 7.9p1 版本。
+- `clang`、`llvm`、`lld`、`lldb`、`compiler-rt` 工具和 `libc++` 更新至 10.0.1 版本。
+- 以及更多……
 
 完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/12.2R/relnotes/>
-* <https://www.FreeBSD.org/releases/12.2R/errata/>
+- [https://www.FreeBSD.org/releases/12.2R/relnotes/](https://www.freebsd.org/releases/12.2R/relnotes/)
+- [https://www.FreeBSD.org/releases/12.2R/errata/](https://www.freebsd.org/releases/12.2R/errata/)
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- [https://www.FreeBSD.org/releng/](https://www.freebsd.org/releng/)
 
 ## 获取途径
 
@@ -33,21 +33,21 @@ FreeBSD 12.2-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/12.2R/signatures/>
+- [https://www.FreeBSD.org/releases/12.2R/signatures/](https://www.freebsd.org/releases/12.2R/signatures/)
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/12.2R/announce.asc>
+- [https://www.FreeBSD.org/releases/12.2R/announce.asc](https://www.freebsd.org/releases/12.2R/announce.asc)
 
 发行版所提供镜像的用途如下：
 
 **dvd1**
 
-包含安装 FreeBSD 基本系统、文档、调试发行版和少量预构建软件包（旨在启动图形工作站）所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
+包含安装 FreeBSD 基本操作系统、文档、调试发行集以及少量预构建软件包（旨在让图形工作站运行起来）所需的全部内容。还支持启动进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 尺寸的介质，这应是你所需的全部。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，并在能够从 USB 驱动器启动的机器上进行安装。它还支持启动进入基于“livefs”的救援模式。
 
-作为使用 dvd1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-12.2-RELEASE-amd64-dvd1.iso \
@@ -58,11 +58,11 @@ FreeBSD 12.2-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **disc1**
 
-包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+包含 FreeBSD 基本操作系统。还支持启动进入基于“livefs”的救援模式。不含预构建软件包。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，并在能够从 USB 驱动器启动的机器上进行安装。它还支持启动进入基于“livefs”的救援模式。不含预构建软件包。
 
-作为使用 disc1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-12.2-RELEASE-amd64-disc1.iso \
@@ -73,11 +73,11 @@ FreeBSD 12.2-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **bootonly**
 
-支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
+支持使用 CDROM 驱动器启动机器，但不包含从光盘本身安装 FreeBSD 所需的安装发行集。从光盘启动后，你需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，并在能够从 USB 驱动器启动的机器上进行安装。它还支持启动进入基于“livefs”的救援模式。不含预构建软件包。
 
-作为使用 bootonly 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-12.2-RELEASE-amd64-bootonly.iso \
@@ -88,7 +88,7 @@ FreeBSD 12.2-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **memstick**
 
-可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+可将其写入 USB 闪存盘（U 盘），并在能够从 USB 驱动器启动的机器上进行安装。它还支持启动进入基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -101,7 +101,7 @@ FreeBSD 12.2-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **mini-memstick**
 
-可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+可将其写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行集，与 bootonly 镜像类似。它还支持启动进入基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -114,11 +114,11 @@ FreeBSD 12.2-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **FreeBSD/arm SD 卡镜像**
 
-可写入 SD 卡并用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
+可将其写入 SD 卡，用于启动所支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到最小 512Mb 的 SD 卡上。
 
-为方便没有控制台访问权限的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设置为 `root`，强烈建议在获得系统访问权限后立即更改这两个用户的密码。
+为方便无法访问系统控制台的用户，默认提供用户 `freebsd`，密码为 `freebsd`，可通过 `ssh(1)` 访问。此外，`root` 用户密码设为 `root`，强烈建议在获得系统访问权限后更改这两个用户的密码。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，请使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，将 *KERNEL* 替换为系统对应的内核配置名称。
+要将 FreeBSD/arm 镜像写入 SD 卡，请使用 `dd(1)` 工具，并将 *KERNEL* 替换为适用于该系统的内核配置名称。
 
 ```sh
 # dd if=FreeBSD-12.2-RELEASE-arm-armv6-KERNEL.img \
@@ -127,16 +127,17 @@ FreeBSD 12.2-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 务必确保目标（`of=`）正确。
 
-FreeBSD 12.2-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD 介质。提供 FreeBSD 12.2 相关产品的供应商之一是：
+FreeBSD 12.2-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD。将提供基于 FreeBSD 12.2 产品的供应商之一是：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. [https://www.freebsdmall.com](https://www.freebsdmall.com)
 
-预安装的虚拟机镜像也可用于 amd64（x86_64）、i386（x86_32）和 AArch64（arm64）架构，提供 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
+预装的虚拟机镜像也可用于 amd64（x86_64）、i386（x86_32）和 AArch64（arm64）架构，提供 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
 
-FreeBSD 12.2-RELEASE amd64 还可在以下云托管平台上使用：
+FreeBSD 12.2-RELEASE amd64 还可用于以下云托管平台：
 
-* FreeBSD/amd64 Amazon EC2(TM):
-AMI 在以下区域可用：
+- FreeBSD/amd64 Amazon EC2(TM)：
+
+AMI 可在以下区域获取：
 
 ```sh
    af-south-1 region: ami-0183ba5b381eb0baa
@@ -161,9 +162,12 @@ AMI 在以下区域可用：
     us-west-2 region: ami-0c273f14bc9df57d1
 ```
 
-AMI 预计还将在 Amazon Marketplace 中提供，待第三方验证完成后访问：<https://aws.amazon.com/marketplace/pp/B07L6QV354/>
+预计在第三方验证完成后，AMI 也可在 Amazon Marketplace 获取，地址为：
+[https://aws.amazon.com/marketplace/pp/B07L6QV354/](https://aws.amazon.com/marketplace/pp/B07L6QV354/)
 
-FreeBSD/arm64 Amazon EC2(TM)：AMI 在以下区域可用：
+- FreeBSD/arm64 Amazon EC2(TM)：
+
+AMI 可在以下区域获取：
 
 ```sh
    af-south-1 region: ami-0afe034012109b43b
@@ -188,9 +192,11 @@ FreeBSD/arm64 Amazon EC2(TM)：AMI 在以下区域可用：
     us-west-2 region: ami-0fd803a9d8beb7d6d
 ```
 
-AMI 也可在 Amazon Marketplace 中获取：<https://aws.amazon.com/marketplace/pp/B081NF7BY7/>
+AMI 也可在 Amazon Marketplace 获取，地址为：
+[https://aws.amazon.com/marketplace/pp/B081NF7BY7/](https://aws.amazon.com/marketplace/pp/B081NF7BY7/)
 
-* Google Compute Engine(TM):
+- Google Compute Engine(TM)：
+
 可使用 `gcloud` 工具部署实例：
 
 ```sh
@@ -202,9 +208,11 @@ AMI 也可在 Amazon Marketplace 中获取：<https://aws.amazon.com/marketplace
 
 将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-FreeBSD 12.2-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中提供，待其完成第三方特定验证后，访问：<https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free>
+在完成第三方专项验证后，FreeBSD 12.2-RELEASE 预计也将出现在 Google Compute Engine(TM) Marketplace 中，地址为：
+[https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free](https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free)
 
-* Hashicorp/Atlas Vagrant(TM):
+- Hashicorp/Atlas Vagrant(TM)：
+
 可使用 `vagrant` 工具部署实例：
 
 ```sh
@@ -214,32 +222,32 @@ FreeBSD 12.2-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中�
 
 ## 下载
 
-FreeBSD 12.2-RELEASE 可从以下站点通过 https 下载：
+FreeBSD 12.2-RELEASE 可通过 https 从以下站点下载：
 
-* <https://download.freebsd.org/ftp/releases/ISO-IMAGES/12.2/>
+- [https://download.freebsd.org/ftp/releases/ISO-IMAGES/12.2/](https://download.freebsd.org/ftp/releases/ISO-IMAGES/12.2/)
 
 FreeBSD 12.2-RELEASE 虚拟机镜像可从以下地址下载：
 
-* <https://download.freebsd.org/ftp/releases/VM-IMAGES/12.2-RELEASE/>
+- [https://download.freebsd.org/ftp/releases/VM-IMAGES/12.2-RELEASE/](https://download.freebsd.org/ftp/releases/VM-IMAGES/12.2-RELEASE/)
 
-关于安装 FreeBSD 或将现有机器更新至 12.2-RELEASE 的说明，请参阅：
+有关安装 FreeBSD 或将现有机器更新至 12.2-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/12.2R/installation/>
+- [https://www.FreeBSD.org/releases/12.2R/installation/](https://www.freebsd.org/releases/12.2R/installation/)
 
 ## 支持
 
-根据新的 FreeBSD 支持模型，FreeBSD 12 发行系列将至少支持至 2024 年 6 月 30 日。本点发行版 FreeBSD 12.2-RELEASE 将支持至 FreeBSD 12.3-RELEASE 发行后至少三个月。其他支持信息可在以下地址找到：
+基于新的 FreeBSD 支持模式，FreeBSD 12 发行系列将至少支持到 2024 年 6 月 30 日。本次点版本 FreeBSD 12.2-RELEASE 将至少支持到 FreeBSD 12.3-RELEASE 发布后三个月。更多支持信息可在以下地址找到：
 
-* <https://www.FreeBSD.org/security/>
+- [https://www.FreeBSD.org/security/](https://www.freebsd.org/security/)
 
-请注意，12.1 将支持至 12.2 发行日期起三个月后，目前计划为 2021 年 1 月 31 日。
+请注意，12.1 将支持到 12.2 发行日期后三个月，目前计划为 2021 年 1 月 31 日。
 
 ## 致谢
 
 许多公司捐赠了设备、网络访问或人力时间来支持 FreeBSD 12.2 的发布工程活动，包括：
 
 | 供应商 |
-| :----- |
+| :----: |
 | [FreeBSD 基金会](https://www.freebsdfoundation.org) |
 | [Rubicon Communications, LLC (netgate.com)](https://www.netgate.com) |
 | [Tarsnap](https://www.tarsnap.com) |
@@ -302,7 +310,7 @@ SHA256 (FreeBSD-12.2-RELEASE-amd64-memstick.img.xz) = 9422356d456f2b8a8226c6f51f
 SHA256 (FreeBSD-12.2-RELEASE-amd64-mini-memstick.img) = 83ad7fab69f8d860e0f785ed3af16c19e84e32b3d4f6206fc8b31b83c4e6bfb5
 SHA256 (FreeBSD-12.2-RELEASE-amd64-mini-memstick.img.xz) = 1e3fdefb660d9920f7d315591eeeeab1522670d5f122b9531064bf3b360701c9
 
-```
+```sh
 
 ### i386 (x86):
 
@@ -329,7 +337,7 @@ SHA256 (FreeBSD-12.2-RELEASE-i386-memstick.img.xz) = 78630d283f882116ce24161b487
 SHA256 (FreeBSD-12.2-RELEASE-i386-mini-memstick.img) = e1055b30960827734f290916afcd477a48464753996eec88a4d76067c7f5b03b
 SHA256 (FreeBSD-12.2-RELEASE-i386-mini-memstick.img.xz) = 5087505d6823ec1f09c5e8620ad1d83dd8cce27334e3b15971c81aff881b469a
 
-```
+```sh
 
 ### powerpc:
 
@@ -356,7 +364,7 @@ SHA256 (FreeBSD-12.2-RELEASE-powerpc-memstick.img.xz) = d3b771b2a8a20d6bc38f4d86
 SHA256 (FreeBSD-12.2-RELEASE-powerpc-mini-memstick.img) = 922e51d46bf57e2cdeb2fa3ff5bc2fa8b56f4a4f61eea9911c6278c54b65f254
 SHA256 (FreeBSD-12.2-RELEASE-powerpc-mini-memstick.img.xz) = ce6e6f183dc90a356041baf016a84b33368c82f36335f499282485e82e630145
 
-```
+```sh
 
 ### powerpc64:
 
@@ -383,7 +391,7 @@ SHA256 (FreeBSD-12.2-RELEASE-powerpc-powerpc64-memstick.img.xz) = c2cbc4785eaaee
 SHA256 (FreeBSD-12.2-RELEASE-powerpc-powerpc64-mini-memstick.img) = b8f623d7ebef36bf0bde305ccbef6abf1c4c6979cb8cef5d596bd12edb1dae3e
 SHA256 (FreeBSD-12.2-RELEASE-powerpc-powerpc64-mini-memstick.img.xz) = c36d650841c77364f91db4bdca620e3b32690b3e978a6485bad270f4d2263a99
 
-```
+```sh
 
 ### powerpcspe:
 
@@ -410,7 +418,7 @@ SHA256 (FreeBSD-12.2-RELEASE-powerpc-powerpcspe-memstick.img.xz) = 26be2b200e118
 SHA256 (FreeBSD-12.2-RELEASE-powerpc-powerpcspe-mini-memstick.img) = 7ebc8a976184eb21515c8e10de392a37e61868083ed3c0473b5d9fc24d29805f
 SHA256 (FreeBSD-12.2-RELEASE-powerpc-powerpcspe-mini-memstick.img.xz) = 20337c824deac4aca6e34e53e3a46b252cac1ad87a006be97d6422d99b8783b3
 
-```
+```sh
 
 ### sparc64:
 
@@ -429,7 +437,7 @@ SHA256 (FreeBSD-12.2-RELEASE-sparc64-disc1.iso.xz) = 5c637765409ac8c5bdaf2671b77
 SHA256 (FreeBSD-12.2-RELEASE-sparc64-dvd1.iso) = ca21d77e7241b6b30a0fbb8f9e76d0ec29245e92929c4126a0a2f0054db0116d
 SHA256 (FreeBSD-12.2-RELEASE-sparc64-dvd1.iso.xz) = a78421dbe2c203e8f8f7562455a73bfee6d837ae0d52968750872614c698a379
 
-```
+```sh
 
 ### aarch64 GENERIC:
 
@@ -444,7 +452,7 @@ SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64-memstick.img.xz) = c9fb961372d9282073
 SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64-mini-memstick.img) = 9499eb3d182f4e692e6fb0547b8f179a5b10c6121bea4f27056144a5270f5bc0
 SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64-mini-memstick.img.xz) = 6d0b38f9d4a182a2a860e2b5b71994017a2bb654bd5990bb9377e7b6c56766e4
 
-```
+```sh
 
 ### aarch64 RPI3:
 
@@ -453,7 +461,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm64-aarch64-RPI3.img.xz) = 8ae44c1cd4224cf34a8300
 
 SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64-RPI3.img.xz) = c11603f31f9736744946fb3125063fdf05e2abfcbfcd3b43be025ec85c493ef5
 
-```
+```sh
 
 ### aarch64 PINE64:
 
@@ -462,7 +470,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm64-aarch64-PINE64.img.xz) = edccfbec870b18b566b0
 
 SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64-PINE64.img.xz) = 8d96f8d3cecca0e6036dc1bb8eb576b716b574b082705b0e784d4b68beeb4123
 
-```
+```sh
 
 ### aarch64 PINE64-LTS:
 
@@ -471,7 +479,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = 987c1084cac75348
 
 SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = 9eedbd68029ee522fed9ebed6d664277b9b9dbd87229e33c51668375a45ca369
 
-```
+```sh
 
 ### armv7 BANANAPI:
 
@@ -480,7 +488,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm-armv7-BANANAPI.img.xz) = 81393337057d10da85961f
 
 SHA256 (FreeBSD-12.2-RELEASE-arm-armv7-BANANAPI.img.xz) = 2120668375c8af906c7e8062c0a18cb4e99e4f102fa5ad408272974482a2f55f
 
-```
+```sh
 
 ### armv7 CUBIEBOARD:
 
@@ -489,7 +497,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm-armv7-CUBIEBOARD.img.xz) = a275ea08e0b6df0db530
 
 SHA256 (FreeBSD-12.2-RELEASE-arm-armv7-CUBIEBOARD.img.xz) = 10d996025f40997fa1f857b9a6cb991a84f4faf4feee0d1679450818123505f3
 
-```
+```sh
 
 ### armv7 CUBIEBOARD2:
 
@@ -498,7 +506,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm-armv7-CUBIEBOARD2.img.xz) = 0e08c60f3a119ad78c4
 
 SHA256 (FreeBSD-12.2-RELEASE-arm-armv7-CUBIEBOARD2.img.xz) = edf76dd3e6fbfcf465466b2bf350a5616ec29a91695f6c14f14b35b922aaa923
 
-```
+```sh
 
 ### armv7 CUBOX-HUMMINGBOARD:
 
@@ -507,7 +515,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm-armv7-CUBOX-HUMMINGBOARD.img.xz) = 3772cef45bcd
 
 SHA256 (FreeBSD-12.2-RELEASE-arm-armv7-CUBOX-HUMMINGBOARD.img.xz) = 3603945478bed8aff378390df0eb69b31ffe008bcbcc498bbe079fc98a82c180
 
-```
+```sh
 
 ### armv7 GENERICSD:
 
@@ -516,7 +524,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm-armv7-GENERICSD.img.xz) = 11ad4b999b641d3804f5c
 
 SHA256 (FreeBSD-12.2-RELEASE-arm-armv7-GENERICSD.img.xz) = 79b57227797d98d7d0d7b40144aec80fb85270b53ac047a4f066620844c1a119
 
-```
+```sh
 
 ### armv6 RPI-B:
 
@@ -525,7 +533,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm-armv6-RPI-B.img.xz) = 5fc18ff8a7e27e26ca2971d3d
 
 SHA256 (FreeBSD-12.2-RELEASE-arm-armv6-RPI-B.img.xz) = 207097afd24c41103caa2f0cc5992afe4d968abaad5f6828d7e6b6a065ca024e
 
-```
+```sh
 
 ### armv7 RPI2:
 
@@ -534,7 +542,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm-armv7-RPI2.img.xz) = 8eb949dbc37aca12afd2236488
 
 SHA256 (FreeBSD-12.2-RELEASE-arm-armv7-RPI2.img.xz) = 95cdd6b7d9da49b85e2b85e53af75cdb8a1e08a4dc9ddd786196f44d4ded14a6
 
-```
+```sh
 
 ### armv7 WANDBOARD:
 
@@ -543,7 +551,7 @@ SHA512 (FreeBSD-12.2-RELEASE-arm-armv7-WANDBOARD.img.xz) = d47df12567ce975759ffe
 
 SHA256 (FreeBSD-12.2-RELEASE-arm-armv7-WANDBOARD.img.xz) = 692b9e17baf5d14997a7a4dd2d5f2fe0edaa342ab2d01900f3e6e3ea580a0e53
 
-```
+```sh
 
 ## 虚拟机磁盘镜像校验和
 
@@ -560,7 +568,7 @@ SHA256 (FreeBSD-12.2-RELEASE-amd64.raw.xz) = 0f8593382b6833658c6f6be532d4ffbedde
 SHA256 (FreeBSD-12.2-RELEASE-amd64.vhd.xz) = 7c3346d448b1f7890f939f8cbe4710240d75482cdc53537dc1635f1cd9a7d4d2
 SHA256 (FreeBSD-12.2-RELEASE-amd64.vmdk.xz) = 39439ff0dd31e48b62c20bee1e6c970bcbf672bf9b1fdef166368da3154ae43a
 
-```
+```sh
 
 ### i386 (x86):
 
@@ -575,7 +583,7 @@ SHA256 (FreeBSD-12.2-RELEASE-i386.raw.xz) = 963ea53cc0deeafcfd6a1851d3d0c5baf4a6
 SHA256 (FreeBSD-12.2-RELEASE-i386.vhd.xz) = 2cf2c392822c8d654a2c0b2854e80527309184984b002afcebe2d7269eab71ae
 SHA256 (FreeBSD-12.2-RELEASE-i386.vmdk.xz) = ece59134fd93972375e93b5067cef4c0fe730973d3a349fadee40ff96130a5ef
 
-```
+```sh
 
 ### aarch64 (arm64):
 
@@ -589,7 +597,7 @@ SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64.qcow2.xz) = e9a4698d05adb7db2f0683b4b
 SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64.raw.xz) = 879201066c8ab142466eb9dd5921196742610b4226ac988aa8975ef26f120c03
 SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64.vhd.xz) = e8b333f92708bde816996aefefd21bbc77c81027ba2dfb900899a1be6ecab18d
 SHA256 (FreeBSD-12.2-RELEASE-arm64-aarch64.vmdk.xz) = b14fa9c8d98f9ecb7e67419ab84b8ed3ff8c9f5259fd7dcd4d05dc52ad0bf6e8
+  
+```sh
 
-```
-
-喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本！
+热爱 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本次及未来的发行！

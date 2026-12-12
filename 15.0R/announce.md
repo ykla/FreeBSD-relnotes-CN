@@ -142,7 +142,7 @@ FreeBSD 15.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 务必确保目标（`of=`）正确。
 
-FreeBSD 15.0-RELEASE 还可从多家供应商处购买 DVD。我们预计将提供基于 FreeBSD 15.0 的产品的一家供应商是：
+FreeBSD 15.0-RELEASE 还可从多家供应商处购买 DVD。我们预计会提供基于 FreeBSD 15.0 产品的供应商之一是：
 
 - FreeBSD Mall, Inc. [https://www.freebsdmall.com](https://www.freebsdmall.com)
 
@@ -460,7 +460,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
 ```
 
-== Virtual Machine Disk Image Checksums
+## 虚拟机磁盘镜像校验和
 
 ### amd64 (x86_64):
 
@@ -565,7 +565,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
 ```
 
-== OCI Container Checksums
+## OCI 容器校验和
 
 ### amd64 (x86_64):
 
@@ -618,7 +618,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
 ```
 
-== PKGBASE Repository Checksums
+## PKGBASE 仓库校验和
 
 ### amd64 (x86_64):
 

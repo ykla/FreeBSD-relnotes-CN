@@ -2,149 +2,154 @@
 
 日期：2014 年 7 月 16 日
 
-FreeBSD 发行工程团队很高兴地宣布 FreeBSD 9.3-RELEASE 现已可用。这是 stable/9 分支的第四个发行版本，提升了 FreeBSD 9.2-RELEASE 的稳定性，并引入了一些新功能。
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 9.3-RELEASE 现已可用。这是 stable/9 分支的第四个发行版本，提升了 FreeBSD 9.2-RELEASE 的稳定性，并引入了一些新功能。
 
-部分亮点：
+部分亮点如下：
 
-* [zfs(8)](https://man.freebsd.org/cgi/man.cgi?query=zfs&sektion=8&format=html) 文件系统已更新，支持 bookmarks 功能。
-* [uname(1)](https://man.freebsd.org/cgi/man.cgi?query=uname&sektion=1&format=html) 工具已更新，新增参数 `-U` 和 `-K`，分别打印当前用户空间和内核的 `__FreeBSD_version`。
-* [fetch(3)](https://man.freebsd.org/cgi/man.cgi?query=fetch&sektion=3&format=html) 库已更新，支持 SNI（服务器名称识别），允许在 HTTPS 上使用虚拟主机。
-* 从谷歌导入了多个 [gcc(1)](https://man.freebsd.org/cgi/man.cgi?query=gcc&sektion=1&format=html) 更新。
-* [hastctl(8)](https://man.freebsd.org/cgi/man.cgi?query=hastctl&sektion=8&format=html) 工具已更新，输出当前队列大小。
-* 新增了 [protect(1)](https://man.freebsd.org/cgi/man.cgi?query=protect&sektion=1&format=html) 命令，用于在交换空间耗尽时使进程免于被终止。
-* 已从 `head/` 合并 [etcupdate(8)](https://man.freebsd.org/cgi/man.cgi?query=etcupdate&sektion=8&format=html) 工具，管理 **/etc** 目录中文件更新的工具。
-* 新增了共享库目录 **/usr/lib/private**，用于存放内部使用的共享库。
-* OpenPAM 已更新至 Nummularia (20130907)。
-* 新增了参数 `onifconsole` 到 **/etc/ttys**。如果设备是活动的内核控制台，系统将通过串行控制台提供登录提示，否则该参数等效于 `off`。
-* Sendmail 已更新至版本 8.14.9。
-* BIND 已更新至版本 9.9.5。
-* [xz(1)](https://man.freebsd.org/cgi/man.cgi?query=xz&sektion=1&format=html) 工具已更新至 5.0.5 以后的快照版本。
-* OpenSSH 已更新至版本 6.6p1。
-* OpenSSL 已更新至版本 0.9.8za。
+- zfs(8) 文件系统已更新，支持书签（bookmarks）功能。
+- uname(1) 工具已更新，新增 `-U` 和 `-K` 选项，分别打印正在运行的用户态和内核的 `__FreeBSD_version`。
+- fetch(3) 库已更新，支持 SNI（Server Name Identification），从而可在 HTTPS 上使用虚拟主机。
+- 从 Google 导入若干针对 gcc(1) 的更新。
+- hastctl(8) 工具已更新，可输出当前队列大小。
+- 新增 protect(1) 命令，可让进程在交换空间耗尽时免于被终止。
+- 从 head/ 合并了 etcupdate(8) 工具，用于管理 **/etc** 中文件的更新。
+- 新增共享库目录 **/usr/lib/private**，用于存放内部使用的共享库。
+- OpenPAM 已更新至 Nummularia（20130907）。
+- **/etc/ttys** 新增了标志“onifconsole”。如果设备是活动的内核控制台，这允许系统通过串行控制台提供登录提示，否则等同于 off。
+- Sendmail 已更新至 8.14.9 版。
+- BIND 已更新至 9.9.5 版。
+- xz(1) 工具已更新至 5.0.5 之后的快照。
+- OpenSSH 已更新至 6.6p1 版。
+- OpenSSL 已更新至 0.9.8za 版。
 
-关于新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
+完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/9.3R/relnotes/>
-* <https://www.FreeBSD.org/releases/9.3R/errata/>
+- <https://www.FreeBSD.org/releases/9.3R/relnotes/>
+- <https://www.FreeBSD.org/releases/9.3R/errata/>
 
-关于 FreeBSD 发行工程活动的更多信息，请参阅：
+关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- <https://www.FreeBSD.org/releng/>
 
-## 可用性
+## 获取途径
 
-FreeBSD 9.3-RELEASE 现已可用于 amd64、i386、ia64、powerpc、powerpc64 和 sparc64 架构。
+FreeBSD 9.3-RELEASE 现已支持 amd64、i386、ia64、powerpc、powerpc64 和 sparc64 架构。
 
-FreeBSD 9.3 可以从可引导 ISO 镜像或通过网络安装。某些架构还支持从 USB 闪存盘安装。所需文件可通过 FTP 下载，如下节所述。虽然一些较小的 FTP 镜像可能不包含所有架构，但它们通常都会包含较常见的架构，如 amd64 和 i386。
+FreeBSD 9.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可通过 FTP 下载，如下文所述。虽然一些较小的 FTP 镜像站可能不包含所有架构，但它们通常都会包含 amd64 和 i386 等较常见的架构。
 
-发行版 ISO 和闪存盘镜像的 SHA256 和 MD5 校验和附于本消息底部。
+本消息底部包含发行版 ISO 和闪存盘镜像的 SHA256 与 MD5 哈希值。
 
-本公告的 PGP 签名版本可从以下地址获取：
+本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/9.3R/announce.asc>
+- <https://www.FreeBSD.org/releases/9.3R/announce.asc>
 
-发行版中所提供镜像的用途如下：
+发行版所提供镜像的用途如下：
 
-*dvd1*：
-包含安装 FreeBSD 基本系统、文档以及一组旨在让图形工作站快速运行起来的预构建软件包所需的全部内容。它还支持引导进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 大小的介质，这应该就是你所需的全部。
+**dvd1**
 
-*disc1*：
-包含 FreeBSD 基本系统。它还支持引导进入基于“livefs”的救援模式。不包含预构建软件包。
+包含安装 FreeBSD 基本操作系统、文档以及一小套预构建软件包所需的全部内容，后者旨在让图形工作站启动并运行。还支持启动到基于“livefs”的救援模式。如果你能刻录并使用 DVD 大小的介质，这应是你所需的全部。
 
-*bootonly*：
-支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的安装发行版组件。你需要从 CD 引导后执行基于网络的安装（例如从 FTP 服务器）。
+**disc1**
 
-*memstick*：
-可写入 USB 闪存盘（U 盘），用于在能够从 USB 驱动器引导的机器上执行安装。它还支持引导进入基于“livefs”的救援模式。不包含预构建软件包。
+包含 FreeBSD 基本操作系统。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
 
-作为使用 memstick 镜像的一个示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应该可行：
+**bootonly**
+
+支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装分发集。从 CD 启动后，需要执行基于网络的安装（例如从 FTP 服务器）。
+
+**memstick**
+
+可写入 USB 闪存盘（U 盘），用于在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+
+作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-9.3-RELEASE-amd64-memstick.img of=/dev/da0 bs=10240 conv=sync
 ```
 
-务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-*mini-memstick*：
-可写入 USB 闪存盘（U 盘），用于引导机器，但介质本身不包含安装发行版组件，与 bootonly 镜像类似。它还支持引导进入基于“livefs”的救援模式。不包含预构建软件包。
+**mini-memstick**
 
-作为使用 mini-memstick 镜像的一个示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应该可行：
+可写入 USB 闪存盘（U 盘）并用于启动机器，但介质本身不包含安装分发集，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+
+作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-9.3-RELEASE-amd64-mini-memstick.img of=/dev/da0 bs=10240 conv=sync
 ```
 
-务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-FreeBSD 9.3-RELEASE 也可以从多家供应商处购买 CD-ROM 或 DVD。将提供基于 FreeBSD 9.3-RELEASE 产品的供应商之一是：
+FreeBSD 9.3-RELEASE 还可从多家供应商处购买 CD-ROM 或 DVD。提供 FreeBSD 9.3 相关产品的供应商之一是：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. <https://www.freebsdmall.com>
 
 ## FTP
 
-FreeBSD 9.3-RELEASE 可从以下站点通过 ftp 下载：
+FreeBSD 9.3-RELEASE 可通过 ftp 从以下站点下载：
 
-* `ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/9.3/`
+- <ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/9.3/>
 
-但在尝试此站点之前，请先通过以下方式检查你所在地区的镜像：
+不过，在尝试该站点之前，请先访问以下地址检查你的区域镜像站：
 
-* `ftp://ftp.<your_country_code>.FreeBSD.org/pub/FreeBSD`
+- `ftp://ftp.<your_country_code>.FreeBSD.org/pub/FreeBSD`
 
-任何额外的镜像站点将标记为 ftp2、ftp3 等。
+其他镜像站点将标记为 ftp2、ftp3 等。
 
-关于 FreeBSD 镜像站点的更多信息可从以下地址获取：
+关于 FreeBSD 镜像站的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
+- <https://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
 
-关于安装 FreeBSD 或将现有机器升级至 9.3-RELEASE 的说明，请参阅：
+有关安装 FreeBSD 或将现有机器更新至 9.3-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/9.3R/installation/>
+- <https://www.FreeBSD.org/releases/9.3R/installation/>
 
 ## 支持
 
-FreeBSD 9.3-RELEASE 将受支持至 2017 年 1 月 1 日。生命周期终止日期可从以下地址获取：
+FreeBSD 9.3-RELEASE 将支持至 2017 年 1 月 1 日。终止支持（End-of-Life）日期可在以下地址找到：
 
-* <https://www.FreeBSD.org/security/>
+- <https://www.FreeBSD.org/security/>
 
 ## 基于 FreeBSD 的其他项目
 
-有许多基于 FreeBSD 的“第三方”项目。这些项目涵盖从将 FreeBSD 重新打包为更“新手友好”的发行版，到在 Amazon 的 EC2 基础设施上提供 FreeBSD。关于这些第三方项目的更多信息，请参阅：
+有许多基于 FreeBSD 的“第三方”项目。这些项目从将 FreeBSD 重新打包为对“新手更友好”的发行版，到在 Amazon 的 EC2 基础设施上提供 FreeBSD，范围不一。关于这些第三方项目的更多信息，请参阅：
 
-* <https://wiki.FreeBSD.org/3rdPartyProjects>
+- <https://wiki.FreeBSD.org/3rdPartyProjects>
 
 ## 致谢
 
-许多公司捐赠了设备、网络接入或工时以支持 FreeBSD 9.3 的发行工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
+许多公司捐赠了设备、网络访问或人力以支持 FreeBSD 9.3 的发布工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
 
-9.3-RELEASE 的发行工程团队包括：
+9.3-RELEASE 的发布工程团队包括：
 
 | 成员 | 角色 |
 | :--- | :--- |
-| Glen Barber <gjb@FreeBSD.org> | 发行工程负责人，9.3-RELEASE 发行工程师 |
-| Konstantin Belousov <kib@FreeBSD.org> | 发行工程 |
-| Joel Dahl <joel@FreeBSD.org> | 发行工程 |
+| Glen Barber <gjb@FreeBSD.org> | 发布工程负责人，9.3-RELEASE 发行工程师 |
+| Konstantin Belousov <kib@FreeBSD.org> | 发布工程 |
+| Joel Dahl <joel@FreeBSD.org> | 发布工程 |
 | Baptiste Daroussin <bapt@FreeBSD.org> | 软件包构建 |
 | Bryan Drewery <bdrewery@FreeBSD.org> | 软件包构建 |
-| Marc Fonvieille <blackend@FreeBSD.org> | 发行工程，文档 |
-| Steven Kreuzer <skreuzer@FreeBSD.org> | 发行工程 |
-| Xin Li <delphij@FreeBSD.org> | 发行工程，安全官 |
-| Josh Paetzel <jpaetzel@FreeBSD.org> | 发行工程 |
-| Colin Percival <cperciva@FreeBSD.org> | 前任安全官 |
-| Craig Rodrigues <rodrigc@FreeBSD.org> | 发行工程 |
-| Hiroki Sato <hrs@FreeBSD.org> | 发行工程，文档 |
-| Gleb Smirnoff <glebius@FreeBSD.org> | 发行工程 |
-| Ken Smith <kensmith@FreeBSD.org> | 发行工程 |
+| Marc Fonvieille <blackend@FreeBSD.org> | 发布工程，文档 |
+| Steven Kreuzer <skreuzer@FreeBSD.org> | 发布工程 |
+| Xin Li <delphij@FreeBSD.org> | 发布工程，安全官 |
+| Josh Paetzel <jpaetzel@FreeBSD.org> | 发布工程 |
+| Colin Percival <cperciva@FreeBSD.org> | 荣休安全官 |
+| Craig Rodrigues <rodrigc@FreeBSD.org> | 发布工程 |
+| Hiroki Sato <hrs@FreeBSD.org> | 发布工程，文档 |
+| Gleb Smirnoff <glebius@FreeBSD.org> | 发布工程 |
+| Ken Smith <kensmith@FreeBSD.org> | 发布工程 |
 | Dag-Erling Smørgrav <des@FreeBSD.org> | 安全官 |
-| Marius Strobl <marius@FreeBSD.org> | 发行工程 |
-| Robert Watson <rwatson@FreeBSD.org> | 发行工程，安全 |
+| Marius Strobl <marius@FreeBSD.org> | 发布工程 |
+| Robert Watson <rwatson@FreeBSD.org> | 发布工程，安全 |
 
-## 商标
+### 商标
 
 FreeBSD 是 FreeBSD 基金会的注册商标。
 
-## ISO 镜像校验和
+### ISO 镜像校验和
 
-### amd64 (x86_64)：
+amd64（x86_64）：
 
 ```sh
 SHA256 (FreeBSD-9.3-RELEASE-amd64-bootonly.iso) = e6962c2605c6a191a9c238545576eff3a5a2c2c96b5058c26c8c54b6cf701914
@@ -172,7 +177,7 @@ MD5 (FreeBSD-9.3-RELEASE-amd64-mini-memstick.img) = 6077f2f90b09b4926dbf0e59df65
 MD5 (FreeBSD-9.3-RELEASE-amd64-mini-memstick.img.xz) = 0c342b43053375a48bea2e7413a3c3e8
 ```
 
-### i386 (x86)：
+i386（x86）：
 
 ```sh
 SHA256 (FreeBSD-9.3-RELEASE-i386-bootonly.iso) = 84a26479e690caaa428b361f2f96c0723a5f1b09a342bd58e5eee345fc5f7406
@@ -200,7 +205,7 @@ MD5 (FreeBSD-9.3-RELEASE-i386-mini-memstick.img) = a2b0c1085db9424ea25b594e32230
 MD5 (FreeBSD-9.3-RELEASE-i386-mini-memstick.img.xz) = a95d50f326868c739f06aa1a3a76d636
 ```
 
-### ia64：
+ia64：
 
 ```sh
 SHA256 (FreeBSD-9.3-RELEASE-ia64-bootonly.iso) = 8d9236f55b1467f4e882a751d5e040ea6538da88f4d319746679874a8dc9caba
@@ -224,7 +229,7 @@ MD5 (FreeBSD-9.3-RELEASE-ia64-mini-memstick.img) = 1946ba71adecc220d66f70d0aee66
 MD5 (FreeBSD-9.3-RELEASE-ia64-mini-memstick.img.xz) = d891966f184e6264203bf964404a4530
 ```
 
-### powerpc：
+powerpc：
 
 ```sh
 SHA256 (FreeBSD-9.3-RELEASE-powerpc-bootonly.iso) = 6a2d0ac953ead098e7dbee736e4e19b28b8d914baa5947083d494c150d257381
@@ -248,7 +253,7 @@ MD5 (FreeBSD-9.3-RELEASE-powerpc-mini-memstick.img) = 0b3c655654d8def1eeb96b478a
 MD5 (FreeBSD-9.3-RELEASE-powerpc-mini-memstick.img.xz) = f7913ffa1eebb43e875ba81c5bd8e992
 ```
 
-### powerpc64：
+powerpc64：
 
 ```sh
 SHA256 (FreeBSD-9.3-RELEASE-powerpc-powerpc64-bootonly.iso) = c8bb1f3105f2a2d9dd4a76536d8d44d8ae0aa7742230d549ea280f04e41f81b2
@@ -272,7 +277,7 @@ MD5 (FreeBSD-9.3-RELEASE-powerpc-powerpc64-mini-memstick.img) = a850121bc10455c3
 MD5 (FreeBSD-9.3-RELEASE-powerpc-powerpc64-mini-memstick.img.xz) = 3bcf3571a3815ea78fbed61094745437
 ```
 
-### sparc64：
+sparc64：
 
 ```sh
 SHA256 (FreeBSD-9.3-RELEASE-sparc64-bootonly.iso) = d9f9089c7f992744bb9675206042224bdabcfd924e72d322195acb207fe96294
@@ -288,4 +293,4 @@ MD5 (FreeBSD-9.3-RELEASE-sparc64-disc1.iso) = 838b0211322dd19f1285b9b94e6ac17e
 MD5 (FreeBSD-9.3-RELEASE-sparc64-disc1.iso.xz) = c8a8ab9f3b6eddca77623e5bc3f6718b
 ```
 
-喜欢 FreeBSD？可以通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本的发布！
+热爱 FreeBSD？通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本次及未来的发行！

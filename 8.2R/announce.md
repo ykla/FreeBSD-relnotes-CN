@@ -2,150 +2,150 @@
 
 日期：2011 年 2 月 24 日
 
-FreeBSD 发行工程团队很高兴地宣布 FreeBSD 8.2-RELEASE 现已可用。这是 8-STABLE 分支的第三个发行版本，提升了 FreeBSD 8.1 的功能并引入一些新特性。部分亮点：
+FreeBSD 发行工程团队很高兴地宣布 FreeBSD 8.2-RELEASE 现已可用。这是 8-STABLE 分支的第三个发行版本，改进了 FreeBSD 8.1 的功能并引入一些新特性。部分亮点：
 
-* FreeBSD/amd64 中的 Xen HVM 支持和 FreeBSD/i386 中的 Xen PV 支持已改进
-* ZFS 磁盘格式更新至版本 15
-* 针对 Intel AESNI 加密指令集的 [aesni(4)](http://www.freebsd.org/cgi/man.cgi?query=aesni&sektion=4&manpath=FreeBSD+8.2-RELEASE) 驱动
-* BIND 和 OpenSSL 更新
-* GNOME 更新至 2.32.1
-* KDE 更新至 4.5.5
-* 许多其他改进和错误修复
+- FreeBSD/amd64 的 Xen HVM 支持与 FreeBSD/i386 的 Xen PV 支持得到改进
+- ZFS 磁盘格式更新至版本 15
+- 针对 Intel AESNI 加密指令集的 [aesni(4)](https://man.freebsd.org/cgi/man.cgi?query=aesni&sektion=4&format=html) 驱动
+- BIND 与 OpenSSL 更新
+- GNOME 更新至 2.32.1
+- KDE 更新至 4.5.5
+- 许多杂项改进与 bug 修复
 
 关于新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <http://www.FreeBSD.org/releases/8.2R/relnotes.html>
-* <http://www.FreeBSD.org/releases/8.2R/errata.html>
+- <http://www.FreeBSD.org/releases/8.2R/relnotes.html>
+- <http://www.FreeBSD.org/releases/8.2R/errata.html>
 
 关于 FreeBSD 发行工程活动的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/releng/>
+- <http://www.FreeBSD.org/releng/>
 
 ## 可用性
 
 FreeBSD 8.2-RELEASE 现已可用于 amd64、i386、ia64、pc98、powerpc 和 sparc64 架构。
 
-FreeBSD 8.2 可以从可引导 ISO 镜像或通过网络安装。某些架构（目前为 amd64 和 i386）还支持从 USB 闪存盘安装。所需文件可通过 FTP 或 BitTorrent 下载，如下节所述。虽然一些较小的 FTP 镜像可能不包含所有架构，但它们通常都会包含较常见的架构，如 amd64 和 i386。
+FreeBSD 8.2 可从可引导 ISO 镜像或通过网络安装。某些架构（目前为 amd64 和 i386）还支持从 USB 闪存盘安装。所需文件可通过 FTP 或 BitTorrent 下载，如下文各节所述。虽然一些较小的 FTP 镜像可能不包含所有架构，但它们通常都会包含 amd64 和 i386 等较常见的架构。
 
 发行版 ISO 镜像的 MD5 和 SHA256 校验和附于本消息底部。
 
 发行版中所提供镜像的用途如下：
 
-**dvd1：**
+**dvd1**
 
-包含安装 FreeBSD 基本操作系统所需的全部内容、一组预构建的软件包以及文档。它还支持引导进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 介质的媒体，这应该能满足你的所有需求。
+包含安装 FreeBSD 基本操作系统所需的全部内容、一组预构建的软件包以及文档。它还支持引导进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 尺寸的介质，这应该能满足你的全部需要。
 
-**disc1：**
+**disc1**
 
-包含适用于 CDROM 介质的 FreeBSD 基本操作系统和文档包。不包含其他软件包。
+包含适用于 CDROM 尺寸介质的 FreeBSD 基本操作系统和文档软件包。不包含其他软件包。
 
-**livefs：**
+**livefs**
 
 包含对引导进入基于“livefs”的救援模式的支持，但不支持从 CD 本身进行安装。它旨在帮助救援现有系统，但如有必要也可用于进行基于网络的安装。
 
-**bootonly：**
+**bootonly**
 
-支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的支持。你需要从 CD 引导后进行基于网络的安装（例如从 FTP 服务器）。
+支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的支持。你需要从 CD 引导后进行基于网络的安装（例如从 FTP 服务器安装）。
 
-**memstick：**
+**memstick**
 
-可写入 USB 闪存盘（闪存盘）并用于在能够从 USB 驱动器引导的机器上进行安装。它还支持引导进入基于“livefs”的救援模式。提供文档包，但不提供其他软件包。
+可写入 USB 闪存盘（闪存盘）并用于在能够从 USB 驱动器引导的机器上进行安装。它还支持引导进入基于“livefs”的救援模式。提供文档软件包，但不提供其他软件包。
 
 作为使用 memstick 镜像的一个示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似以下命令应该可行：
 
 ```sh
-# dd if=FreeBSD-8.2-RELEASE-amd64-memstick.img of=/dev/da0 bs=10240 conv=sync
+# dd if="FreeBSD"-8.2-RELEASE-amd64-memstick.img of=/dev/da0 bs="10240" conv="sync"
 ```
 
-请务必确保目标（`of=`）正确。
+请务必确认目标（`of=`）填写正确。
 
-FreeBSD 8.2-RELEASE 也可以从多家供应商购买 CD-ROM 或 DVD。其中一家将提供基于 FreeBSD 8.2 的产品的供应商是：
+FreeBSD 8.2-RELEASE 也可以从多家供应商处购买 CD-ROM 或 DVD。其中一家将提供基于 FreeBSD 8.2 的产品的供应商是：
 
-* FreeBSD Mall, Inc. <http://www.freebsdmall.com/>
+- FreeBSD Mall, Inc. <http://www.freebsdmall.com/>
 
 ## BitTorrent
 
 8.2-RELEASE ISO 可通过 BitTorrent 下载。下载镜像的 torrent 文件集合位于：
 
-* <http://torrents.FreeBSD.org:8080/>
+- <http://torrents.FreeBSD.org:8080/>
 
 ## FTP
 
 截至本公告发布时，以下 FTP 站点提供 FreeBSD 8.2-RELEASE：
 
-* <ftp://ftp.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp1.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp5.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp10.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.cz.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.dk.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.fr.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.jp.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.ru.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp1.ru.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.tw.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp4.tw.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp5.us.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp10.us.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp1.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp5.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp10.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.cz.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.dk.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.fr.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.jp.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.ru.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp1.ru.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.tw.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp4.tw.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp5.us.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp10.us.freebsd.org/pub/FreeBSD/>
 
 但在尝试这些站点之前，请先访问以下地址查看你所在地区的镜像：
 
-* `ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
+- `ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
 
-任何额外的镜像站点将标记为 **ftp2**、**ftp3** 等。
+其他镜像站点将标记为 **ftp2**、**ftp3** 等。
 
 关于 FreeBSD 镜像站点的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
 
-关于安装 FreeBSD 的说明，请参阅 FreeBSD 手册第 2 章。它为新用户提供完整的安装指南，可在以下网址在线获取：
+关于安装 FreeBSD 的说明，请参阅《FreeBSD 手册》第 2 章。其中为 FreeBSD 新用户提供了完整的安装演练，可在线访问：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html>
 
 ## 从源代码更新
 
-FreeBSD 手册中描述了基于源代码更新的流程：
+基于源代码进行更新的过程在《FreeBSD 手册》中有所描述：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/synching.html>
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/makeworld.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/synching.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/makeworld.html>
 
-用于更新源代码的分支标签，CVS 使用 `RELENG_8_2`，SVN 使用 `releng/8.2`。
+更新源代码时应使用的分支标签，CVS 为 `RELENG_8_2`，SVN 为 `releng/8.2`。
 
 ## FreeBSD Update
 
-[freebsd-update(8)](http://www.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+8.2-RELEASE) 工具支持对运行早期 FreeBSD 发行版的 i386 和 amd64 系统进行二进制升级。运行 7.[01234]-RELEASE、8.[01]-RELEASE、8.2-BETA1 或 8.2-RC[123] 的系统可按以下方式升级：
+[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具支持运行较早 FreeBSD 发行版的 i386 和 amd64 系统进行二进制升级。运行 7.[01234]-RELEASE、8.[01]-RELEASE、8.2-BETA1 或 8.2-RC[123] 的系统可按如下方式进行升级：
 
 ```sh
 # freebsd-update upgrade -r 8.2-RELEASE
 ```
 
-在此过程中，FreeBSD Update 可能会要求用户协助合并一些配置文件，或确认自动执行的合并是否正确完成。
+在此过程中，FreeBSD Update 可能会要求用户协助合并某些配置文件，或确认自动进行的合并是否正确。
 
 ```sh
 # freebsd-update install
 ```
 
-在继续之前，必须使用新安装的内核重新启动系统。
+继续之前，必须使用新安装的内核重启系统。
 
 ```sh
 # shutdown -r now
 ```
 
-重新启动后，需要再次运行 `freebsd-update` 以安装新的用户空间组件：
+重启后，需要再次运行 freebsd-update 以安装新的用户空间组件：
 
 ```sh
 # freebsd-update install
 ```
 
-此时，从 FreeBSD 7.4-RELEASE 或更早版本升级的系统用户将被 `freebsd-update` 提示重新构建所有第三方应用程序（例如从 Ports 树安装的 Port），原因是系统库的更新。
+此时，从 FreeBSD 7.4-RELEASE 或更早版本升级的系统用户，会因系统库的更新而被 freebsd-update 提示重新构建所有第三方应用程序（例如从 Ports 树安装的 Port）。
 
-在更新已安装的第三方应用程序之后（并且仅在 `freebsd-update` 打印消息指示需要这样做时），再次运行 `freebsd-update`，以便它可以删除旧的（不再使用的）系统库：
+在更新已安装的第三方应用程序之后（同样，仅当 freebsd-update 打印消息表明有必要时），再次运行 freebsd-update，以便删除旧的（不再使用的）系统库：
 
 ```sh
 # freebsd-update install
 ```
 
-最后，重新启动进入 8.2-RELEASE：
+最后，重启进入 8.2-RELEASE：
 
 ```sh
 # shutdown -r now
@@ -155,11 +155,11 @@ FreeBSD 手册中描述了基于源代码更新的流程：
 
 FreeBSD 安全团队目前计划支持 FreeBSD 8.2 至 2012 年 2 月 29 日。关于安全团队及其对各种 FreeBSD 分支支持的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/security/>
+- <http://www.FreeBSD.org/security/>
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问权限或人力时间来支持 FreeBSD 8.2 的发行工程活动，包括 FreeBSD 基金会、Hewlett-Packard、Yahoo!、NetApp、Internet Systems Consortium 和 Sentex Communications。
+许多公司捐赠了设备、网络访问权限或工时来支持 FreeBSD 8.2 的发行工程活动，包括 FreeBSD 基金会、Hewlett-Packard、Yahoo!、NetApp、Internet Systems Consortium 和 Sentex Communications。
 
 8.2-RELEASE 的发行工程团队包括：
 

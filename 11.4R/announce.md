@@ -2,7 +2,7 @@
 
 日期：2020 年 6 月 23 日
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 11.4-RELEASE 现已发布。这是 stable/11 分支的第五个，也是最后一个版本。
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 11.4-RELEASE 现已发布。这是 stable/11 分支的第五个也是最后一个版本。
 
 部分亮点如下：
 
@@ -111,7 +111,7 @@ FreeBSD 11.4-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD 介质。�
 
 FreeBSD 11.4-RELEASE amd64 还可在以下云托管平台上使用：
 
-* Amazon EC2(TM):
+* Amazon EC2(TM)：
 AMI 在以下区域可用：
 
 ```sh
@@ -133,10 +133,9 @@ AMI 在以下区域可用：
     us-west-2 region: ami-04b8ff0baafd96cad
 ```
 
-AMI 也可在 Amazon Marketplace 中获取：
-<https://aws.amazon.com/marketplace/pp/B01LWSWRED/>
+AMI 也可在 Amazon Marketplace 中获取：<https://aws.amazon.com/marketplace/pp/B01LWSWRED/>
 
-* Google Compute Engine(TM):
+* Google Compute Engine(TM)：
 可使用 `gcloud` 工具部署实例：
 
 ```sh
@@ -148,10 +147,9 @@ AMI 也可在 Amazon Marketplace 中获取：
 
 将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-FreeBSD 11.4-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中提供，待其完成第三方特定验证后，访问：
-<https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free>
+完成第三方特定验证后，FreeBSD 11.4-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中提供，地址为：<https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free>
 
-* Hashicorp/Atlas Vagrant(TM):
+* Hashicorp/Atlas Vagrant(TM)：
 可使用 `vagrant` 工具部署实例：
 
 ```sh
@@ -161,7 +159,7 @@ FreeBSD 11.4-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中�
 
 ## 下载
 
-FreeBSD 11.4-RELEASE 可从以下站点通过 https 下载：
+FreeBSD 11.4-RELEASE 可从以下站点通过 HTTPS 下载：
 
 * <https://download.freebsd.org/ftp/releases/ISO-IMAGES/11.4/>
 
@@ -183,23 +181,21 @@ FreeBSD 11.4-RELEASE 虚拟机镜像可从以下地址下载：
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或人力时间来支持 FreeBSD 11.4 的发布工程活动，包括：
+许多公司捐赠了设备、网络访问或人力，以支持 FreeBSD 11.4 的发布工程活动，包括：
 
-| 供应商 |
-| :----- |
-| [FreeBSD 基金会](https://www.freebsdfoundation.org) |
-| [Rubicon Communications, LLC (netgate.com)](https://www.netgate.com) |
-| [NetApp](https://www.netapp.com) |
-| [Internet Systems Consortium](https://www.isc.org) |
-| [ByteMark Hosting](https://bytemark.co.uk) |
-| [CyberOne Data](https://www.cyberonedata.com) |
-| [Sentex Data Communications](https://www.sentex.ca) |
-| [New York Internet](https://www.nyi.net) |
-| [Juniper Networks](https://www.juniper.net) |
-| [NetActuate](https://www.netactuate.com) |
-| [National Chiao Tung University](https://www.cs.nctu.edu.tw) |
-| [NLNet Labs](https://www.nlnetlabs.nl) |
-| [iXsystems](https://www.ixsystems.com) |
+- [FreeBSD 基金会](https://www.freebsdfoundation.org)
+- [Rubicon Communications, LLC (netgate.com)](https://www.netgate.com)
+- [NetApp](https://www.netapp.com)
+- [Internet Systems Consortium](https://www.isc.org)
+- [ByteMark Hosting](https://bytemark.co.uk)
+- [CyberOne Data](https://www.cyberonedata.com)
+- [Sentex Data Communications](https://www.sentex.ca)
+- [New York Internet](https://www.nyi.net)
+- [Juniper Networks](https://www.juniper.net)
+- [NetActuate](https://www.netactuate.com)
+- [National Chiao Tung University](https://www.cs.nctu.edu.tw)
+- [NLNet Labs](https://www.nlnetlabs.nl)
+- [iXsystems](https://www.ixsystems.com)
 
 11.4-RELEASE 的发布工程团队包括：
 
@@ -467,4 +463,4 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-11.4-RELEASE-arm64-aarch64.vmdk.xz) = 38bf4a58a218604b921ca96cb245eface5d4bf92677544742c9897bd6bde4bb5
 ```
 
-喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本的发布！
+喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本版本及未来版本的发布！

@@ -14,7 +14,7 @@ FreeBSD 14.5-RELEASE 的发行说明汇总了 14-STABLE 开发分支上对基本
 
 本发行说明所适用的正式发行版，代表 14-STABLE 开发分支上介于 14.4-RELEASE 与未来的 14.6-RELEASE 之间的节点。有关该分支上预构建二进制正式发行版的信息，请参见 [https://www.FreeBSD.org/releases/](https://www.freebsd.org/releases/)。
 
-FreeBSD 14.5-RELEASE 的这一发行版属于正式发行版，可从 [https://www.FreeBSD.org/releases/](https://www.freebsd.org/releases/) 或其任意镜像站获取。关于获取此发行版（或其他）FreeBSD 正式发行版的更多信息，请参见 [FreeBSD 手册](https://docs.freebsd.org/en/books/handbook/)中的[获取 FreeBSD 附录](https://docs.freebsd.org/en/books/handbook/mirrors)。
+FreeBSD 14.5-RELEASE 此发行版属于正式发行版，可从 [https://www.FreeBSD.org/releases/](https://www.freebsd.org/releases/) 或其任意镜像站获取。关于获取此发行版（或其他）FreeBSD 正式发行版的更多信息，请参见 [FreeBSD 手册](https://docs.freebsd.org/en/books/handbook/)中的[获取 FreeBSD 附录](https://docs.freebsd.org/en/books/handbook/mirrors)。
 
 建议所有用户在安装 FreeBSD 之前查阅发行勘误。勘误文档会随发行周期后期或发行之后发现的“最新”信息而更新，通常包含已知缺陷、安全公告以及文档更正。FreeBSD 14.5-RELEASE 的最新勘误可在 FreeBSD 网站上找到。
 
@@ -219,7 +219,7 @@ libc 现已提供 inotify API，包含 [inotify_init(3)](https://man.freebsd.org
 
 [acpi(4)](https://man.freebsd.org/cgi/man.cgi?query=acpi&sektion=4&format=html) 驱动现支持配备双 GPU 的 Apple Mac 硬件上的电源管理：默认启用 Darwin OSI，从而使用集成 GPU 以延长电池续航。可通过可调参数 `hw.acpi.apple_darwin_osi` 切换此行为。[964c97aa80ec](https://cgit.freebsd.org/src/commit/?id=964c97aa80ec)。
 
-[ahci(4)](https://man.freebsd.org/cgi/man.cgi?query=ahci&sektion=4&format=html) 驱动现支持另一种 Marvell 88SE9128 SATA 控制器变体（设备 ID 0x91a3），使配备该芯片的系统（如技嘉 GA-P55A-UD4 主板）能够正常工作。[487eeda542a7](https://cgit.freebsd.org/src/commit/?id=487eeda542a7)。
+[ahci(4)](https://man.freebsd.org/cgi/man.cgi?query=ahci&sektion=4&format=html) 驱动现支持另一种 Marvell 88SE9128 SATA 控制器变体（设备 ID 0x91a3），使配备该芯片的系统（如 Gigabyte GA-P55A-UD4 主板）能够正常工作。[487eeda542a7](https://cgit.freebsd.org/src/commit/?id=487eeda542a7)。
 
 ### 弃用与移除的驱动
 
@@ -251,9 +251,9 @@ lualoader 现支持 `be-list` 和 `be-switch` 命令，可在加载器命令提�
 
 引导加载器的 Lua 脚本现支持通过 local.lua 中用户定义的回调筛选引导环境列表，运维人员可借此隐藏某些引导环境（如以点开头的引导环境）。[9ef671ef0c6c](https://cgit.freebsd.org/src/commit/?id=9ef671ef0c6c)。
 
-在使用 MD_IMAGE_SIZE 构建时，加载器现在优先将内嵌内存盘作为当前设备，改善了此类配置下的引导行为。[a4a3825d3e1d](https://cgit.freebsd.org/src/commit/?id=a4a3825d3e1d)。（由 Chelsio Communications 赞助）
+在使用 `MD_IMAGE_SIZE` 构建时，加载器现在优先将内嵌内存盘作为当前设备，改善了此类配置下的引导行为。[a4a3825d3e1d](https://cgit.freebsd.org/src/commit/?id=a4a3825d3e1d)。（由 Chelsio Communications 赞助）
 
-ZFS rc 脚本现在先于 tmp rc 脚本运行，确保 ZFS 数据集（包括 /tmp 数据集）在 tmp 尝试测试可写性并可能挂载 tmpfs 之前完成挂载。这修复了只读 ZFS 根以及 `tmpmfs=yes` 设置相关的问题。[b39cac4b834c](https://cgit.freebsd.org/src/commit/?id=b39cac4b834c)。
+ZFS rc 脚本现在先于 tmp rc 脚本运行，确保 ZFS 数据集（包括 **/tmp** 数据集）在 tmp 尝试测试可写性并可能挂载 tmpfs 之前完成挂载。这修复了只读 ZFS 根以及 `tmpmfs=yes` 设置相关的问题。[b39cac4b834c](https://cgit.freebsd.org/src/commit/?id=b39cac4b834c)。
 
 修复了加载器图形控制台环境中前景色和背景色设置的处理问题，确保该环境可独立设置两者，并在切换到内核时正确应用颜色。[14c8e003318b](https://cgit.freebsd.org/src/commit/?id=14c8e003318b)。
 
@@ -291,7 +291,7 @@ Beastie 和 fbsdbw 的引导徽标位置已更正。[9ac7e0362a24](https://cgit.
 
 [umass(4)](https://man.freebsd.org/cgi/man.cgi?query=umass&sektion=4&format=html) 的手册页现在会引用 [usb_quirk(4)](https://man.freebsd.org/cgi/man.cgi?query=usb_quirk&sektion=4&format=html) 和 [usbconfig(8)](https://man.freebsd.org/cgi/man.cgi?query=usbconfig&sektion=8&format=html) 页面，帮助用户排查针对特定设备的变通方案。[f1fe71222aca](https://cgit.freebsd.org/src/commit/?id=f1fe71222aca)。（由 Netflix 赞助）
 
-[ports(7)](https://man.freebsd.org/cgi/man.cgi?query=ports&sektion=7&format=html) 参考手册的 FILES 一节已扩充并重组为三个表格，记录了 make.conf、CHANGES、CONTRIBUTING.md、UPDATING 和 Tools/scripts 等更多文件。[5e1443211528](https://cgit.freebsd.org/src/commit/?id=5e1443211528)。
+[ports(7)](https://man.freebsd.org/cgi/man.cgi?query=ports&sektion=7&format=html) 参考手册的 FILES 一节已扩充并重组为三个表格，记录了 make.conf、CHANGES、CONTRIBUTING.md、UPDATING 和 **Tools/scripts** 等更多文件。[5e1443211528](https://cgit.freebsd.org/src/commit/?id=5e1443211528)。
 
 [bhyve(8)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=8&format=html) 的手册页文档已更新，描述了 `-c` 标志的完整语法，包括复杂的 CPU 拓扑说明符。[c92c3852a974](https://cgit.freebsd.org/src/commit/?id=c92c3852a974)。
 

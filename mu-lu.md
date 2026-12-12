@@ -568,7 +568,7 @@
   * [FreeBSD 5.4-RELEASE i386 发行说明](5.4R/relnotes-i386.md)
   * [FreeBSD 5.4-RELEASE alpha 发行说明（2005 年 5 月 9 日）](5.4R/relnotes-alpha.md)
   * [FreeBSD 5.4-RELEASE sparc64 发行说明](5.4R/relnotes-sparc64.md)
-  * [FreeBSD 5.4-RELEASE pc98 发行说明](5.4R/relnotes-pc98.md)
+  * [FreeBSD 5.4-RELEASE pc98 发行说明（2005 年 5 月 9 日）](5.4R/relnotes-pc98.md)
   * [FreeBSD 5.4-RELEASE ia64 发行说明](5.4R/relnotes-ia64.md)
   * [FreeBSD 5.4-RELEASE 发行公告](5.4R/announce.md)
   * [FreeBSD 5.4-RELEASE 安装说明](5.4R/installation.md)

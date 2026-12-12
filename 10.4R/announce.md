@@ -2,91 +2,98 @@
 
 日期：2017 年 10 月 3 日
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 10.4-RELEASE 现已可用。这是 stable/10 分支的第五个发行版，基于 10.3-RELEASE 的稳定性和可靠性构建，并引入了新功能。
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 10.4-RELEASE 现已发布。这是 stable/10 分支的第五个版本，在 10.3-RELEASE 的稳定性和可靠性基础上新增了功能。
 
 部分亮点如下：
 
-* 10.4-RELEASE 是首个全面支持 eMMC 存储的 FreeBSD 发行版，包括 eMMC 分区、TRIM 以及高达 HS400 的总线速度模式。但请注意，DDR52、HS200 和 HS400 模式的可用性尤其需要实际的 **sdhci(4)** 前端以及所用硬件的支持。另请注意，Intel Apollo Lake 芯片组的 SDHCI 控制器部分受若干严重的硅片缺陷影响。显然，目前已有的变通方案是否足以避免在附加 **sdhci(4)** 时出现超时，取决于特定的 Apollo Lake 平台。
-* 在使用 GPT 磁盘标签时，**fsck_ffs(8)** 工具现在能够找到备用超级块。
-* **aesni(4)** 驱动不再在多个线程的多个会话之间共享单个 FPU 上下文，解决了使用 **aesni(4)** 加速 **ipsec(4)** 时出现的问题。
-* 新增对 Intel i219(4)/ i219(5) 设备的 Kaby Lake 代支持至 **em(4)** 驱动。
-* **em(4)** 驱动现在能够为 Intel i217、i218 和 i219 芯片启用局域网唤醒（WOL）。注意，此前为这些设备启用 WOL 的失败尝试所留下的失效接口配置现在将实际生效。例如，`\`ifconfig em0 wol\`` 会激活所有 WOL 变体（包括 wol_mcast），这可能并非所愿。
-* 新增对 **igb(4)** 驱动的 WOL 支持，此前该驱动无法在任何设备上激活此功能。关于失效 WOL 配置的同样说明也适用于 **em(4)** 驱动。
-* 用户空间核心转储现在可触发事件，例如通过 **devd(8)** 生成人类可读的崩溃报告。此功能默认关闭。
-* **qlxgbe(4)** 驱动附带的固件已更新至 5.4.66 版本。此外，该驱动还获得了一些 TSO 和锁定修复、性能优化，以及提供 MAC、RX 和 TX 统计信息的 SYSCTL。
-* Mellanox ConnectX-4 系列适配器现在由新增的 **mlx5ib(4)** 驱动支持。
-* OpenSSH 更新至 7.3p1 版本。
-* GNOME 更新至 3.18 版本。
-* Xorg-Server 更新至 1.18.4 版本。
-* 以及更多...
+- 10.4-RELEASE 是首个全面支持 eMMC 存储的 FreeBSD 发行版，包括 eMMC 分区、TRIM 以及高达 HS400 的总线速度模式。但请注意，尤其是 DDR52、HS200 和 HS400 模式的可用性，既需要实际 **sdhci(4)** 前端的支持，也需要所用硬件的支持。另请注意，Intel Apollo Lake 芯片组的 SDHCI 控制器部分受到多个严重硅片缺陷的影响。显然，现有变通方法是否足以避免在那里附加 **sdhci(4)** 时出现超时，取决于具体的 Apollo Lake 平台。
+- 另外，在使用 GPT 磁盘标签的情况下，**fsck_ffs(8)** 工具现在能够找到备用超级块。
+- **aesni(4)** 驱动不再在多个线程的多个会话之间共享单个 FPU 上下文，解决了使用 **aesni(4)** 加速 **ipsec(4)** 时遇到的问题。
+- **em(4)** 驱动新增对 Intel i219(4)/i219(5) Kaby Lake 世代设备的支持。
+- **em(4)** 驱动现在也能为 Intel i217、i218 和 i219 芯片启用 Wake On LAN（WOL）。请注意，此前为这些设备启用 WOL 的失败尝试所遗留的过期接口配置现在会真正生效。例如，`ifconfig em0 wol` 会激活包括 wol_mcast 在内的所有 WOL 变体，这可能并非所期望。
+- **igb(4)** 驱动新增 WOL 支持，此前该驱动无法在任何设备上激活此功能。关于过期 WOL 配置的说明同样适用于 **em(4)** 驱动。
+- 用户空间核心转储现在可以触发事件，例如通过 **devd(8)** 生成人类可读的崩溃报告。此功能默认关闭。
+- **qlxgbe(4)** 驱动随附的固件已更新至 5.4.66 版本。此外，该驱动还获得了一些 TSO 和锁定修复、性能优化，以及提供 MAC、RX 和 TX 统计信息的 SYSCTL。
+- 新增的 **mlx5ib(4)** 驱动现支持 Mellanox ConnectX-4 系列适配器。
+- OpenSSH 已更新至 7.3p1 版本。
+- GNOME 已更新至 3.18 版本。
+- Xorg-Server 已更新至 1.18.4 版本。
+- 以及更多……
 
-关于新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
+完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/10.4R/relnotes/>
-* <https://www.FreeBSD.org/releases/10.4R/errata/>
+- <https://www.FreeBSD.org/releases/10.4R/relnotes/>
+- <https://www.FreeBSD.org/releases/10.4R/errata/>
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- <https://www.FreeBSD.org/releng/>
 
-## 致辞
+## 献词
 
-FreeBSD 项目将 FreeBSD 10.4-RELEASE 献给 Andrey A. Chernov 的纪念。
+FreeBSD 项目将 FreeBSD 10.4-RELEASE 献给 Andrey A. Chernov 以表纪念。
 
-## 可用性
+## 获取途径
 
 FreeBSD 10.4-RELEASE 现已支持 amd64、i386、ia64、powerpc、powerpc64、sparc64 和 armv6 架构。
 
-FreeBSD 10.4-RELEASE 可从可引导 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下章节的说明下载。
+FreeBSD 10.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明下载。
 
-本消息底部包含了发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 哈希值。
+本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 哈希值。
 
-发行版镜像的 PGP 签名校验和也可在以下地址获取：
+发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/10.4R/signatures/>
+- <https://www.FreeBSD.org/releases/10.4R/signatures/>
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/10.4R/announce.asc>
+- <https://www.FreeBSD.org/releases/10.4R/announce.asc>
 
-amd64（x86_64）架构还提供了额外的支持 UEFI 的镜像。
+此外还为 amd64（x86_64）架构提供支持 UEFI 的镜像。
 
-作为发行版一部分提供的镜像用途如下：
+发行版所提供镜像的用途如下：
 
-**dvd1**：
-包含安装 FreeBSD 基本操作系统、文档以及一组旨在使图形工作站运行起来的预构建软件包所需的全部内容。它还支持引导进入基于“livefs”的救援模式。如果你能刻录和使用 DVD 大小的介质，这应是你所需的全部。
+**dvd1**
 
-**disc1**：
-包含 FreeBSD 基本操作系统。它还支持引导进入基于“livefs”的救援模式。不包含预构建的软件包。
+包含安装 FreeBSD 基本操作系统和文档所需的全部内容，以及少量旨在让图形工作站启动并运行的预构建软件包。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
 
-**bootonly**：
-支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的安装发行版集合。从 CD 引导后，需要执行基于网络的安装（例如从 FTP 服务器）。
+**disc1**
 
-**memstick**：
-可写入 USB 闪存盘（闪存驱动器）并用于在能够从 USB 驱动器引导的机器上执行安装。它还支持引导进入基于“livefs”的救援模式。不包含预构建的软件包。
+包含 FreeBSD 基本操作系统。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
 
-作为如何使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似以下命令应该可行：
+**bootonly**
+
+支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，需要执行基于网络的安装（例如从 FTP 服务器）。
+
+**memstick**
+
+可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+
+作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-10.4-RELEASE-amd64-memstick.img of=/dev/da0 bs=10240 conv=sync
 ```
 
-请务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-**mini-memstick**：
-可写入 USB 闪存盘（闪存驱动器）并用于引导机器，但不包含介质本身的安装发行版集合，类似于 bootonly 镜像。它还支持引导进入基于“livefs”的救援模式。不包含预构建的软件包。
+**mini-memstick**
 
-作为如何使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似以下命令应该可行：
+可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+
+作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-10.4-RELEASE-amd64-mini-memstick.img of=/dev/da0 bs=1m conv=sync
 ```
 
-请务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-**FreeBSD/arm SD 卡镜像**：可写入 SD 卡并用于引导受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
+**FreeBSD/arm SD 卡镜像**
 
-为方便没有控制台访问权限的用户，默认提供用户名为 `freebsd`、密码为 `freebsd` 的用户用于 **ssh(1)** 访问。此外，`root` 用户密码设为 `root`，强烈建议在获得系统访问权限后立即更改这两个用户的密码。
+可写入 SD 卡并用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
+
+为方便没有控制台访问权限的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 **ssh(1)** 访问。此外，`root` 用户密码设置为 `root`，强烈建议在获得系统访问权限后立即更改这两个用户的密码。
 
 要将 FreeBSD/arm 镜像写入 SD 卡，请使用 **dd(1)** 工具，将 *KERNEL* 替换为系统对应的内核配置名称。
 
@@ -94,88 +101,84 @@ amd64（x86_64）架构还提供了额外的支持 UEFI 的镜像。
 # dd if=FreeBSD-10.4-RELEASE-arm-armv6-KERNEL.img of=/dev/da0 bs=1m conv=sync
 ```
 
-请务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-FreeBSD 10.4-RELEASE 也可从多家供应商以 CD-ROM 或 DVD 形式购买。将提供基于 FreeBSD 10.4 的产品的供应商之一是：
+FreeBSD 10.4-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD 介质。提供 FreeBSD 10.4 相关产品的供应商之一是：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. <https://www.freebsdmall.com>
 
-amd64（x86_64）和 i386（x86_32）架构还提供预安装的虚拟机镜像，支持 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
+预安装的虚拟机镜像也可用于 amd64（x86_64）和 i386（x86_32）架构，提供 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
 
 FreeBSD 10.4-RELEASE amd64 还可在以下云托管平台上使用：
 
-* Amazon EC2(TM):
-  以下区域提供 AMI：
+- Amazon EC2(TM)：AMI 在以下区域可用：
 
-  ```sh
-  ap-south-1 region: ami-2a87c645
-  eu-west-2 region: ami-07445663
-  eu-west-1 region: ami-acac66d5
-  ap-northeast-2 region: ami-8bc51fe5
-  ap-northeast-1 region: ami-af2efac9
-  sa-east-1 region: ami-eeef9382
-  ca-central-1 region: ami-e366df87
-  ap-southeast-1 region: ami-b88af8db
-  ap-southeast-2 region: ami-61e70703
-  eu-central-1 region: ami-ac60d3c3
-  us-east-1 region: ami-6f758815
-  us-east-2 region: ami-a93815cc
-  us-west-1 region: ami-e32b1b83
-  us-west-2 region: ami-f3e9118b
-  ```
+```sh
+ap-south-1 region: ami-2a87c645
+eu-west-2 region: ami-07445663
+eu-west-1 region: ami-acac66d5
+ap-northeast-2 region: ami-8bc51fe5
+ap-northeast-1 region: ami-af2efac9
+sa-east-1 region: ami-eeef9382
+ca-central-1 region: ami-e366df87
+ap-southeast-1 region: ami-b88af8db
+ap-southeast-2 region: ami-61e70703
+eu-central-1 region: ami-ac60d3c3
+us-east-1 region: ami-6f758815
+us-east-2 region: ami-a93815cc
+us-west-1 region: ami-e32b1b83
+us-west-2 region: ami-f3e9118b
+```
 
-  AMI 完成第三方特定验证后，也将可在 Amazon Marketplace 中使用：<https://aws.amazon.com/marketplace/pp/B00KSS55FY/>
+  AMI 在完成第三方特定验证后也将在 Amazon Marketplace 中提供：<https://aws.amazon.com/marketplace/pp/B00KSS55FY/>
 
-* Google Compute Engine(TM):
-  可使用 `gcloud` 工具部署实例：
+- Google Compute Engine(TM)：可使用 `gcloud` 工具部署实例：
 
-  ```sh
-  % gcloud compute instances create INSTANCE \
-    --image freebsd-10-4-release-amd64 \
-    --image-project=freebsd-org-cloud-dev
-  % gcloud compute ssh INSTANCE
-  ```
+```sh
+% gcloud compute instances create INSTANCE \
+  --image freebsd-10-4-release-amd64 \
+  --image-project=freebsd-org-cloud-dev
+% gcloud compute ssh INSTANCE
+```
 
   将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-* Hashicorp/Atlas Vagrant(TM):
-  可使用 `vagrant` 工具部署实例：
+- Hashicorp/Atlas Vagrant(TM)：可使用 `vagrant` 工具部署实例：
 
-  ```sh
-  % vagrant init freebsd/FreeBSD-10.4-RELEASE
-  % vagrant up
-  ```
+```sh
+% vagrant init freebsd/FreeBSD-10.4-RELEASE
+% vagrant up
+```
 
-* Microsoft Azure(TM):
-  FreeBSD 虚拟机镜像完成第三方特定验证后将在以下地址提供：<https://azuremarketplace.microsoft.com/marketplace/apps/Microsoft.FreeBSD104?tab=Overview>
+- Microsoft Azure(TM)：FreeBSD 虚拟机镜像将在完成第三方特定验证后提供：<https://azuremarketplace.microsoft.com/marketplace/apps/Microsoft.FreeBSD104?tab=Overview>
 
 ## 下载
 
-FreeBSD 10.4-RELEASE 可通过 https 从以下站点下载：
+FreeBSD 10.4-RELEASE 可通过 HTTPS 从以下站点下载：
 
-* <https://download.freebsd.org/ftp/releases/ISO-IMAGES/10.4/>
+- <https://download.freebsd.org/ftp/releases/ISO-IMAGES/10.4/>
 
 FreeBSD 10.4-RELEASE 虚拟机镜像可从以下地址下载：
 
-* <https://download.freebsd.org/ftp/releases/VM-IMAGES/10.4-RELEASE/>
+- <https://download.freebsd.org/ftp/releases/VM-IMAGES/10.4-RELEASE/>
 
 关于安装 FreeBSD 或将现有机器更新至 10.4-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/10.4R/installation/>
+- <https://www.FreeBSD.org/releases/10.4R/installation/>
 
 ## 支持
 
-FreeBSD 10.4-RELEASE 将支持至 2018 年 10 月 31 日，预计是 FreeBSD 10 发行系列的最终版本。更多支持信息可在以下地址找到：
+FreeBSD 10.4-RELEASE 将支持至 2018 年 10 月 31 日，预计是 FreeBSD 10 发行系列的最后一个版本。更多支持信息请见：
 
-* <https://www.FreeBSD.org/security/>
+- <https://www.FreeBSD.org/security/>
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或人力来支持 FreeBSD 10.4 的发布工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
+许多公司捐赠了设备、网络访问或人力，以支持 FreeBSD 10.4 的发布工程活动，包括 The FreeBSD Foundation、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
 
 10.4-RELEASE 的发布工程团队包括：
 
-| 姓名 | 职责 |
+| 成员 | 角色 |
 | :--- | :--- |
 | Marius Strobl <marius@FreeBSD.org> | 发布工程副负责人，10.4-RELEASE 发布工程师 |
 | Glen Barber <gjb@FreeBSD.org> | 发布工程负责人 |
@@ -195,7 +198,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
 ## ISO 镜像校验和
 
-### amd64 (x86_64)：
+### amd64 (x86_64):
 
 ```sh
 SHA512 (FreeBSD-10.4-RELEASE-amd64-bootonly.iso) = 6f3fe6e191f146cb9bf79359b61b04a0610782c58b95012368482b33f0baa6c48dbb3f2249f76cf15288e9bdc11a53a6a878c2e6d2b926b7975fb6682ba9f2f4
@@ -243,7 +246,7 @@ SHA256 (FreeBSD-10.4-RELEASE-amd64-uefi-mini-memstick.img) = c62c1c777d6257a1b5a
 SHA256 (FreeBSD-10.4-RELEASE-amd64-uefi-mini-memstick.img.xz) = a16e151fe9a077babe90b6a900ebcb8f39739316143635c98e53c23ebf327d71
 ```
 
-### i386 (x86)：
+### i386 (x86):
 
 ```sh
 SHA512 (FreeBSD-10.4-RELEASE-i386-bootonly.iso) = d847f610c190818b510987a5693adfafd3771b4375064c0b98a93001027930cf7b88375d6197525ee1dfb1ab3cc6f521548e2f0556488b90c1bd7b4a2771313b
@@ -271,7 +274,7 @@ SHA256 (FreeBSD-10.4-RELEASE-i386-mini-memstick.img) = a43aae67b2e3aab07aa02fe9f
 SHA256 (FreeBSD-10.4-RELEASE-i386-mini-memstick.img.xz) = aa4f7a1e503c2fe9939fea4d7de395c2cb134ee9ae3c92c29d3a0ae7758736db
 ```
 
-### ia64：
+### ia64:
 
 ```sh
 SHA512 (FreeBSD-10.4-RELEASE-ia64-bootonly.iso) = 402e79ee4d158d131f19c34a50e83f51bd0536619e413f116d10d8f3f7661532619c4bc94b5622cac273cd8d53e74a7b0ae0096ba0da360a3214f1f8bd9170f4
@@ -299,7 +302,7 @@ SHA256 (FreeBSD-10.4-RELEASE-ia64-mini-memstick.img) = f14d5c9a6f5d4bbf0441e005a
 SHA256 (FreeBSD-10.4-RELEASE-ia64-mini-memstick.img.xz) = 5cb9db222d68b7981f2bd7b030aca203084862a9ddbd52a8d611781cf98d1afa
 ```
 
-### powerpc：
+### powerpc:
 
 ```sh
 SHA512 (FreeBSD-10.4-RELEASE-powerpc-bootonly.iso) = fbb1de5204536b4c28e73c76456911581e71d672303285ad94a38767ce7184d8c778725d78582d57f914bed7c4c26377e6e34364409f7b244b9fc9e136e7d0b7
@@ -327,7 +330,7 @@ SHA256 (FreeBSD-10.4-RELEASE-powerpc-mini-memstick.img) = a7184757f4e8e06eea688f
 SHA256 (FreeBSD-10.4-RELEASE-powerpc-mini-memstick.img.xz) = 39a90bd5d318ab6b5da1832cccbe096236abc3a1ac05209a8de596ec65fb7a53
 ```
 
-### powerpc64：
+### powerpc64:
 
 ```sh
 SHA512 (FreeBSD-10.4-RELEASE-powerpc-powerpc64-bootonly.iso) = 2ad5e499630a26965f4eba8ed461c3c0d3dc51c1352797dffaa711e07d7c3a952d5747827c0739015c0357e89e3e6d8d4feff19410b8de18ebb074b063a3a49d
@@ -355,7 +358,7 @@ SHA256 (FreeBSD-10.4-RELEASE-powerpc-powerpc64-mini-memstick.img) = 6c8de9c38e76
 SHA256 (FreeBSD-10.4-RELEASE-powerpc-powerpc64-mini-memstick.img.xz) = f8ba71c5369823468e69627f409a7c0d8da38ebe38909ec2a835128b57904c42
 ```
 
-### sparc64：
+### sparc64:
 
 ```sh
 SHA512 (FreeBSD-10.4-RELEASE-sparc64-bootonly.iso) = 60e0155548968235f1f22cda2291003ff6489e2270c4d4b74d9c5769962f867dffe267f60c1d0ab5c7250c158ff105df77757319ccbbe7bc82704bb7059d2980
@@ -437,7 +440,7 @@ SHA256 (FreeBSD-10.4-RELEASE-arm-armv6-WANDBOARD.img.xz) = bfe1706983d7836cf03a7
 
 ## 虚拟机磁盘镜像校验和
 
-### amd64 (x86_64)：
+### amd64 (x86_64):
 
 ```sh
 SHA512 (FreeBSD-10.4-RELEASE-amd64.qcow2.xz) = fff5890030096b9ff82d20c7dc46881b4cde9aeb55f3246ba71fd2f166c04942e064201d33533b22b5a5b448b2a5b560c125850bdf1e13ee1ece3f7b4f1ecc49
@@ -453,7 +456,7 @@ SHA256 (FreeBSD-10.4-RELEASE-amd64.vhd.xz) = 2e6dcfaa40cbef3efc89ab97076e360579d
 SHA256 (FreeBSD-10.4-RELEASE-amd64.vmdk.xz) = 057657a0ba78e69bc45443e07895d79348c99e63eb6858c5a68c4690f19aa9a4
 ```
 
-### i386 (x86)：
+### i386 (x86):
 
 ```sh
 SHA512 (FreeBSD-10.4-RELEASE-i386.qcow2.xz) = 8d4c491b3506575ca472cd56d43d7c727012de678354a9da067f6896fa05c7f8c313602053175c4e6a2414adc7818e7aa7e0f55ff4e8774b202b84c12310efd7
@@ -469,4 +472,4 @@ SHA256 (FreeBSD-10.4-RELEASE-i386.vhd.xz) = 0ca3396b165cde9534be23290ffa3ab85ac6
 SHA256 (FreeBSD-10.4-RELEASE-i386.vmdk.xz) = 443a20a4901d492de0cf750fca18bf070a64219e673fc96c4a984e064f97ae3e
 ```
 
-喜爱 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本！
+喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本版本及未来版本的发布！

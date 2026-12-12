@@ -4,28 +4,28 @@
 
 FreeBSD 发布工程团队很高兴地宣布 FreeBSD 13.0-RELEASE 现已发布。这是 stable/13 分支的第一个版本。
 
-部分亮点如下：
+部分亮点：
 
-* clang、lld 和 lldb 工具以及 compiler-rt、llvm、libunwind 和 libc++ 库升级至 11.0.1 版本。
-* 移除了安装到 **/usr/libexec** 供 [crashinfo(8)](https://man.freebsd.org/cgi/man.cgi?query=crashinfo&sektion=8&format=html) 使用的过时 GNU 调试器版本。可通过从 Ports 或软件包安装现代 GDB 来获取详细的内核崩溃信息。
-* 从源代码树中移除了过时的 binutils 2.17 和 [gcc(1)](https://man.freebsd.org/cgi/man.cgi?query=gcc&sektion=1&format=html) 4.2.1。所有受支持的架构现在均使用 LLVM/clang 工具链。
-* 现在默认安装 BSD 版本的 [grep(1)](https://man.freebsd.org/cgi/man.cgi?query=grep&sektion=1&format=html)。此前默认的过时 GNU 版本已被移除。
-* 从 [libalias(3)](https://man.freebsd.org/cgi/man.cgi?query=libalias&sektion=3&format=html) 中移除了 CU-SeeMe 支持。
-* 新增 [qat(4)](https://man.freebsd.org/cgi/man.cgi?query=qat&sektion=4&format=html) 驱动，支持 Intel QuickAssist (QAT) 设备的部分加密加速功能。[qat(4)](https://man.freebsd.org/cgi/man.cgi?query=qat&sektion=4&format=html) 驱动支持集成于 Atom C2000 和 C3000 以及 Xeon C620 和 D-1500 平台的 QAT 设备，以及 Intel QAT Adapter 8950。
-* 移除了若干弃用的驱动。
-* 若干驱动移植至 PowerPC64 架构。
-* 内核现在支持在 TCP 套接字上对 TLS 1.0 至 1.3 版本的传输层安全（TLS）数据进行内核内成帧和加密。对于使用 AES-CBC 的 MtE 密码套件以及使用 AES-GCM 的 AEAD 密码套件，支持通过内核内加密驱动进行传输卸载。对于 TLS 1.2 的 AES-GCM 密码套件，支持通过内核内加密驱动进行接收卸载。使用 KTLS 需要支持 KTLS 的用户态 SSL 库。基本系统中包含的 OpenSSL 库默认不启用 KTLS 支持，但可通过使用选项 `WITH_OPENSSL_KTLS` 构建来启用支持。
-* 64 位 ARM 架构（即 arm64 或 AArch64）在 FreeBSD 13 中提升至 Tier-1 状态。
-* 以及更多……
+* clang、lld 和 lldb 实用工具以及 compiler-rt、llvm、libunwind 和 libc++ 库已更新至 11.0.1 版本。
+* 移除了安装在 **/usr/libexec** 中供 [crashinfo(8)](https://man.freebsd.org/cgi/man.cgi?query=crashinfo&sektion=8&format=html) 使用的过时 GNU 调试器版本。详细的内核崩溃信息可通过从 Port 或软件包安装现代 GDB 获得。
+* 移除了源码树中过时的 binutils 2.17 和 [gcc(1)](https://man.freebsd.org/cgi/man.cgi?query=gcc&sektion=1&format=html) 4.2.1。所有受支持的架构现在都使用 LLVM/clang 工具链。
+* 现在默认安装 BSD 版本的 [grep(1)](https://man.freebsd.org/cgi/man.cgi?query=grep&sektion=1&format=html)。此前作为默认版本的过时 GNU 版本已被移除。
+* 移除了 [libalias(3)](https://man.freebsd.org/cgi/man.cgi?query=libalias&sektion=3&format=html) 中的 CU-SeeMe 支持。
+* [qat(4)](https://man.freebsd.org/cgi/man.cgi?query=qat&sektion=4&format=html) 驱动已添加，支持 Intel QuickAssist（QAT）设备的部分加密加速功能。[qat(4)](https://man.freebsd.org/cgi/man.cgi?query=qat&sektion=4&format=html) 驱动支持集成于 Atom C2000 和 C3000 以及 Xeon C620 和 D-1500 平台的 QAT 设备，以及 Intel QAT Adapter 8950。
+* 移除了若干已弃用的驱动。
+* 若干驱动已移植到 PowerPC64 架构。
+* 内核现在支持在 TCP 套接字上对 TLS 1.0 至 1.3 的传输层安全（TLS）数据进行内核内分帧和加密。通过内核内加密驱动进行发送卸载，支持使用 AES-CBC 的 MtE 密码套件以及使用 AES-GCM 的 AEAD 密码套件。通过内核内加密驱动进行接收卸载，支持 TLS 1.2 的 AES-GCM 密码套件。使用 KTLS 需要使用支持 KTLS 的用户空间 SSL 库。基本系统中包含的 OpenSSL 库默认不启用 KTLS 支持，但可以通过使用 `WITH_OPENSSL_KTLS` 选项构建来启用。
+* 被称为 arm64 或 AArch64 的 64 位 ARM 架构在 FreeBSD 13 中提升为 Tier-1 状态。
+* 还有更多……
 
 完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/13.0R/relnotes/>
-* <https://www.FreeBSD.org/releases/13.0R/errata/>
+* [https://www.FreeBSD.org/releases/13.0R/relnotes/](https://www.FreeBSD.org/releases/13.0R/relnotes/)
+* [https://www.FreeBSD.org/releases/13.0R/errata/](https://www.FreeBSD.org/releases/13.0R/errata/)
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+* [https://www.FreeBSD.org/releng/](https://www.FreeBSD.org/releng/)
 
 ## 获取途径
 
@@ -37,21 +37,21 @@ FreeBSD 13.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/13.0R/signatures/>
+* [https://www.FreeBSD.org/releases/13.0R/signatures/](https://www.FreeBSD.org/releases/13.0R/signatures/)
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/13.0R/announce.asc>
+* [https://www.FreeBSD.org/releases/13.0R/announce.asc](https://www.FreeBSD.org/releases/13.0R/announce.asc)
 
 发行版所提供镜像的用途如下：
 
 **dvd1**
 
-包含安装 FreeBSD 基本系统、文档、调试发行版和少量预构建软件包（旨在启动图形工作站）所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
+包含安装 FreeBSD 基本操作系统、文档、调试发行版集以及少量旨在启动图形工作站的预构建软件包所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 尺寸的介质，这应是你所需的全部。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
 
-作为使用 dvd1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用该镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-13.0-RELEASE-amd64-dvd1.iso \
@@ -62,11 +62,11 @@ FreeBSD 13.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **disc1**
 
-包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+包含 FreeBSD 基本操作系统。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-作为使用 disc1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用该镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-13.0-RELEASE-amd64-disc1.iso \
@@ -77,11 +77,11 @@ FreeBSD 13.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **bootonly**
 
-支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
+支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版集。从 CD 启动后，需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-作为使用 bootonly 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用该镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-13.0-RELEASE-amd64-bootonly.iso \
@@ -92,7 +92,7 @@ FreeBSD 13.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **memstick**
 
-可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+可写入 USB 闪存盘（U 盘），用于在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -105,7 +105,7 @@ FreeBSD 13.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **mini-memstick**
 
-可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不含安装发行版集，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -118,11 +118,11 @@ FreeBSD 13.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **FreeBSD/arm SD 卡镜像**
 
-可写入 SD 卡并用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
+可写入 SD 卡，用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
 
-为方便没有控制台访问权限的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设置为 `root`，强烈建议在获得系统访问权限后立即更改这两个用户的密码。
+为方便无法通过控制台访问系统的用户，默认提供一个用户名为 `freebsd`、密码为 `freebsd` 的用户用于 **ssh(1)** 访问。此外，`root` 用户密码被设为 `root`，强烈建议在获得系统访问权限后更改这两个用户的密码。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，请使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，将 *KERNEL* 替换为系统对应的内核配置名称。
+要将 FreeBSD/arm 镜像写入 SD 卡，请使用 **dd(1)** 工具，并将 *KERNEL* 替换为系统对应的内核配置名。
 
 ```sh
 # dd if=FreeBSD-13.0-RELEASE-arm-armv6-KERNEL.img \
@@ -131,16 +131,16 @@ FreeBSD 13.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 务必确保目标（`of=`）正确。
 
-FreeBSD 13.0-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD 介质。提供 FreeBSD 13.0 相关产品的供应商之一是：
+FreeBSD 13.0-RELEASE 还可从多家供应商处购买 CD-ROM 或 DVD。将提供基于 FreeBSD 13.0 产品的供应商之一是：
 
 * FreeBSD Mall, Inc. <https://www.freebsdmall.com>
 
-预安装的虚拟机镜像也可用于 amd64（x86_64）、i386（x86_32）、AArch64（arm64）和 RISCV 架构，提供 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
+amd64（x86_64）、i386（x86_32）、AArch64（arm64）和 RISCV 架构还提供预安装的虚拟机镜像，格式包括 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及 raw（未格式化）镜像。
 
-FreeBSD 13.0-RELEASE amd64 还可在以下云托管平台上使用：
+FreeBSD 13.0-RELEASE amd64 还可用于以下云托管平台：
 
-* FreeBSD/amd64 Amazon EC2(TM):
-AMI 在以下区域可用：
+* FreeBSD/amd64 Amazon EC2(TM)：
+  AMIs 在以下区域可用：
 
 ```sh
     af-south-1 region: ami-0d2d07a6264bcda33
@@ -166,9 +166,12 @@ AMI 在以下区域可用：
     us-west-2 region: ami-0e198eb8953e5b338
 ```
 
-AMI 也可在 Amazon Marketplace 中获取：<https://aws.amazon.com/marketplace/pp/B0928XNW6D>
+  AMIs 也可在 Amazon(TM) Marketplace 获取：
 
-FreeBSD/arm64 Amazon EC2(TM)：AMI 在以下区域可用：
+  <https://aws.amazon.com/marketplace/pp/B0928XNW6D>
+
+  FreeBSD/arm64 Amazon EC2(TM)：
+  AMIs 在以下区域可用：
 
 ```sh
     af-south-1 region: ami-0165e33cfb1d5422e
@@ -194,10 +197,12 @@ FreeBSD/arm64 Amazon EC2(TM)：AMI 在以下区域可用：
     us-west-2 region: ami-06339ed4373b57ca0
 ```
 
-AMI 也可在 Amazon Marketplace 中获取：<https://aws.amazon.com/marketplace/pp/B09291VW11>
+  AMIs 也可在 Amazon(TM) Marketplace 获取：
 
-* Google Compute Engine(TM):
-可使用 `gcloud` 工具部署实例：
+  <https://aws.amazon.com/marketplace/pp/B09291VW11>
+
+* Google Compute Engine(TM)：
+  可使用 `gcloud` 工具部署实例：
 
 ```sh
       % gcloud compute instances create INSTANCE \
@@ -206,12 +211,14 @@ AMI 也可在 Amazon Marketplace 中获取：<https://aws.amazon.com/marketplace
       % gcloud compute ssh INSTANCE
 ```
 
-将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
+  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-FreeBSD 13.0-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中提供，待其完成第三方特定验证后，访问：<https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free>
+  FreeBSD 13.0-RELEASE 预计也将在 Google Compute Engine(TM) Marketplace 上提供，待其完成第三方专项验证后即可在此访问：
 
-* Hashicorp/Atlas Vagrant(TM):
-可使用 `vagrant` 工具部署实例：
+  <https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free>
+
+* Hashicorp/Atlas Vagrant(TM)：
+  可使用 `vagrant` 工具部署实例：
 
 ```sh
       % vagrant init freebsd/FreeBSD-13.0-RELEASE
@@ -220,64 +227,62 @@ FreeBSD 13.0-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中�
 
 ## 下载
 
-FreeBSD 13.0-RELEASE 可从以下站点通过 https 下载：
+可通过 https 从以下站点下载 FreeBSD 13.0-RELEASE：
 
-* <https://download.freebsd.org/ftp/releases/ISO-IMAGES/13.0/>
+* [https://download.freebsd.org/ftp/releases/ISO-IMAGES/13.0/](https://download.freebsd.org/ftp/releases/ISO-IMAGES/13.0/)
 
 FreeBSD 13.0-RELEASE 虚拟机镜像可从以下地址下载：
 
-* <https://download.freebsd.org/ftp/releases/VM-IMAGES/13.0-RELEASE/>
+* [https://download.freebsd.org/ftp/releases/VM-IMAGES/13.0-RELEASE/](https://download.freebsd.org/ftp/releases/VM-IMAGES/13.0-RELEASE/)
 
 FreeBSD 13.0-RELEASE amd64 BASIC-CI 镜像可从以下地址下载：
 
-* <https://download.freebsd.org/ftp/releases/CI-IMAGES/13.0-RELEASE/>
+* [https://download.freebsd.org/ftp/releases/CI-IMAGES/13.0-RELEASE/](https://download.freebsd.org/ftp/releases/CI-IMAGES/13.0-RELEASE/)
 
-关于安装 FreeBSD 或将现有机器更新至 13.0-RELEASE 的说明，请参阅：
+有关安装 FreeBSD 或将现有机器更新至 13.0-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/13.0R/installation/>
+* [https://www.FreeBSD.org/releases/13.0R/installation/](https://www.FreeBSD.org/releases/13.0R/installation/)
 
 ## 支持
 
-根据新的 FreeBSD 支持模型，FreeBSD 13 发行系列将至少支持至 2026 年 1 月 31 日。本点发行版 FreeBSD 13.0-RELEASE 将至少支持至 FreeBSD 13.1-RELEASE 发布后三个月。其他支持信息可在以下地址找到：
+根据新的 FreeBSD 支持模式，FreeBSD 13 发行系列将至少支持到 2026 年 1 月 31 日。此点发行版 FreeBSD 13.0-RELEASE 将至少支持到 FreeBSD 13.1-RELEASE 发布后三个月。更多支持信息可在以下地址找到：
 
-* <https://www.FreeBSD.org/security/>
+* [https://www.FreeBSD.org/security/](https://www.FreeBSD.org/security/)
 
-请注意，12.2 将支持至 13.0 发行日期起三个月后，截至本文撰写时该日期尚未确定。
+请注意，12.2 将支持到 13.0 发行日期后三个月，截至撰写本文时，该日期尚未确定。
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或人力时间来支持 FreeBSD 13.0 的发布工程活动，包括：
+许多公司捐赠了设备、网络访问权限或人力时间来支持 FreeBSD 13.0 的发布工程活动，包括：
 
-| 供应商 |
-| :----- |
-| [FreeBSD 基金会](https://www.freebsdfoundation.org) |
-| [Rubicon Communications, LLC (Netgate)](https://www.netgate.com) |
-| [Tarsnap](https://www.tarsnap.com) |
-| [NetApp](https://www.netapp.com) |
-| [Internet Systems Consortium](https://www.isc.org) |
-| [ByteMark Hosting](https://bytemark.co.uk) |
-| [NextArray](https://nextarray.com) |
-| [Sentex Data Communications](https://www.sentex.ca) |
-| [New York Internet](https://www.nyi.net) |
-| [Juniper Networks](https://www.juniper.net) |
-| [NetActuate](https://www.netactuate.com) |
-| [Department of Computer Science, National Chiao Tung University](https://www.cs.nctu.edu.tw) |
-| [NLNet Labs](https://www.nlnetlabs.nl) |
-| [iXsystems](https://www.ixsystems.com) |
+* [FreeBSD 基金会](https://www.freebsdfoundation.org)
+* [Rubicon Communications, LLC (Netgate)](https://www.netgate.com)
+* [Tarsnap](https://www.tarsnap.com)
+* [NetApp](https://www.netapp.com)
+* [Internet Systems Consortium](https://www.isc.org)
+* [ByteMark Hosting](https://bytemark.co.uk)
+* [NextArray](https://nextarray.com)
+* [Sentex Data Communications](https://www.sentex.ca)
+* [New York Internet](https://www.nyi.net)
+* [Juniper Networks](https://www.juniper.net)
+* [NetActuate](https://www.netactuate.com)
+* [国立交通大学计算机科学系](https://www.cs.nctu.edu.tw)
+* [NLNet Labs](https://www.nlnetlabs.nl)
+* [iXsystems](https://www.ixsystems.com)
 
 13.0-RELEASE 的发布工程团队包括：
 
-| 成员 | 角色 |
+| 成员 | 职责 |
 | :--- | :--- |
-| Glen Barber <gjb@FreeBSD.org> | 发布工程负责人，13.0-RELEASE 发布工程师 |
+| Glen Barber <gjb@FreeBSD.org> | 发布工程负责人、13.0-RELEASE 发布工程师 |
 | Konstantin Belousov <kib@FreeBSD.org> | 发布工程 |
 | Antoine Brodin <antoine@FreeBSD.org> | 软件包构建 |
-| Bryan Drewery <bdrewery@FreeBSD.org> | 发布工程，软件包构建 |
-| Marc Fonvieille <blackend@FreeBSD.org> | 发布工程，文档 |
-| Xin Li <delphij@FreeBSD.org> | 发布工程，安全团队联络人 |
+| Bryan Drewery <bdrewery@FreeBSD.org> | 发布工程、软件包构建 |
+| Marc Fonvieille <blackend@FreeBSD.org> | 发布工程、文档 |
+| Xin Li <delphij@FreeBSD.org> | 发布工程、安全团队联络 |
 | Ed Maste <emaste@FreeBSD.org> | 安全官副手 |
 | Colin Percival <cperciva@FreeBSD.org> | 发布工程副负责人 |
-| Hiroki Sato <hrs@FreeBSD.org> | 发布工程，文档 |
+| Hiroki Sato <hrs@FreeBSD.org> | 发布工程、文档 |
 | Gleb Smirnoff <glebius@FreeBSD.org> | 发布工程 |
 | Gordon Tetlow <gordon@FreeBSD.org> | 安全官 |
 
@@ -287,7 +292,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
 ## ISO 镜像校验和
 
-### amd64 (x86_64):
+### amd64 (x86_64)
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-amd64-bootonly.iso) = 4bb54bbe258a7369cf6255c2324c26eeb302a2c294bbef647564a30d3e426ab4738d97786c71b4e12dd23e6b888e847526121daaa3b5c54145e861d2ea86e88a
@@ -311,9 +316,10 @@ SHA256 (FreeBSD-13.0-RELEASE-amd64-memstick.img) = 3a1b0ef1e2211f03980eb00fdeede
 SHA256 (FreeBSD-13.0-RELEASE-amd64-memstick.img.xz) = 7589cbc83b737da6a73c48ff250525b3eaec99522af9b878895895333ae4bad0
 SHA256 (FreeBSD-13.0-RELEASE-amd64-mini-memstick.img) = 107ba7f8b07f60e92fe75f86690d17ebdf9f5b5b55b68e22ca1a51e80f19349d
 SHA256 (FreeBSD-13.0-RELEASE-amd64-mini-memstick.img.xz) = f5cc2a37b5061961fb741acf4c633f303565153601da3d7fefefb1f150b13726
+
 ```
 
-### i386 (x86):
+### i386 (x86)
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-i386-bootonly.iso) = 177195ad4cfae170fc091941e851759524ac301dff09d1de40cc7fa1ff211cfbd2c8fb32d8740ee3fb2c0f1b440a2df9d0470744515007e5a5b89a21ffe5139a
@@ -337,9 +343,10 @@ SHA256 (FreeBSD-13.0-RELEASE-i386-memstick.img) = 151793e6d7fa72fd307f0326edd503
 SHA256 (FreeBSD-13.0-RELEASE-i386-memstick.img.xz) = 8b6fc5a4c80410e51a8858c0a93fa77dce12cf9e4a511d955e92f2258c8fa4d7
 SHA256 (FreeBSD-13.0-RELEASE-i386-mini-memstick.img) = 302177b841303d5e6b2e0c1c42693ebc672d3e5ac8c7591b14a72ff9d75d17fb
 SHA256 (FreeBSD-13.0-RELEASE-i386-mini-memstick.img.xz) = b0f6f02e335f3d1c8a6c79bf09674f311304b0bc130c946a044f7a07dd557146
+
 ```
 
-### powerpc:
+### powerpc
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-powerpc-bootonly.iso) = d5193179892ca88a68d34d8b3a14eb812ce93a5bad972039695e54307e4dc0b9db273d4a73fedf3773613004c7335374427b44a85f7e3de2efa7e461a7701f51
@@ -363,9 +370,10 @@ SHA256 (FreeBSD-13.0-RELEASE-powerpc-memstick.img) = b446d1d662a371df8ad088f41b2
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-memstick.img.xz) = fc845c83c6d957b0291ce941be8ca950381aff8a67c97f38f3cb577522c52184
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-mini-memstick.img) = f4c04a88cc641ac86234c1d9cdb255d712b496a80d1e537016660b87bd34b73c
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-mini-memstick.img.xz) = 5bd5276a42ef796de5f8f7423992d2eb8346bf9b7464db54ec49e85f52605bd5
+
 ```
 
-### powerpc64:
+### powerpc64
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-powerpc-powerpc64-bootonly.iso) = 1926cf8e2111449fe23f47bc120a05403ee1acc9afae6bb20422ec0529793253695f3ccaa8b56b654b8ff3d31f6701b72acf330c73509608e35dc7fe88a80c96
@@ -389,9 +397,10 @@ SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpc64-memstick.img) = 2d8d85addfee1e316
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpc64-memstick.img.xz) = df5c9a3ab386961cf1b8892a58312bbca350a0b9288b659ea2928467deea1caa
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpc64-mini-memstick.img) = 7d8cb4984e09d85a53f5143f8ff55827827a7335eade25c7abb4583951ccc257
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpc64-mini-memstick.img.xz) = 72732a4a957471d69545f8d47a48c7b639334782104ac092a040682c6682ffbf
+
 ```
 
-### powerpc64le:
+### powerpc64le
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-powerpc-powerpc64le-bootonly.iso) = 6e755b5de1da13f044902c9d9e79507d83442543b209c1bbd3a370d4e8e80735bf34fe7b12d74d0cdad5b9fd63f122f1b1e2d46b4dbb674a96bb6f11b12ffe77
@@ -415,9 +424,10 @@ SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpc64le-memstick.img) = 4230ce54c36ab0b
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpc64le-memstick.img.xz) = 63d19e49ff7c1feecc6c0e545cf2d80774c495713c1a060aae3799bc4122c997
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpc64le-mini-memstick.img) = 2965b0b6bcabfdc395b22d869ab4ea7a8e3c5850330db1218370a1dde5632812
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpc64le-mini-memstick.img.xz) = ac5af38ec17445fe6f8537ab10ae96f1ab479893040faeb5b7a8f324d7602a95
+
 ```
 
-### powerpcspe:
+### powerpcspe
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-powerpc-powerpcspe-bootonly.iso) = 999d3b7094b5d30d544f87889d4b8a29745580ada99e7b4001a9d4042660b36bbe8a27296a13f9aa31e997a561f1a86f820e5238586edf87d7b34881fb13a409
@@ -441,9 +451,10 @@ SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpcspe-memstick.img) = 8dd19ca94370b9cc
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpcspe-memstick.img.xz) = 4727a9214eca7e0c1c9b80f35513358f946c19bef189e7618f24c620e6830c3c
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpcspe-mini-memstick.img) = 513143f83d17312bc338c54217d3d6ce83a59d8f6c07c7cdc077307cd400ff50
 SHA256 (FreeBSD-13.0-RELEASE-powerpc-powerpcspe-mini-memstick.img.xz) = d94aa82954882deb4dca34f3ef978bb38ff2d2e4850a33e38aa879b11cf89a2f
+
 ```
 
-### aarch64 GENERIC:
+### aarch64 GENERIC
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64-bootonly.iso) = bc88d36f84b0d2429a733de308b968178bd0d160df0c67fa0560c2d614d3467ba25e9c763fcaecdbddf1e4a06a702b0d42f4b1338dd6e15c7e80f17733a7429b
@@ -467,70 +478,79 @@ SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-memstick.img) = d3516f7ae8fd3b263c699
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-memstick.img.xz) = f5c7fe342c23061c1bfdf0c8045b35cbe8caf5021b712c59ccbe605609b50a57
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-mini-memstick.img) = dcaf506dff40e20bf5d355f9c8612849431daf314e64150827268689ff7599e1
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-mini-memstick.img.xz) = 9921a817aa10beeaa333c985d31ab3e0dc4e48153a9d46169093333bb5ed995c
+
 ```
 
-### aarch64 RPI (3/4):
+### aarch64 RPI (3/4)
 
 ```sh
-SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64-RPI.img.xz) = ff4c97003eb59e27ad193657cced8914702bd2482136bf66341e97782b0e03cfd751c939d91e31b1b5a5e0980f9db3a3425d802699499427915e38ea0b6452d4d
+SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64-RPI.img.xz) = ff4c97003eb59e27ad193657cced8914702bd2482136bf66341e97782b0e03cfd751c939d91e31b1b5a5e0980f9db3a3425d80269949942791538ea0b6452d4d
 
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-RPI.img.xz) = daef2a429486b9ec251a8f2ec2ef59979cf6d1eed7dcaefb1462efbb75e129d2
+
 ```
 
-### aarch64 PINE64:
+### aarch64 PINE64
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64-PINE64.img.xz) = 7c998855e4f2a23b413fbd7bfc2e091ff09e396630e7db0602b43030d1c3f4b795a4f252c6efa8374630ad0aeeaf7d693f5e2a5218cabd3cb51b57d4ba6f0834
 
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-PINE64.img.xz) = 5c57e9d2de5c963d7e46afe14d69228db17637d3862ebe2ae4ac2751933b8199
+
 ```
 
-### aarch64 PINE64-LTS:
+### aarch64 PINE64-LTS
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = 9afd3623305219a024fc34fd63f02d1e463bd658b97243ec2de024191cd75f443916014d7563f9d9378517e3d708ee96a06c6771411bd6daac75c5bbfe988f46
 
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = 0b4028382f3d88ffc9c3c55cbf0592577c6e655ac3163a544096ffe0f2328514
+
 ```
 
-### aarch64 PINEBOOK:
+### aarch64 PINEBOOK
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64-PINEBOOK.img.xz) = ef5d49d119bedaf9027b84e05641e8aedc860786c30746feb046e01b1b9a7ac8f9c84b2bb9a7bb8eb4a8f2fb01ad5b2e6a1b97fa9dbca3ba4185466dcb7a4306
 
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-PINEBOOK.img.xz) = ed1662ad80696ece5db43422fffa444bda76800b665170b316df2908cc5ed3c3
+
 ```
 
-### aarch64 ROCK64:
+### aarch64 ROCK64
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64-ROCK64.img.xz) = f130a27c6f0a95e52d957642b088d0d4634d9e4b9006c382e1d696afa8dc60419f873f79689b4e150570afa1818d4407f7659e54ca38f2f82f113ba7e084a535
 
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-ROCK64.img.xz) = 202c86b0be111fb3dda634f535dc86f09040b398ce9cd3d4f26169b625d542de
+
 ```
 
-### aarch64 ROCKPRO64:
+### aarch64 ROCKPRO64
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64-ROCKPRO64.img.xz) = e8d14ea1a9ee9e17648d0fddd26c31f545ccbb47ca43570568d936cafd7a12fad885fc510b64b63bd83522f1ca8e1250f05d5ceaece480c655c9e69defe3ffd7
 
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64-ROCKPRO64.img.xz) = 06c3838155305dca295cd87847009f6bf0c51cf1ce9c799b0fed6eb888151954
+
 ```
 
-### armv6 RPI-B:
+### armv6 RPI-B
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm-armv6-RPI-B.img.xz) = bcc93559bb6fdf03333571d9087bc80ce39edebc759b8eab3ee74a4cf8d478e8be2fa2c3b996aec1a023610140f56eaaed383029364b1801d4d2f2f3656f8917
 
 SHA256 (FreeBSD-13.0-RELEASE-arm-armv6-RPI-B.img.xz) = 27107a61b8e9ca2a4465904d7d00d035496a815101eda4c4f08d2a43a0db10da
+
 ```
 
-### armv7 GENERICSD:
+### armv7 GENERICSD
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm-armv7-GENERICSD.img.xz) = 1b34d33426e0a71b4b907cb32f394d558e37b40e204600eded41a019631e2eb9a9449f250f7f354c7f97f25eebb7939bbc29f24cfb658157656accb006896ea0
 
 SHA256 (FreeBSD-13.0-RELEASE-arm-armv7-GENERICSD.img.xz) = 6e5364c461f906967d62fbaeabb6aee9553d07239e0a1d529da2c0259f2a9cde
+
 ```
 
 ### riscv64 GENERIC
@@ -557,19 +577,21 @@ SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64-memstick.img) = fc974727e37ce23bbe16f
 SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64-memstick.img.xz) = a630354f218b96f86b9c5307d8f069b551d9c56d8f01d712426caaf9bf9f32bd
 SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64-mini-memstick.img) = 943adcb34fe187a79d273ceb0c4ea75aae54277c8a7be1105a9b557da0b5ab8d
 SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64-mini-memstick.img.xz) = 04e431314aa0e14146ec89a9124e37f30d4237b66a1f3e966c13110d1187a791
+
 ```
 
-### riscv64 GENERICSD:
+### riscv64 GENERICSD
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-riscv-riscv64-GENERICSD.img.xz) = 451054ccc5fbdb2729b48faccea7d0d2af2f867c0d9a594f69041a8d75b2640a9b6aea3cda7a9119f47caac4a9c0b69c8f0d79e989be212e9c254adc63892ffa
 
 SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64-GENERICSD.img.xz) = 30b98faf29419f7ed39dc7fbbd760182e4dbe820bc5102c0b02428bfee26605d
+
 ```
 
 ## 虚拟机磁盘镜像校验和
 
-### amd64 (x86_64):
+### amd64 (x86_64)
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-amd64.qcow2.xz) = af19884876a144ead8ca4ce6ac58e768c0de6736d0d6fe7fcb36c795761b276c236846687456be537efa182162eecb0ee7826c0c7e21d863238cb293ff46ce69
@@ -581,9 +603,10 @@ SHA256 (FreeBSD-13.0-RELEASE-amd64.qcow2.xz) = 61dc5377f30da1ad02c99d6bb3e8e67d6
 SHA256 (FreeBSD-13.0-RELEASE-amd64.raw.xz) = 48288a693215a88b26ec81b2648de7433acec7db491aaeaed49c0ffd1612d345
 SHA256 (FreeBSD-13.0-RELEASE-amd64.vhd.xz) = ce8b9b97fbd957f1ece56cbd2a3de757c7cb14f9805d3a9a7b894b06f2b1c238
 SHA256 (FreeBSD-13.0-RELEASE-amd64.vmdk.xz) = 542eac6eea5ef6e48f15c6f05407d6d3a9df98f2fdd521b723fc141fdf584060
+
 ```
 
-### i386 (x86):
+### i386 (x86)
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-i386.qcow2.xz) = 51f2a1646a5ac2790e34f9e6dea73aba2c753277bfd1befc3c1ff5a8616b23c471cfe55156e835e432ecb81f3b94368956c96e4fa34021d1c2e32f70ddcbae32
@@ -595,9 +618,10 @@ SHA256 (FreeBSD-13.0-RELEASE-i386.qcow2.xz) = 92c4797c3ba9f0233d23a68a26144516f5
 SHA256 (FreeBSD-13.0-RELEASE-i386.raw.xz) = 5048824a740846e243b82b61de28829bfb1773be10f393ab323b7fbf3be81323
 SHA256 (FreeBSD-13.0-RELEASE-i386.vhd.xz) = e5a8344b89043708b7e114af2b9c6d916c3811569ae24d7db07f43ce1fba3fdc
 SHA256 (FreeBSD-13.0-RELEASE-i386.vmdk.xz) = 70a9695f810c71069c53b63de7d63c081283dcf299ad94fdad5e11832c3f72ff
+
 ```
 
-### aarch64 (arm64):
+### aarch64 (arm64)
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-arm64-aarch64.qcow2.xz) = fe5ff7dea2a3d03615e9a41e68cef58dbe801833d91447003550ae9a3aed794d42d7049ecc7109a40b05b5d14c5d46c52a7c28d1189a820f06a89e26c02f37f5
@@ -609,9 +633,10 @@ SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64.qcow2.xz) = 23be12d90b26c53b03c5f106d
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64.raw.xz) = 8d1d1dbff24a55488463b21b3607d78dacbad5b8461586b1c769b3037d1e28f8
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64.vhd.xz) = d2067ef922c576a19c7ba7be9696f45cffe1684172e41da43a1eb84effef5266
 SHA256 (FreeBSD-13.0-RELEASE-arm64-aarch64.vmdk.xz) = 2d4d0483774ca59132dfa123aefc2a2fb6e5fa32be8b165b9eb5ff2598c3020a
+
 ```
 
-### riscv (riscv64):
+### riscv (riscv64)
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-riscv-riscv64.qcow2.xz) = 5b06cf0a314bfdb9a78cde3828aff8e5142d2a04b58f0517475664afb5ba5e42aaf6a4638e939f423ebddb1de907c0e4e584e0abe4ee5723b981d1641900d001
@@ -623,14 +648,16 @@ SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64.qcow2.xz) = 4e40fd37aec076a907d537651
 SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64.raw.xz) = 965483a891d1f089e4c77c17208ea29b24ae6d39e9278756a2ea5c0f172f9d8f
 SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64.vhd.xz) = 58c0e675d01b508173a049200effe56802f75815e36731d0353306a7636a2a2e
 SHA256 (FreeBSD-13.0-RELEASE-riscv-riscv64.vmdk.xz) = d852de2ce6bc97949cf897eba1950d00b0c872040ad07466d35375351d0c3bd1
+
 ```
 
-### amd64 (x86_64) BASIC-CI:
+### amd64 (x86_64) BASIC-CI
 
 ```sh
 SHA512 (FreeBSD-13.0-RELEASE-amd64-BASIC-CI.raw.xz) = 2fc0ab94682d8fc307804aed03f8a2e648a5d759f859dccd478a3fb89182f07033f69ff1aaa54e6ed835817fd49af27bfdaf86f07219ab1513efe33dbf5ecbff
 
 SHA256 (FreeBSD-13.0-RELEASE-amd64-BASIC-CI.raw.xz) = 2d4efe9df9720a80c7c570fea10887fd4e382df2d4a00a74940ab27929196021
+
 ```
 
-喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本！
+喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本发行版及未来的发行版！

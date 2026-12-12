@@ -18,19 +18,19 @@ SPARC、SPARC64、SPARCengine 和 UltraSPARC 是 SPARC 国际公司在美国及�
 
 ## 摘要
 
-本文列出 FreeBSD 8.2-RELEASE 的勘误项，包含发行后或在发行周期后期发现的、未能纳入发行版文档的重要信息。这些信息包括安全公告，以及与可能影响软件或文档运行或可用性相关的消息。在安装本版本 FreeBSD 之前，应始终查阅本文档的最新版本。
+本文档列出 FreeBSD 8.2-RELEASE 的勘误项，包含发行之后或发行周期后期发现的、无法以其他方式纳入发行文档的重要信息。这些信息包括安全公告，以及可能影响软件或文档运行或可用性的相关消息。在安装此版本的 FreeBSD 之前，应始终查阅本文档的最新版本。
 
 FreeBSD 8.2-RELEASE 的勘误文档将维护至 FreeBSD 8.3-RELEASE 发布。
 
 ## 1 引言
 
-本勘误文档包含关于 FreeBSD 8.2-RELEASE 的“最新消息”。在安装本版本之前，务必查阅本文档，以了解可能在发布后已经发现并修复的问题。
+本勘误文档包含关于 FreeBSD 8.2-RELEASE 的“最新消息”。在安装此版本之前，务必查阅本文档，以了解发布后发现的任何情况，或可能已经发现并修复的问题。
 
-随发行版实际分发的任何勘误文档副本（例如在 CDROM 发行版上）按定义均已过时，但其他副本在互联网上保持更新，应作为本发行版的“当前勘误”查阅。这些其他勘误副本位于 <http://www.FreeBSD.org/releases/>，以及任何保持该位置最新镜像的站点。
+随发行版实际分发的任何勘误文档副本（例如 CDROM 发行版上的副本）按定义都已过时，但其他副本在互联网上保持更新，应作为本发行版的“当前勘误”查阅。这些其他勘误副本位于 <http://www.FreeBSD.org/releases/>，以及任何对该位置保持最新镜像的站点。
 
 FreeBSD 8.2-STABLE 的源代码和二进制快照也包含本文档的最新副本（截至快照生成时）。
 
-所有 FreeBSD CERT 安全公告列表，请参阅 <http://www.FreeBSD.org/security/> 或 <ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/>。
+有关所有 FreeBSD CERT 安全公告的列表，请参阅 <http://www.FreeBSD.org/security/> 或 <ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/>。
 
 ## 2 安全公告
 
@@ -42,12 +42,12 @@ FreeBSD 8.2-STABLE 的源代码和二进制快照也包含本文档的最新副�
 
 ## 4 最新消息和修正
 
-在 8.2-RELEASE 发行流程的后期阶段，发现 **OpenSSL** 中一个可能导致其解析越过消息末尾的 bug。8.2-RELEASE 通过从 OpenSSL CVS 导入相关部分修复了此问题。此问题可由格式不正确的 ClientHello SSL/TLS 握手消息触发。详细信息请参阅 <http://www.openssl.org/news/secadv_20110208.txt>。
+在 8.2-RELEASE 发行流程的后期阶段，发现 **OpenSSL** 中存在可能导致其解析越过消息末尾的 bug。8.2-RELEASE 通过从 OpenSSL CVS 导入相关部分修复了此问题。格式不正确的 ClientHello SSL/TLS 握手消息可触发此问题。详细信息请参阅 <http://www.openssl.org/news/secadv_20110208.txt>。
 
 ---
 
-此文件及其他版本相关文档可从 [ftp://ftp.FreeBSD.org/](ftp://ftp.freebsd.org/) 下载。
+本文档及其他与发行相关的文档可从 <ftp://ftp.FreeBSD.org/> 下载。
 
-关于 FreeBSD 的问题，请在联系 <questions@FreeBSD.org> 之前阅读 [文档](http://www.freebsd.org/docs.html)。
+关于 FreeBSD 的问题，请在联系 <questions@FreeBSD.org> 之前先阅读[文档](http://www.FreeBSD.org/docs.html)。
 
-关于此文档的问题，请发送电子邮件至 <doc@FreeBSD.org>。
+如有关于本文档的疑问，请发送电子邮件至 <doc@FreeBSD.org>。

@@ -2,111 +2,111 @@
 
 日期：2010 年 3 月 23 日
 
-FreeBSD 发行工程团队很高兴地宣布 FreeBSD 7.3-RELEASE 现已可用。这是 7-STABLE 分支的第四个发行版，改进了 FreeBSD 7.2 的功能并引入了一些新功能。该分支将再发布一个发行版，以便未来改进可在 7-STABLE 分支中提供，但目前大多数开发者已专注于 8-STABLE。
+FreeBSD 发行工程团队很高兴地宣布 FreeBSD 7.3-RELEASE 现已可用。这是 7-STABLE 分支的第四个发行版，它改进了 FreeBSD 7.2 的功能并引入了一些新特性。该分支还将再发布一个版本，以便未来的改进能在 7-STABLE 分支中提供，但目前大多数开发者已专注于 8-STABLE。
 
 部分亮点：
 
-* ZFS 更新至版本 13
-* 新增引导加载程序 gptzfsboot，支持 GPT 和 ZFS
-* [hwpmc(4)](http://www.freebsd.org/cgi/man.cgi?query=hwpmc&sektion=4&manpath=FreeBSD+7.3-stable) 增强，包括对 Core2/i7 处理器的支持和 [pmcannotate(8)](http://www.freebsd.org/cgi/man.cgi?query=pmcannotate&sektion=8&manpath=FreeBSD+7.3-stable)
-* 用于广泛使用的 RAID 控制器的新增 mfiutil 和 mptutil 工具
-* NULL 指针漏洞缓解
-* BIND 更新至 9.4-ESV
-* GNOME 更新至 2.28.2
-* KDE 更新至 4.3.5
-* Perl 更新至 5.10
+- ZFS 更新至版本 13
+- 新的引导加载程序 gptzfsboot 支持 GPT 和 ZFS
+- [hwpmc(4)](https://man.freebsd.org/cgi/man.cgi?query=hwpmc&sektion=4&format=html) 增强功能，包括对 Core2/i7 处理器的支持和 [pmcannotate(8)](https://man.freebsd.org/cgi/man.cgi?query=pmcannotate&sektion=8&format=html)
+- 适用于广泛使用的 RAID 控制器的新工具 `mfiutil` 和 `mptutil`
+- NULL 指针漏洞缓解
+- BIND 更新至 9.4-ESV
+- GNOME 更新至 2.28.2
+- KDE 更新至 4.3.5
+- Perl 更新至 5.10
 
-关于新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
+关于新功能和已知问题的完整列表，请参阅以下地址提供的在线发行说明和勘误列表：
 
-* <http://www.FreeBSD.org/releases/7.3R/relnotes.html>
-* <http://www.FreeBSD.org/releases/7.3R/errata.html>
+- <http://www.FreeBSD.org/releases/7.3R/relnotes.html>
+- <http://www.FreeBSD.org/releases/7.3R/errata.html>
 
 关于 FreeBSD 发行工程活动的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/releng/>
+- <http://www.FreeBSD.org/releng/>
 
 ## 可用性
 
 FreeBSD 7.3-RELEASE 现已可用于 amd64、i386、pc98 和 sparc64 架构。
 
-FreeBSD 7.3 可以从可引导 ISO 镜像或通过网络安装。所需文件可通过 FTP 或 BitTorrent 下载，如下节所述。虽然一些较小的 FTP 镜像可能不包含所有架构，但它们通常都会包含较常见的架构，如 amd64 和 i386。
+FreeBSD 7.3 可以从可引导 ISO 镜像安装，也可以通过网络安装。所需文件可通过 FTP 或 BitTorrent 下载，如下文各节所述。虽然一些较小的 FTP 镜像可能不包含所有架构，但它们通常都会包含 amd64 和 i386 等较常见的架构。
 
-发行版 ISO 镜像的 MD5 和 SHA256 校验和附于本消息底部。
+发行 ISO 镜像的 MD5 和 SHA256 哈希值附于本消息底部。
 
-发行版中所提供镜像的用途如下：
+发行版提供的各镜像用途如下：
 
-**dvd1：**
+**dvd1**
 
-包含安装 FreeBSD 基本操作系统所需的全部内容、一组预构建的软件包以及文档。它还支持引导进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 介质的媒体，这应该能满足你的所有需求。
+包含安装 FreeBSD 基本操作系统所需的全部内容、一组预构建的软件包以及文档。它还支持引导进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 容量的介质，这应该就是你需要的一切。
 
-**disc1：**
+**disc1**
 
-包含适用于 CDROM 介质的 FreeBSD 基本操作系统和 xorg 软件包。此镜像上不包含其他软件包，但 disc2 和 disc3 镜像上有更多软件包（主要是 GNOME 和 KDE）。如果你选择在安装后安装软件包，应该只需要 disc1；只有想在安装期间安装 GNOME 或 KDE 时才需要 disc2/disc3。
+包含适用于 CDROM 介质的 FreeBSD 基本操作系统和 xorg 软件包。此镜像上没有其他软件包，但 disc2 和 disc3 镜像上有更多软件包（主要是 GNOME 和 KDE）。如果你选择在安装后安装软件包，应该只需要 disc1；只有在安装期间就要安装 GNOME 或 KDE 时才需要 disc2/disc3。
 
-**livefs：**
+**livefs**
 
-包含对引导进入基于“livefs”的救援模式的支持，但不支持从 CD 本身进行安装。它旨在帮助救援现有系统，但如有必要也可用于进行基于网络的安装。
+包含对引导进入基于“livefs”的救援模式的支持，但不支持直接从 CD 进行安装。它旨在帮助救援现有系统，但如有必要，也可用于进行基于网络的安装。
 
-**bootonly：**
+**bootonly**
 
-支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的支持。你需要从 CD 引导后进行基于网络的安装（例如从 FTP 服务器）。
+支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的支持。从 CD 引导后，你需要进行基于网络的安装（例如从 FTP 服务器）。
 
-FreeBSD 7.3-RELEASE 也可以从多家供应商购买 CD-ROM 或 DVD。其中一家将提供基于 FreeBSD 7.3 的产品的供应商是：
+FreeBSD 7.3-RELEASE 也可以从多家供应商处购买 CD-ROM 或 DVD。其中一家将提供基于 FreeBSD 7.3 的产品的供应商是：
 
-* FreeBSD Mall, Inc. <http://www.freebsdmall.com/>
+- FreeBSD Mall, Inc. <http://www.freebsdmall.com/>
 
 ## BitTorrent
 
-7.3-RELEASE ISO 可通过 BitTorrent 下载。下载镜像的 torrent 文件集合位于：
+7.3-RELEASE ISO 可通过 BitTorrent 获取。用于下载这些镜像的 torrent 文件集合位于：
 
-* <http://torrents.FreeBSD.org:8080/>
+- <http://torrents.FreeBSD.org:8080/>
 
 ## FTP
 
 截至本公告发布时，以下 FTP 站点提供 FreeBSD 7.3-RELEASE：
 
-* <ftp://ftp.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp1.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp3.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp7.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp13.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp14.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.dk.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.fr.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.jp.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.ru.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp1.ru.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.tw.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp4.tw.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp3.us.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp10.us.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp1.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp3.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp7.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp13.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp14.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.dk.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.fr.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.jp.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.ru.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp1.ru.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.tw.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp4.tw.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp3.us.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp10.us.freebsd.org/pub/FreeBSD/>
 
-但在尝试这些站点之前，请先访问以下地址查看你所在地区的镜像：
+不过在尝试这些站点之前，请先访问以下地址查看你所在地区的镜像：
 
-* `ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
+- `ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
 
 任何额外的镜像站点将标记为 **ftp2**、**ftp3** 等。
 
 关于 FreeBSD 镜像站点的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
 
-关于安装 FreeBSD 的说明，请参阅 FreeBSD 手册。它为新用户提供完整的安装指南，可在以下网址在线获取：
+关于安装 FreeBSD 的说明，请参阅 FreeBSD 手册第 2 章。它为 FreeBSD 新用户提供完整的安装指南，可在以下地址在线获取：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html>
 
 ## 从源代码更新
 
-FreeBSD 手册中描述了基于源代码更新的流程：
+FreeBSD 手册中描述了基于源代码进行更新的流程：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/synching.html>
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/makeworld.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/synching.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/makeworld.html>
 
-用于更新源代码的分支标签为 `RELENG_7_3`。
+用于更新源代码的分支标签是 `RELENG_7_3`。
 
 ## FreeBSD Update
 
-[freebsd-update(8)](http://www.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+7.3-stable) 工具支持对运行早期 FreeBSD 发行版的 i386 和 amd64 系统进行二进制升级。运行 7.[012]-RELEASE、7.3-BETA1 或 7.3-RC[12] 的系统可按以下方式升级：
+[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具支持对运行早期 FreeBSD 发行版的 i386 和 amd64 系统进行二进制升级。运行 7.[012]-RELEASE、7.3-BETA1 或 7.3-RC[12] 的系统可按以下方式升级：
 
 ```sh
 # freebsd-update upgrade -r 7.3-RELEASE
@@ -131,17 +131,17 @@ FreeBSD 手册中描述了基于源代码更新的流程：
 # shutdown -r now
 ```
 
-早期 FreeBSD 发行版（FreeBSD 6.x）的用户也可以使用 `freebsd-update` 升级到 FreeBSD 7.3，但在第二次执行“freebsd-update install”之后将被提示重新构建所有第三方应用程序（例如从 Ports 树安装的任何内容），原因是 FreeBSD 6.x 和 FreeBSD 7.x 之间系统库的差异。
+早期 FreeBSD 发行版（FreeBSD 6.x）的用户也可以使用 `freebsd-update` 升级到 FreeBSD 7.3，但在第二次执行“freebsd-update install”之后，系统会提示你重新构建所有第三方应用程序（例如从 Ports 树安装的任何内容），以处理 FreeBSD 6.x 与 FreeBSD 7.x 之间系统库的差异。
 
 ## 支持
 
-FreeBSD 安全团队目前计划支持 FreeBSD 7.3 至 2012 年 3 月 31 日。强烈建议 FreeBSD 7.2 的用户在 FreeBSD 7.2 于 2010 年 6 月 30 日停止支持之前升级到 FreeBSD 7.3 或 FreeBSD 8.0。关于安全团队及其对各种 FreeBSD 分支支持的更多信息，请参阅：
+FreeBSD 安全团队目前计划支持 FreeBSD 7.3 至 2012 年 3 月 31 日。强烈建议 FreeBSD 7.2 的用户在 FreeBSD 7.2 于 2010 年 6 月 30 日终止支持之前，升级到 FreeBSD 7.3 或 FreeBSD 8.0。关于安全团队及其对各种 FreeBSD 分支的支持的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/security/>
+- <http://www.FreeBSD.org/security/>
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问权限或人力时间来支持 FreeBSD 7.3 的发行工程活动，包括 FreeBSD 基金会、Hewlett-Packard、Yahoo!、NetApp、Internet Systems Consortium、iXsystems 和 Sentex Communications。
+许多公司捐赠了设备、网络访问权限或工时来支持 FreeBSD 7.3 的发行工程活动，包括 FreeBSD 基金会、Hewlett-Packard、Yahoo!、NetApp、Internet Systems Consortium、iXsystems 和 Sentex Communications。
 
 7.3-RELEASE 的发行工程团队包括：
 

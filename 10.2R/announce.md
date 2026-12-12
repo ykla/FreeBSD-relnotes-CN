@@ -2,184 +2,187 @@
 
 日期：2015 年 8 月 13 日
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 10.2-RELEASE 现已可用。这是 stable/10 分支的第三个发行版，基于 10.1-RELEASE 的稳定性构建，并引入了新功能。
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 10.2-RELEASE 现已可用。这是 stable/10 分支的第三个发行版，在 FreeBSD 10.1-RELEASE 的稳定性基础上有所改进，并引入了一些新功能。
 
 部分亮点如下：
 
-* **resolvconf(8)** 工具已更新至 3.7.0 版本，改进了 DNS 隐私保护。
-* NTP 套件已更新至 4.2.8p3 版本。
-* 新增 **rc(8)** 脚本 `growfs`，如果 **/firstboot** 文件存在，该脚本将在引导时调整根文件系统的大小。
-* Linux 兼容性版本已更新，支持 Centos(TM) 6 Ports。
-* `drm` 代码已更新，匹配 Linux 3.8.13 版本，允许同时运行多个 X 服务器。
-* 多项增强和更新，改进了 FreeBSD/arm 支持。
-* 多项 ZFS 性能和可靠性改进。
-* GNOME 已更新至 3.14.2 版本。
-* KDE 已更新至 4.14.3 版本。
-* 以及更多...
+- `resolvconf(8)` 工具已更新至 3.7.0 版本，并改进了 DNS 隐私保护。
+- ntp 套件已更新至 4.2.8p3 版本。
+- 新增 `rc(8)` 脚本 `growfs`，若存在 **/firstboot** 文件，它将在启动时调整根文件系统的大小。
+- Linux 兼容层版本已更新，支持 Centos(TM) 6 的 Port。
+- `drm` 代码已更新以匹配 Linux 3.8.13 版本，允许多个 X 服务器同时运行。
+- 多项增强和更新，改进对 FreeBSD/arm 的支持。
+- ZFS 的性能和可靠性有多项改进。
+- GNOME 已更新至 3.14.2 版本。
+- KDE 已更新至 4.14.3 版本。
+- 以及更多……
 
-关于新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
+完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/10.2R/relnotes/>
-* <https://www.FreeBSD.org/releases/10.2R/errata/>
+- <https://www.FreeBSD.org/releases/10.2R/relnotes/>
+- <https://www.FreeBSD.org/releases/10.2R/errata/>
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- <https://www.FreeBSD.org/releng/>
 
-## 可用性
+## 获取途径
 
 FreeBSD 10.2-RELEASE 现已支持 amd64、i386、ia64、powerpc、powerpc64、sparc64 和 armv6 架构。
 
-FreeBSD 10.2-RELEASE 可从可引导 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下章节的说明通过 FTP 下载。虽然一些较小的 FTP 镜像可能不包含所有架构，但通常都会包含 amd64 和 i386 等较常见的架构。
+FreeBSD 10.2-RELEASE 可从可启动 ISO 镜像安装，也可通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下小节所述通过 FTP 下载。虽然一些较小的 FTP 镜像站点可能不包含所有架构，但通常都会包含 amd64 和 i386 等较常见的架构。
 
-本消息底部包含了发行版 ISO、闪存盘和 SD 卡镜像的 SHA256 和 MD5 哈希值。
+本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA256 和 MD5 哈希值。
 
-发行版镜像的 PGP 签名校验和也可在以下地址获取：
+发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/10.2R/signatures/>
+- <https://www.FreeBSD.org/releases/10.2R/signatures/>
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/10.2R/announce.asc>
+- <https://www.FreeBSD.org/releases/10.2R/announce.asc>
 
-amd64（x86_64）架构还提供了额外的支持 UEFI 的镜像。
+此外还为 amd64（x86_64）架构提供支持 UEFI 的镜像。
 
-作为发行版一部分提供的镜像用途如下：
+发行版所提供镜像的用途如下：
 
-**dvd1**：
-包含安装 FreeBSD 基本操作系统、文档以及一组旨在使图形工作站运行起来的预构建软件包所需的全部内容。它还支持引导进入基于“livefs”的救援模式。如果你能刻录和使用 DVD 大小的介质，这应是你所需的全部。
+**dvd1**
 
-**disc1**：
-包含 FreeBSD 基本操作系统。它还支持引导进入基于“livefs”的救援模式。不包含预构建的软件包。
+包含安装 FreeBSD 基本操作系统和文档所需的全部内容，以及少量旨在让图形工作站启动并运行的预构建软件包。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 尺寸的介质，这应是你所需的全部。
 
-**bootonly**：
-支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的安装发行版集合。从 CD 引导后，需要执行基于网络的安装（例如从 FTP 服务器）。
+**disc1**
 
-**memstick**：
-可写入 USB 闪存盘（闪存驱动器）并用于在能够从 USB 驱动器引导的机器上执行安装。它还支持引导进入基于“livefs”的救援模式。不包含预构建的软件包。
+包含 FreeBSD 基本操作系统。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
 
-作为如何使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似以下命令应该可行：
+**bootonly**
+
+支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行套件。从 CD 启动后，需要执行基于网络的安装（例如从 FTP 服务器）。
+
+**memstick**
+
+可写入 USB 闪存盘（U 盘），用于在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+
+作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-10.2-RELEASE-amd64-memstick.img of=/dev/da0 bs=10240 conv=sync
 ```
 
-请务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-**mini-memstick**：
-可写入 USB 闪存盘（闪存驱动器）并用于引导机器，但不包含介质本身的安装发行版集合，类似于 bootonly 镜像。它还支持引导进入基于“livefs”的救援模式。不包含预构建的软件包。
+**mini-memstick**
 
-作为如何使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似以下命令应该可行：
+可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行套件，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+
+作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-10.2-RELEASE-amd64-mini-memstick.img of=/dev/da0 bs=1m conv=sync
 ```
 
-请务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-**FreeBSD/arm SD 卡镜像**：可写入 SD 卡并用于引导受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
+**FreeBSD/arm SD 卡镜像**
 
-为方便没有控制台访问权限的用户，默认提供用户名为 `freebsd`、密码为 `freebsd` 的用户用于 **ssh(1)** 访问。此外，`root` 用户密码设为 `root`，强烈建议在获得系统访问权限后立即更改这两个用户的密码。
+可写入 SD 卡并用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，请使用 **dd(1)** 工具，将 *KERNEL* 替换为系统对应的内核配置名称。
+为方便无法通过控制台访问系统的用户，默认提供密码为 `freebsd` 的 `freebsd` 用户，以便通过 `ssh(1)` 访问。此外，`root` 用户的密码被设为 `root`，强烈建议在获得系统访问权限后更改这两个用户的密码。
+
+要将 FreeBSD/arm 镜像写入 SD 卡，请使用 `dd(1)` 工具，并将 *KERNEL* 替换为系统对应的内核配置名称。
 
 ```sh
 # dd if=FreeBSD-10.2-RELEASE-arm-armv6-KERNEL.img of=/dev/da0 bs=1m conv=sync
 ```
 
-请务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-FreeBSD 10.2-RELEASE 也可从多家供应商以 CD-ROM 或 DVD 形式购买。将提供基于 FreeBSD 10.2 的产品的供应商之一是：
+FreeBSD 10.2-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD 介质。提供 FreeBSD 10.2 相关产品的供应商之一是：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. <https://www.freebsdmall.com>
 
-amd64（x86_64）和 i386（x86_32）架构还提供预安装的虚拟机镜像，支持 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
+预安装的虚拟机镜像也可用于 amd64（x86_64）和 i386（x86_32）架构，提供 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
 
 FreeBSD 10.2-RELEASE amd64 还可在以下云托管平台上使用：
 
-* Amazon EC2(TM):
-  以下区域提供 AMI：
+- Amazon EC2(TM)：AMI 在以下区域可用：
 
-  ```sh
-  us-east-1 region: ami-f709a29c
-  us-west-1 region: ami-bbc43aff
-  us-west-2 region: ami-2b88821b
-  sa-east-1 region: ami-49ef6754
-  eu-west-1 region: ami-5c4c112b
-  eu-central-1 region: ami-2235323f
-  ap-northeast-1 region: ami-94209b94
-  ap-southeast-1 region: ami-fe6c62ac
-  ap-southeast-2 region: ami-1bc28121
-  ```
+```sh
+us-east-1 region: ami-f709a29c
+us-west-1 region: ami-bbc43aff
+us-west-2 region: ami-2b88821b
+sa-east-1 region: ami-49ef6754
+eu-west-1 region: ami-5c4c112b
+eu-central-1 region: ami-2235323f
+ap-northeast-1 region: ami-94209b94
+ap-southeast-1 region: ami-fe6c62ac
+ap-southeast-2 region: ami-1bc28121
+```
 
-  AMI 完成第三方特定验证后，也将可在 Amazon Marketplace 中使用：<https://aws.amazon.com/marketplace/pp/B00KSS55FY/>
+  AMI 也预计将在 Amazon Marketplace 中提供：<https://aws.amazon.com/marketplace/pp/B00KSS55FY/>
 
-* Microsoft Azure(TM):
-  部署说明请参阅：<https://vmdepot.msopentech.com/Vhd/Show?vhdId=56718>
+- Microsoft Azure(TM)：有关部署说明，请参阅：<https://vmdepot.msopentech.com/Vhd/Show?vhdId=56718>
 
-* Google Compute Engine(TM):
-  可使用 `gcloud` 工具部署实例：
+- Google Compute Engine(TM)：可使用 `gcloud` 工具部署实例：
 
-  ```sh
-  % gcloud compute instances create INSTANCE \
-    --image freebsd-10-2-release-amd64 \
-    --image-project=freebsd-org-cloud-dev
-  % gcloud compute ssh INSTANCE
-  ```
+```sh
+% gcloud compute instances create INSTANCE \
+  --image freebsd-10-2-release-amd64 \
+  --image-project=freebsd-org-cloud-dev
+% gcloud compute ssh INSTANCE
+```
 
   将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-* Hashicorp/Atlas Vagrant(TM):
-  可使用 `vagrant` 工具部署实例：
+- Hashicorp/Atlas Vagrant(TM)：可使用 `vagrant` 工具部署实例：
 
-  ```sh
-  % vagrant init freebsd/FreeBSD-10.2-RELEASE
-  % vagrant up
-  ```
+```sh
+% vagrant init freebsd/FreeBSD-10.2-RELEASE
+% vagrant up
+```
 
 ## FTP
 
-FreeBSD 10.2-RELEASE 可通过 ftp 从以下站点下载：
+可通过 FTP 从以下站点下载 FreeBSD 10.2-RELEASE：
 
-* <ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/10.2/>
+- <ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/10.2/>
 
-但在尝试此站点之前，请先检查你所在地区的镜像站点：
+不过在尝试该站点之前，请先访问以下地址检查你所在地区的镜像站点：
 
-* `ftp://ftp.<your_country_code>.FreeBSD.org/pub/FreeBSD`
+- `ftp://ftp.<your_country_code>.FreeBSD.org/pub/FreeBSD`
 
-任何额外的镜像站点将标记为 ftp2、ftp3 等。
+其他镜像站点的标签将是 ftp2、ftp3 等。
 
-关于 FreeBSD 镜像站点的更多信息，请参阅：
+关于 FreeBSD 镜像站点的更多信息，可在以下地址找到：
 
-* <https://docs.freebsd.org/en/books/handbook/mirrors/#ftp>
+- [http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](https://docs.freebsd.org/en/books/handbook/#mirrors-ftp)
 
-FreeBSD 10.2-RELEASE 虚拟机镜像可通过 ftp 从以下地址下载：
+FreeBSD 10.2-RELEASE 虚拟机镜像可通过 FTP 从以下地址下载：
 
-* <ftp://ftp.freebsd.org/pub/FreeBSD/releases/VM-IMAGES/10.2-RELEASE/>
+- <ftp://ftp.freebsd.org/pub/FreeBSD/releases/VM-IMAGES/10.2-RELEASE/>
 
 关于安装 FreeBSD 或将现有机器更新至 10.2-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/10.2R/installation/>
+- <https://www.FreeBSD.org/releases/10.2R/installation/>
 
 ## 支持
 
-FreeBSD 10.2-RELEASE 将支持至 2016 年 12 月 31 日。生命周期结束日期可在以下地址找到：
+FreeBSD 10.2-RELEASE 将支持至 2016 年 12 月 31 日。生命终止（End-of-Life）日期可在以下地址查到：
 
-* <https://www.FreeBSD.org/security/>
+- <https://www.FreeBSD.org/security/>
 
 ## 基于 FreeBSD 的其他项目
 
-有许多基于 FreeBSD 的“第三方”项目。这些项目涵盖从将 FreeBSD 重新打包为更适合新手的发行版，到在 Amazon 的 EC2 基础设施上提供 FreeBSD 等。关于这些第三方项目的更多信息，请参阅：
+有许多基于 FreeBSD 的“第三方”项目。这些项目从将 FreeBSD 重新打包为更“适合新手”的发行版，到使 FreeBSD 可在 Amazon EC2 基础设施上使用，范围广泛。关于这些第三方项目的更多信息，请参阅：
 
-* <https://wiki.FreeBSD.org/3rdPartyProjects>
+- <https://wiki.FreeBSD.org/3rdPartyProjects>
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或人力来支持 FreeBSD 10.2 的发布工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
+许多公司捐赠了设备、网络访问或人力，以支持 FreeBSD 10.2 的发布工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
 
 10.2-RELEASE 的发布工程团队包括：
 
-| 姓名 | 职责 |
+| 成员 | 角色 |
 | :--- | :--- |
 | Glen Barber <gjb@FreeBSD.org> | 发布工程负责人，10.2-RELEASE 发布工程师 |
 | Konstantin Belousov <kib@FreeBSD.org> | 发布工程 |
@@ -192,7 +195,7 @@ FreeBSD 10.2-RELEASE 将支持至 2016 年 12 月 31 日。生命周期结束日
 | Marius Strobl <marius@FreeBSD.org> | 发布工程 |
 | Robert Watson <rwatson@FreeBSD.org> | 发布工程，安全 |
 
-此外，FreeBSD 发布工程团队还要感谢 Colin Percival (cperciva@) 在自动化 Amazon EC2(TM) 镜像方面的工作，Steve Wills (swills@) 在 Google Compute Engine(TM) 支持方面的工作，以及 Brad Davis (brd@) 在 Vagrant(TM) 支持方面的工作。
+此外，FreeBSD 发布工程团队还要感谢 Colin Percival（cperciva@）在自动化 Amazon EC2 镜像方面的工作，Steve Wills（swills@）在 Google Compute Engine 支持方面的工作，以及 Brad Davis（brd@）在 Vagrant 支持方面的工作。
 
 ## 商标
 
@@ -200,7 +203,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
 ## ISO 镜像校验和
 
-### amd64 (x86_64)：
+### amd64 (x86_64):
 
 ```sh
 SHA256 (FreeBSD-10.2-RELEASE-amd64-bootonly.iso) = c19a48715b2bd42ac65af0db0509c3720d765e6badcebaa96c978897f6496409
@@ -248,7 +251,7 @@ MD5 (FreeBSD-10.2-RELEASE-amd64-uefi-mini-memstick.img) = bed62a3a102f4839ee9459
 MD5 (FreeBSD-10.2-RELEASE-amd64-uefi-mini-memstick.img.xz) = 71b766835ce8237016338fe7122c0a6b
 ```
 
-### i386 (x86)：
+### i386 (x86):
 
 ```sh
 SHA256 (FreeBSD-10.2-RELEASE-i386-bootonly.iso) = 3bf46411ad1fdef674f04c46e8e2c3468f464465505569f689cec147ad928326
@@ -276,7 +279,7 @@ MD5 (FreeBSD-10.2-RELEASE-i386-mini-memstick.img) = ba1ff362ade67a05cf3ad8542f6d
 MD5 (FreeBSD-10.2-RELEASE-i386-mini-memstick.img.xz) = 3cb2f40637d728a201bd924de6955b8d
 ```
 
-### ia64：
+### ia64:
 
 ```sh
 SHA256 (FreeBSD-10.2-RELEASE-ia64-bootonly.iso) = c0e3e3308fbe6678b01dae8746f03607b9e522b893c5ee6b8a36a073e90b773b
@@ -300,7 +303,7 @@ MD5 (FreeBSD-10.2-RELEASE-ia64-mini-memstick.img) = ee135ac3c2780f06fb59abaa6860
 MD5 (FreeBSD-10.2-RELEASE-ia64-mini-memstick.img.xz) = 32742f8330c3a06f939d5ab0cc10c7af
 ```
 
-### powerpc：
+### powerpc:
 
 ```sh
 SHA256 (FreeBSD-10.2-RELEASE-powerpc-bootonly.iso) = 5a8f5aa8e9acf2bd6e5097055b10225768410657e6a0d9e62d30506a6b9c6ac0
@@ -324,7 +327,7 @@ MD5 (FreeBSD-10.2-RELEASE-powerpc-mini-memstick.img) = 432d9644271d8042411497fec
 MD5 (FreeBSD-10.2-RELEASE-powerpc-mini-memstick.img.xz) = 1b271e77637e7d404e7c7a665971a8af
 ```
 
-### powerpc64：
+### powerpc64:
 
 ```sh
 SHA256 (FreeBSD-10.2-RELEASE-powerpc-powerpc64-bootonly.iso) = 84ab0db6df574c8998a6b69387685c98042c2003f63f2e43efce9018ceb645e9
@@ -348,7 +351,7 @@ MD5 (FreeBSD-10.2-RELEASE-powerpc-powerpc64-mini-memstick.img) = c5c1eb8c8ca8572
 MD5 (FreeBSD-10.2-RELEASE-powerpc-powerpc64-mini-memstick.img.xz) = feec6e49aca25637b0569a0912f5a829
 ```
 
-### sparc64：
+### sparc64:
 
 ```sh
 SHA256 (FreeBSD-10.2-RELEASE-sparc64-bootonly.iso) = 84aa1f5c3252d874e34d53010ac861088768540874c9e318f664136799a914ff
@@ -426,7 +429,7 @@ MD5 (FreeBSD-10.2-RELEASE-arm-armv6-WANDBOARD.img.xz) = 53b747a391d8013a1a2268ce
 
 ## 虚拟机磁盘镜像校验和
 
-### amd64 (x86_64)：
+### amd64 (x86_64):
 
 ```sh
 SHA256 (FreeBSD-10.2-RELEASE-amd64.qcow2.xz) = 0da7228252b25ec730acd151a474beab63bc57655207676e1230a20f8d4c2b73
@@ -442,7 +445,7 @@ MD5 (FreeBSD-10.2-RELEASE-amd64.vhd.xz) = 2ea00115c0643e4ae2f8f96d72f68bd9
 MD5 (FreeBSD-10.2-RELEASE-amd64.vmdk.xz) = 4770956d7862205eccbafd2fb8c65a3d
 ```
 
-### i386 (x86)：
+### i386 (x86):
 
 ```sh
 SHA256 (FreeBSD-10.2-RELEASE-i386.qcow2.xz) = 63b17116760a5eba5a5eac75b32bafb661de6edb2389375c1a2edbb599276458
@@ -458,4 +461,4 @@ MD5 (FreeBSD-10.2-RELEASE-i386.vhd.xz) = 125ee0d9e4dba911f65ce6ddf3fd2c94
 MD5 (FreeBSD-10.2-RELEASE-i386.vmdk.xz) = fe02654a080efd51ec55972fe790317f
 ```
 
-喜爱 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本！
+喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本版本及未来版本的发布！

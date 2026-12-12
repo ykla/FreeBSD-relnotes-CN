@@ -2,74 +2,74 @@
 
 日期：2018 年 12 月 11 日
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 12.0-RELEASE 现已发布。这是 stable/12 分支的首个版本。
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 12.0-RELEASE 现已发布。这是 stable/12 分支的首个发行版本。
 
-部分亮点如下：
+部分亮点：
 
-* OpenSSL 更新至版本 1.1.1a (LTS)。
-* Unbound 更新至版本 1.8.1，并默认启用 DANE-TA。
-* OpenSSH 更新至版本 7.8p1。
-* 为 [sshd(8)](https://man.freebsd.org/cgi/man.cgi?query=sshd&sektion=8&format=html) 添加了额外的 [capsicum(4)](https://man.freebsd.org/cgi/man.cgi?query=capsicum&sektion=4&format=html) 支持。
-* Clang、LLVM、LLD、LLDB、compiler-rt 和 libc++ 更新至版本 6.0.1。
-* [vt(4)](https://man.freebsd.org/cgi/man.cgi?query=vt&sektion=4&format=html) Terminus BSD 控制台字体更新至版本 4.46。
-* [bsdinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=bsdinstall&sektion=8&format=html) 工具现在支持 UEFI+GELI 作为安装选项。
-* `VIMAGE` 内核配置选项默认启用。
-* 选项 `NUMA` 默认启用，适用于 amd64 **GENERIC** 和 **MINIMAL** 内核配置。
-* 新增 [netdump(4)](https://man.freebsd.org/cgi/man.cgi?query=netdump&sektion=4&format=html) 驱动，通过它可以在系统崩溃后将内核崩溃转储传输到远程主机。
-* [vt(4)](https://man.freebsd.org/cgi/man.cgi?query=vt&sektion=4&format=html) 驱动性能得到改进，文本绘制速度提高了 2 到 6 倍。
-* 对当前一代硬件的图形支持进行了多项改进。
-* 默认启用了 armv6 和 armv7 上的 [capsicum(4)](https://man.freebsd.org/cgi/man.cgi?query=capsicum&sektion=4&format=html) 支持。
-* UFS/FFS 文件系统更新，合并了 `TRIM`/`BIO_DELETE` 命令，由于同时发送的 `TRIM` 消息减少，从而减少了读写请求。
-* NFS 版本 4.1 服务器更新，包含 pNFS 服务器支持。
-* [pf(4)](https://man.freebsd.org/cgi/man.cgi?query=pf&sektion=4&format=html) 包过滤器现在可以在使用 [vnet(9)](https://man.freebsd.org/cgi/man.cgi?query=vnet&sektion=9&format=html) 的 [jail(8)](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8&format=html) 中使用。
-* [bhyve(8)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=8&format=html) 工具更新，增加了 NVMe 设备仿真。
-* [bhyve(8)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=8&format=html) 工具现在可以在 [jail(8)](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8&format=html) 中运行。
-* 多项 Lua [loader(8)](https://man.freebsd.org/cgi/man.cgi?query=loader&sektion=8&format=html) 改进。
-* KDE 更新至版本 5.12.5。
-* 以及更多……
+- OpenSSL 已更新至 1.1.1a 版本（LTS）。
+- Unbound 已更新至 1.8.1 版本，并默认启用 DANE-TA。
+- OpenSSH 已更新至 7.8p1 版本。
+- **sshd(8)** 新增了更多 **capsicum(4)** 支持。
+- Clang、LLVM、LLD、LLDB、compiler-rt 和 libc++ 已更新至 6.0.1 版本。
+- **vt(4)** Terminus BSD 控制台字体已更新至 4.46 版本。
+- **bsdinstall(8)** 工具现支持 UEFI+GELI 作为安装选项。
+- `VIMAGE` 内核配置选项现已默认启用。
+- amd64 `GENERIC` 和 `MINIMAL` 内核配置中已默认启用 `NUMA` 选项。
+- 新增 **netdump(4)** 驱动，提供一种在系统 panic 后将内核崩溃转储传输到远程主机的机制。
+- **vt(4)** 驱动已更新，性能得到改进，绘制文本的速度提高到原来的 2 至 6 倍。
+- 当前一代硬件的图形支持有多项改进。
+- armv6 和 armv7 上已默认启用 **capsicum(4)** 支持。
+- UFS/FFS 文件系统已更新，合并 TRIM/BIO_DELETE 命令，由于同时发送的 TRIM 消息减少，读写请求也随之减少。
+- NFS 4.1 版服务器已更新，加入 pNFS 服务器支持。
+- **pf(4)** 数据包过滤器现可在使用 **vnet(9)** 的 **jail(8)** 内使用。
+- **bhyve(8)** 工具已更新，新增 NVMe 设备模拟。
+- **bhyve(8)** 工具现可在 **jail(8)** 内运行。
+- Lua **loader(8)** 有多项改进。
+- KDE 已更新至 5.12.5 版本。
+- 还有更多……
 
-完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
+完整的新功能与已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/12.0R/relnotes/>
-* <https://www.FreeBSD.org/releases/12.0R/errata/>
+- <https://www.FreeBSD.org/releases/12.0R/relnotes/>
+- <https://www.FreeBSD.org/releases/12.0R/errata/>
 
-关于 FreeBSD 发布工程活动的更多信息，请参阅：
+有关 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- <https://www.FreeBSD.org/releng/>
 
 ## 获取途径
 
 FreeBSD 12.0-RELEASE 现已支持 amd64、i386、powerpc、powerpc64、powerpcspe、sparc64、armv6、armv7 和 aarch64 架构。
 
-FreeBSD 12.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明下载。
+FreeBSD 12.0-RELEASE 可从可启动 ISO 镜像安装，也可通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明下载。
 
-本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 校验和。
+本消息底部包含发行版 ISO、U 盘和 SD 卡镜像的 SHA512 和 SHA256 哈希值。
 
 发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/12.0R/signatures/>
+- <https://www.FreeBSD.org/releases/12.0R/signatures/>
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/12.0R/announce.asc>
+- <https://www.FreeBSD.org/releases/12.0R/announce.asc>
 
 发行版所提供镜像的用途如下：
 
 **dvd1**
 
-包含安装 FreeBSD 基本系统、文档和少量预构建软件包（旨在启动图形工作站）所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
+包含安装 FreeBSD 基本操作系统、文档所需的全部内容，以及一小组旨在让图形工作站启动并运行的预构建软件包。还支持启动到基于“livefs”的救援模式。如果你能刻录并使用 DVD 尺寸的介质，这应是你所需的全部。
 
 **disc1**
 
-包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+包含 FreeBSD 基本操作系统。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 **bootonly**
 
-支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，需要执行基于网络的安装（例如从 FTP 服务器）。
+支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行集。从 CD 启动后，需要执行基于网络的安装（例如从 FTP 服务器）。
 
 **memstick**
 
-可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -81,7 +81,7 @@ FreeBSD 12.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **mini-memstick**
 
-可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行集，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -93,11 +93,11 @@ FreeBSD 12.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **FreeBSD/arm SD 卡镜像**
 
-可写入 SD 卡并用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
+可写入 SD 卡，用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡。
 
-为方便没有控制台访问权限的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设置为 `root`，强烈建议在获得系统访问权限后更改这两个用户的密码。
+为方便无控制台访问系统的用户，默认提供用户 `freebsd`（密码为 `freebsd`），供 **ssh(1)** 访问。此外，`root` 用户密码设为 `root`，强烈建议在获得系统访问权限后立即更改这两个用户的密码。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，请使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，将 *KERNEL* 替换为系统对应的内核配置名称。
+要将 FreeBSD/arm 镜像写入 SD 卡，请使用 **dd(1)** 工具，将 *KERNEL* 替换为系统对应的内核配置名。
 
 ```sh
 # dd if=FreeBSD-12.0-RELEASE-arm-armv6-KERNEL.img of=/dev/da0 bs=1m conv=sync
@@ -105,99 +105,100 @@ FreeBSD 12.0-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 务必确保目标（`of=`）正确。
 
-FreeBSD 12.0-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD 介质。提供 FreeBSD 12.0 相关产品的供应商之一是：
+FreeBSD 12.0-RELEASE 还可从多家供应商购买 CD-ROM 或 DVD。其中将提供基于 FreeBSD 12.0 产品的一家供应商是：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. <https://www.freebsdmall.com>
 
-预安装的虚拟机镜像也可用于 amd64（x86_64）、i386（x86_32）和 AArch64（arm64）架构，提供 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
+amd64（x86_64）、i386（x86_32）和 AArch64（arm64）架构还提供预安装的虚拟机镜像，包括 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及 raw（未格式化）镜像。
 
-FreeBSD 12.0-RELEASE amd64 还可在以下云托管平台上使用：
+FreeBSD 12.0-RELEASE amd64 还可在以下云托管平台上获取：
 
-* Amazon EC2(TM)：
-AMI 在以下区域可用：
+- Amazon EC2(TM)：
 
-```sh
-ap-south-1 region: ami-024f703d85c3b1012
-eu-west-3 region: ami-04243f83cbdff155e
-eu-west-2 region: ami-019ecda9be40c3dc1
-eu-west-1 region: ami-01fe4421da59ecb30
-ap-northeast-2 region: ami-00714e1048e4f0d07
-ap-northeast-1 region: ami-07b604cf5a1d2d2e8
-sa-east-1 region: ami-05dd76ac6637fb42d
-ca-central-1 region: ami-03bb92c67ff9aaf90
-ap-southeast-1 region: ami-09f5032f4642114c0
-ap-southeast-2 region: ami-0e0c8be22c4801d9b
-eu-central-1 region: ami-01b35a0a834759fc1
-us-east-1 region: ami-03b0f822e17669866
-us-east-2 region: ami-0842e35b91bf08aa5
-us-west-1 region: ami-0519471b49bca30b3
-us-west-2 region: ami-04331586c79df8e01
-```
+  AMI 可在以下区域获取：
 
-AMI 也可在 Amazon Marketplace 中获取：
-<https://aws.amazon.com/marketplace/pp/B07L6QV354/>
+  ```sh
+  ap-south-1 region: ami-024f703d85c3b1012
+  eu-west-3 region: ami-04243f83cbdff155e
+  eu-west-2 region: ami-019ecda9be40c3dc1
+  eu-west-1 region: ami-01fe4421da59ecb30
+  ap-northeast-2 region: ami-00714e1048e4f0d07
+  ap-northeast-1 region: ami-07b604cf5a1d2d2e8
+  sa-east-1 region: ami-05dd76ac6637fb42d
+  ca-central-1 region: ami-03bb92c67ff9aaf90
+  ap-southeast-1 region: ami-09f5032f4642114c0
+  ap-southeast-2 region: ami-0e0c8be22c4801d9b
+  eu-central-1 region: ami-01b35a0a834759fc1
+  us-east-1 region: ami-03b0f822e17669866
+  us-east-2 region: ami-0842e35b91bf08aa5
+  us-west-1 region: ami-0519471b49bca30b3
+  us-west-2 region: ami-04331586c79df8e01
+  ```
 
-* Google Compute Engine(TM)：
-可使用 `gcloud` 工具部署实例：
+  AMI 也可在 Amazon Marketplace 获取：<https://aws.amazon.com/marketplace/pp/B07L6QV354/>
 
-```sh
-% gcloud compute instances create INSTANCE \
-  --image freebsd-12-0-release-amd64 \
-  --image-project=freebsd-org-cloud-dev
-% gcloud compute ssh INSTANCE
-```
+- Google Compute Engine(TM)：
 
-将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
+  可使用 `gcloud` 工具部署实例：
 
-FreeBSD 12.0-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中提供，待其完成第三方特定验证后，访问：
-<https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free>
+  ```sh
+  % gcloud compute instances create INSTANCE \
+    --image freebsd-12-0-release-amd64 \
+    --image-project=freebsd-org-cloud-dev
+  % gcloud compute ssh INSTANCE
+  ```
 
-* Hashicorp/Atlas Vagrant(TM)：
-可使用 `vagrant` 工具部署实例：
+  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-```sh
-% vagrant init freebsd/FreeBSD-12.0-RELEASE
-% vagrant up
-```
+  FreeBSD 12.0-RELEASE 在完成第三方特定验证后，也将可在 Google Compute Engine(TM) Marketplace 获取：<https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free>
+
+- Hashicorp/Atlas Vagrant(TM)：
+
+  可使用 `vagrant` 工具部署实例：
+
+  ```sh
+  % vagrant init freebsd/FreeBSD-12.0-RELEASE
+  % vagrant up
+  ```
 
 ## 下载
 
 FreeBSD 12.0-RELEASE 可从以下站点通过 https 下载：
 
-* <https://download.freebsd.org/ftp/releases/ISO-IMAGES/12.0/>
+- <https://download.freebsd.org/ftp/releases/ISO-IMAGES/12.0/>
 
 FreeBSD 12.0-RELEASE 虚拟机镜像可从以下地址下载：
 
-* <https://download.freebsd.org/ftp/releases/VM-IMAGES/12.0-RELEASE/>
+- <https://download.freebsd.org/ftp/releases/VM-IMAGES/12.0-RELEASE/>
 
-关于安装 FreeBSD 或将现有机器更新至 12.0-RELEASE 的说明，请参阅：
+有关安装 FreeBSD 或将现有机器更新到 12.0-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/12.0R/installation/>
+- <https://www.FreeBSD.org/releases/12.0R/installation/>
 
 ## 支持
 
-根据围绕 FreeBSD 支持模型审查的讨论，FreeBSD 12 发行系列将至少支持至 2020 年 6 月 30 日。更多信息请参阅关于支持模型即将进行的讨论的 [官方公告](https://lists.freebsd.org/pipermail/freebsd-announce/2018-November/001854.html)。
+围绕 FreeBSD 支持模式的审查讨论之后，FreeBSD 12 发行系列将至少受支持至 2020 年 6 月 30 日。更多信息请参阅关于即将讨论支持模式的[官方公告](https://lists.freebsd.org/pipermail/freebsd-announce/2018-November/001854.html)。
 
-* <https://www.FreeBSD.org/security/>
+- <https://www.FreeBSD.org/security/>
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或工时来支持 FreeBSD 12.0 的发布工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems、CyberOne Data 和 National Chiao Tung University。
+许多公司捐赠了设备、网络访问或工时，以支持 FreeBSD 12.0 的发布工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems、CyberOne Data 和国立交通大学。
 
 12.0-RELEASE 的发布工程团队包括：
 
 | 成员 | 角色 |
 | :--- | :--- |
-| Glen Barber <gjb@FreeBSD.org> | 发布工程负责人，12.0-RELEASE 发布工程师 |
+| Glen Barber <gjb@FreeBSD.org> | 发布工程负责人、12.0-RELEASE 发布工程师 |
 | Konstantin Belousov <kib@FreeBSD.org> | 发布工程 |
 | Antoine Brodin <antoine@FreeBSD.org> | 软件包构建 |
-| Bryan Drewery <bdrewery@FreeBSD.org> | 发布工程，软件包构建 |
-| Marc Fonvieille <blackend@FreeBSD.org> | 发布工程，文档 |
+| Bryan Drewery <bdrewery@FreeBSD.org> | 发布工程、软件包构建 |
+| Marc Fonvieille <blackend@FreeBSD.org> | 发布工程、文档 |
 | Rodney Grimes <rgrimes@FreeBSD.org> | 发布工程 |
 | Xin Li <delphij@FreeBSD.org> | 发布工程 |
-| Remko Lodder <remko@FreeBSD.org> | 安全官副手，安全团队联络人 |
+| Remko Lodder <remko@FreeBSD.org> | 安全官副手、安全团队联络 |
 | Ed Maste <emaste@FreeBSD.org> | 安全官副手 |
-| Hiroki Sato <hrs@FreeBSD.org> | 发布工程，文档 |
+| Hiroki Sato <hrs@FreeBSD.org> | 发布工程、文档 |
 | Gleb Smirnoff <glebius@FreeBSD.org> | 发布工程 |
 | Marius Strobl <marius@FreeBSD.org> | 发布工程副负责人 |
 | Gordon Tetlow <gordon@FreeBSD.org> | 安全官 |
@@ -564,4 +565,4 @@ SHA256 (FreeBSD-12.0-RELEASE-arm64-aarch64.vhd.xz) = f6296b4b0bda1ab5a459803156f
 SHA256 (FreeBSD-12.0-RELEASE-arm64-aarch64.vmdk.xz) = c1355435c3a9304ee4895ba82716cfc6b758d00919652d478e25aeb5a1105e1e
 ```
 
-热爱 FreeBSD？请向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 以支持此版本及未来版本！
+喜爱 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本！

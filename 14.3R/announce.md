@@ -6,51 +6,51 @@ FreeBSD 发布工程团队很高兴地宣布 FreeBSD 14.3-RELEASE 现已发布�
 
 部分亮点：
 
-* iwlwifi 驱动现支持许多笔记本电脑中现代芯片组的 802.11ac。
+- iwlwifi 驱动现支持许多笔记本电脑中现代芯片组的 802.11ac。
 
-* OCI 容器镜像现已在 Docker 和 GitHub 仓库中发布。
+- OCI 容器镜像现已在 Docker 和 GitHub 仓库中发布。
 
-* LLVM 及相关工具升级到 19.1.7 版本。
+- LLVM 及相关工具已升级至 19.1.7 版本。
 
-* OpenSSH 升级到 9.9p2 版本。
+- OpenSSH 已升级至 9.9p2 版本。
 
-* xz 升级到 5.8.1 版本。
+- xz 已升级至 5.8.1 版本。
 
-* expat 升级到 2.7.1 版本。
+- expat 已升级至 2.7.1。
 
 完整的新功能、支持的硬件和已知问题列表，请参阅在线发行说明、硬件兼容性说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/14.3R/relnotes/>
-* <https://www.FreeBSD.org/releases/14.3R/hardware/>
-* <https://www.FreeBSD.org/releases/14.3R/errata/>
+- [https://www.FreeBSD.org/releases/14.3R/relnotes/](https://www.FreeBSD.org/releases/14.3R/relnotes/)
+- [https://www.FreeBSD.org/releases/14.3R/hardware/](https://www.FreeBSD.org/releases/14.3R/hardware/)
+- [https://www.FreeBSD.org/releases/14.3R/errata/](https://www.FreeBSD.org/releases/14.3R/errata/)
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- [https://www.FreeBSD.org/releng/](https://www.FreeBSD.org/releng/)
 
 ## 获取途径
 
 FreeBSD 14.3-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、powerpc64 和 riscv64 架构。
 
-FreeBSD 14.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明下载。
+FreeBSD 14.3-RELEASE 可从可启动 ISO 镜像安装，也可通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明下载。
 
 本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 校验和。
 
 发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/14.3R/signatures/>
+- [https://www.FreeBSD.org/releases/14.3R/signatures/](https://www.FreeBSD.org/releases/14.3R/signatures/)
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/14.3R/announce.asc>
+- [https://www.FreeBSD.org/releases/14.3R/announce.asc](https://www.FreeBSD.org/releases/14.3R/announce.asc)
 
 发行版所提供镜像的用途如下：
 
 **dvd1**
 
-包含安装 FreeBSD 基本系统、文档、调试发行版和少量预构建软件包（旨在启动图形工作站）所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
+包含安装 FreeBSD 基本系统、文档、调试发行版以及少量旨在让图形工作站运行起来的预构建软件包所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 大小的介质，这应是你所需的全部。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
+此外，还可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
 
 作为使用 dvd1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -63,9 +63,9 @@ FreeBSD 14.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **disc1**
 
-包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
+此外，还可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 disc1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -80,7 +80,7 @@ FreeBSD 14.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+此外，还可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 bootonly 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -93,7 +93,7 @@ FreeBSD 14.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **memstick**
 
-可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -106,7 +106,7 @@ FreeBSD 14.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **mini-memstick**
 
-可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
 作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
@@ -119,11 +119,11 @@ FreeBSD 14.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **FreeBSD/arm SD 卡镜像**
 
-可写入 SD 卡用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 5 GB 的 SD 卡。
+可写入 SD 卡并用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 5 GB 的 SD 卡。
 
-为方便无控制台访问系统的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设为 `root`；强烈建议获得系统访问权限后立即更改这两位用户的密码。
+为方便无法通过控制台访问系统的用户，默认提供用户名为 `freebsd`、密码为 `freebsd` 的用户，用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设为 `root`；强烈建议在获得系统访问权限后更改这两个用户的密码。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，将 *KERNEL* 替换为系统对应的内核配置名。
+要将 FreeBSD/arm 镜像写入 SD 卡，请使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，并将 *KERNEL* 替换为系统的内核配置名。
 
 ```sh
 # dd if=FreeBSD-14.3-RELEASE-arm64-aarch64-RPI.img \
@@ -132,15 +132,15 @@ FreeBSD 14.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 务必确保目标（`of=`）正确。
 
-FreeBSD 14.3-RELEASE 还可从多家供应商购买 DVD 介质。以下供应商将提供基于 FreeBSD 14.3 的产品：
+FreeBSD 14.3-RELEASE 还可从多家供应商购买 DVD。以下供应商将提供基于 FreeBSD 14.3 的产品：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. [https://www.freebsdmall.com](https://www.freebsdmall.com)
 
 amd64（x86_64）、i386（x86_32）、AArch64（arm64）和 RISCV（riscv64）架构还提供预安装的虚拟机镜像，格式包括 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及 raw（未格式化）镜像。
 
 FreeBSD 14.3-RELEASE 还可在以下云托管平台上获取：
 
-* FreeBSD Amazon EC2(TM):
+- FreeBSD Amazon EC2(TM)：
 
   FreeBSD/amd64 EC2 AMI ID 可在各区域的 Systems Manager Parameter Store 中使用以下键检索：
 
@@ -155,7 +155,7 @@ FreeBSD 14.3-RELEASE 还可在以下云托管平台上获取：
           /aws/service/freebsd/amd64/small/zfs/14.3/RELEASE
   ```
 
-  AMI 还可在 AWS Marketplace 获取：
+  AMI 也可在 AWS Marketplace 获取：
 
   ```sh
           https://aws.amazon.com/marketplace/pp/prodview-sxzreyutwngxy (UFS)
@@ -175,14 +175,14 @@ FreeBSD 14.3-RELEASE 还可在以下云托管平台上获取：
           /aws/service/freebsd/arm64/small/zfs/14.3/RELEASE
   ```
 
-  AMI 还可在 AWS Marketplace 获取：
+  AMI 也可在 AWS Marketplace 获取：
 
   ```sh
           https://aws.amazon.com/marketplace/pp/prodview-axdyrrhr6pboq (UFS)
           https://aws.amazon.com/marketplace/pp/prodview-7xtubzy4v4oo4 (ZFS)
   ```
 
-* Google Compute Engine(TM):
+- Google Compute Engine(TM)：
 
   可使用 `gcloud` 工具部署实例：
 
@@ -193,48 +193,46 @@ FreeBSD 14.3-RELEASE 还可在以下云托管平台上获取：
         % gcloud compute ssh INSTANCE
   ```
 
-  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
+  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。FreeBSD 镜像还可在 Google Compute Engine(TM) Marketplace 获取：[https://console.cloud.google.com/marketplace/browse?filter=category:os&filter=price:free&q=freebsd](https://console.cloud.google.com/marketplace/browse?filter=category:os&filter=price:free&q=freebsd)
 
-  FreeBSD 镜像还可在 Google Compute Engine(TM) Marketplace 获取：<https://console.cloud.google.com/marketplace/browse?filter=category:os&filter=price:free&q=freebsd>
+- Oracle Cloud Infrastructure：
 
-* Oracle Cloud Infrastructure:
+  FreeBSD 镜像可在 Oracle Cloud Infrastructure Marketplace 获取，支持 amd64 和 aarch64 架构，包括 UFS 和 ZFS 文件系统：[https://cloudmarketplace.oracle.com/marketplace/app/freebsd-release](https://cloudmarketplace.oracle.com/marketplace/app/freebsd-release)
 
-  FreeBSD 镜像可在 Oracle Cloud Infrastructure Marketplace 获取，支持 amd64 和 aarch64 架构，包括 UFS 和 ZFS 文件系统：<https://cloudmarketplace.oracle.com/marketplace/app/freebsd-release>
+- Microsoft Azure(TM)：
 
-* Microsoft Azure(TM):
-
-  FreeBSD 镜像预计将在 Azure Marketplace 提供：<https://azuremarketplace.microsoft.com/marketplace/apps/thefreebsdfoundation.freebsd-14_3>
+  FreeBSD 镜像预计将在 Azure Marketplace 提供：[https://azuremarketplace.microsoft.com/marketplace/apps/thefreebsdfoundation.freebsd-14_3](https://azuremarketplace.microsoft.com/marketplace/apps/thefreebsdfoundation.freebsd-14_3)
 
 ## 下载
 
 FreeBSD 14.3-RELEASE 可从以下站点通过 https 下载：
 
-* <https://download.freebsd.org/releases/ISO-IMAGES/14.3/>
+- [https://download.freebsd.org/releases/ISO-IMAGES/14.3/](https://download.freebsd.org/releases/ISO-IMAGES/14.3/)
 
 FreeBSD 14.3-RELEASE 虚拟机镜像可从以下地址下载：
 
-* <https://download.freebsd.org/releases/VM-IMAGES/14.3-RELEASE/>
+- [https://download.freebsd.org/releases/VM-IMAGES/14.3-RELEASE/](https://download.freebsd.org/releases/VM-IMAGES/14.3-RELEASE/)
 
 FreeBSD 14.3-RELEASE BASIC-CI 镜像可从以下地址下载：
 
-* <https://download.freebsd.org/releases/CI-IMAGES/14.3-RELEASE/>
+- [https://download.freebsd.org/releases/CI-IMAGES/14.3-RELEASE/](https://download.freebsd.org/releases/CI-IMAGES/14.3-RELEASE/)
 
 FreeBSD 14.3-RELEASE OCI 容器镜像可从以下地址下载：
 
-* <https://download.freebsd.org/releases/OCI-IMAGES/14.3-RELEASE/>
+- [https://download.freebsd.org/releases/OCI-IMAGES/14.3-RELEASE/](https://download.freebsd.org/releases/OCI-IMAGES/14.3-RELEASE/)
 
 也可在 Docker 和 GitHub 容器仓库中获取。
 
 关于安装 FreeBSD 或将现有机器更新到 14.3-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/14.3R/installation/>
+- [https://www.FreeBSD.org/releases/14.3R/installation/](https://www.FreeBSD.org/releases/14.3R/installation/)
 
 ## 支持
 
-本版本 FreeBSD 14.3-RELEASE 将受支持至 2026 年 6 月 30 日。上一版本 FreeBSD 14.2-RELEASE 将于 2025 年 9 月 30 日到达生命周期终点。FreeBSD 14 发布系列将受支持至 2028 年 11 月 30 日。更多支持信息可在以下地址找到：
+本点版本 FreeBSD 14.3-RELEASE 将受支持至 2026 年 6 月 30 日。上一个点版本 FreeBSD 14.2-RELEASE 将于 2025 年 9 月 30 日到达生命周期终点。FreeBSD 14 发行系列将受支持至 2028 年 11 月 30 日。更多支持信息可在以下地址找到：
 
-* <https://www.FreeBSD.org/platforms/>
-* <https://www.FreeBSD.org/security/>
+- [https://www.FreeBSD.org/platforms/](https://www.FreeBSD.org/platforms/)
+- [https://www.FreeBSD.org/security/](https://www.FreeBSD.org/security/)
 
 ## 致谢
 
@@ -296,7 +294,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-amd64-memstick.img.xz) = 95e17aa7da2aeb517917a3c554664e6aa43692d88c503e54fca6fad394a41c89
   SHA256 (FreeBSD-14.3-RELEASE-amd64-mini-memstick.img) = 7eca1d08879168f6d53a767a99a2f1d0a9707d8291903dd7c1c0f79981e88b35
   SHA256 (FreeBSD-14.3-RELEASE-amd64-mini-memstick.img.xz) = aaaef5ea921514d249d85e9917a91148e1f6f99132c12f56a4c3db7243e3ec50
-
 ```
 
 ### i386 (x86):
@@ -323,7 +320,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-i386-memstick.img.xz) = 49bcc9e112e44e7f2a689c46a645117bf6227842b6f38e3bc1a41bf14df60dd5
   SHA256 (FreeBSD-14.3-RELEASE-i386-mini-memstick.img) = f3f206a3e304164fda0543972ad667ac6c7a9624781f57c8b8fab18879905b16
   SHA256 (FreeBSD-14.3-RELEASE-i386-mini-memstick.img.xz) = ddba9bb837705f7d1371f8d1aa98ad7e8ec35eee9865a7a4dc75830b50732434
-
 ```
 
 ### aarch64 GENERIC:
@@ -350,7 +346,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-memstick.img.xz) = 05103de0ff26a2fe68a8b91aa42e6b0c4b876930d51d34870ab7ca5ef79e33d7
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-mini-memstick.img) = 49e204f0e04035cc8ffd2639aed7f6add3fbe2ac1f0cc3834eabfcc7d28fc24d
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-mini-memstick.img.xz) = c5f251e9a6abb26fff2e323c0c97b5eaa35881459fb1fab378eee777d61bd7e0
-
 ```
 
 ### aarch64 RPI (3/4):
@@ -359,7 +354,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-14.3-RELEASE-arm64-aarch64-RPI.img.xz) = 4d3f4ad6a23458492f246dc5a659dd70b6eb9054a8f9a7128fdce21ce94d771fa1e83cf8eb53d14d88120f2968c82a5f22fc7d99fc984569b3cc987b1bb7fdaf
 
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-RPI.img.xz) = d9850012811a5fdf07e2585f1ba13f38c920e6fa5d6e992b688f4913912e021b
-
 ```
 
 ### aarch64 PINE64:
@@ -368,7 +362,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-14.3-RELEASE-arm64-aarch64-PINE64.img.xz) = 009d8c6c8f9ba624e27ce5b50580c5da7343a8c33cf3e249843a5ffa6df3be57344458eef25e7003c413018f67f308a2b8b7954c987054ba073e3dd5c3f605aa
 
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-PINE64.img.xz) = 952dcd27bf4a184c9b7c16f2e7b92f4e095b366b4c77889ddb42e723985b91d0
-
 ```
 
 ### aarch64 PINE64-LTS:
@@ -377,7 +370,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-14.3-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = 46332b4efe9983d25187be2bf09d1b37bb09b4aca9435ce77677745fdb860882135ed749d87fceee5d9ab1b716c4a84ba5b5ac21ff5a46a1ffa53ec20bd58e7b
 
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = 924dc346150efb9a87bc9dc49fabfe31e75c9ee7fc2baa4e5958dcce55020925
-
 ```
 
 ### aarch64 PINEBOOK:
@@ -386,7 +378,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-14.3-RELEASE-arm64-aarch64-PINEBOOK.img.xz) = 06fee97178369dad4cc998ccb596f16c35e90693fad5f0a6b61dcfffbe25595aa056f85221457fcb97e3e2d1eccc19c5814bfb697829fd5f400b80e1cea0d177
 
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-PINEBOOK.img.xz) = 08bb62019e0cbba64b4651b1896aa4f277d915a9f95a2c5bd2a3e85f35795a7b
-
 ```
 
 ### aarch64 ROCK64:
@@ -395,7 +386,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-14.3-RELEASE-arm64-aarch64-ROCK64.img.xz) = 13ba93e7444c24428eea906f50d7ae55b4f55b19a6bd4c706de6c7f4a33a0a0e4037901d78f28bcfc14e9ffb2a9c8b49f86303b20568aa5996a04890c8250c0a
 
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-ROCK64.img.xz) = 21949f5beebf855d83cefa29a477ebef417a92c807b4a2120f6c64257fe81b40
-
 ```
 
 ### aarch64 ROCKPRO64:
@@ -404,7 +394,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-14.3-RELEASE-arm64-aarch64-ROCKPRO64.img.xz) = 1628a55a26f5a8caa41b63208fe657aa9d35f9b3d2f2438c8b96f0266645b92cff2af8707a3d36268c7207ea0bdfcab37b8e21bb339deb82892a4a3d7bb5e38d
 
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-ROCKPRO64.img.xz) = 73639c026d9688da24cc0770eb1e860f3a6e9f5ed4a2dfced25c101d4a43515e
-
 ```
 
 ### armv7 GENERICSD:
@@ -413,7 +402,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-14.3-RELEASE-arm-armv7-GENERICSD.img.xz) = 2093deba104a4832398af330c86842df8e843b834d320e19f64577a6ba8a0230a6f0142f936e8c49fa91143bacca6f1e44454bb229a27fd5a956e602a3097a5e
 
   SHA256 (FreeBSD-14.3-RELEASE-arm-armv7-GENERICSD.img.xz) = b3627a92f8f8cc4b4eb0caaafe809fe0a2139a41cbaa8bee2a3c451ad81c4048
-
 ```
 
 ### powerpc64:
@@ -428,7 +416,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpc64-bootonly.iso.xz) = 5e9bc3d5b165099914af9e77fd324bd79a9ae4be8c6685833dc1e04ddeb61a21
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpc64-disc1.iso) = bd2396d286dd365e8f71e0d813197007d841f6cc79e48ec32734f97f68efc6a0
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpc64-disc1.iso.xz) = f3f944fd97616da81e30e786c286949a2129fd8f60c7c1d997bc49599ee2c7ad
-
 ```
 
 ### powerpc64le:
@@ -443,7 +430,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpc64le-bootonly.iso.xz) = 1702c904d18bb5bc7b21e58d39ebb9a46ca3a360f39505b8843c3e814dcd3acc
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpc64le-disc1.iso) = e386b9a13e88242766b1df54c8df029bd10214200218f39543bba8fd9264dfc7
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpc64le-disc1.iso.xz) = 69572c95159c709652a7a4a0d1f6d03e751e711392ebafaaef18740e9e28e045
-
 ```
 
 ### powerpc:
@@ -458,7 +444,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-bootonly.iso.xz) = 168be4617a0938ca7dd29181c75c90b9109d8e7ba90bf988a8bc1b17f34ab9c6
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-disc1.iso) = 9e923b834ddf03099624963f20c0780dbf6f80362688d1002e42bbcccb206cda
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-disc1.iso.xz) = ebad91511650825e7ea6fc9d7e47d4e8d7d66aa3c8be6fd2aafd91548a1f0c9f
-
 ```
 
 ### powerpcspe:
@@ -473,7 +458,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpcspe-bootonly.iso.xz) = 8d638ab75cefdfc73587a91086bf17c46431fb410a53fecbe5cfd37796720b7b
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpcspe-disc1.iso) = d3df6a17435f088ba82c29e15ef69038879ac8878000fe6dc0087391a3dfd366
   SHA256 (FreeBSD-14.3-RELEASE-powerpc-powerpcspe-disc1.iso.xz) = 8f4d68e191a6c007211862a11bab444c16a66acc6c59363844a842cfb9f6af27
-
 ```
 
 ### riscv64 GENERIC
@@ -496,7 +480,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64-memstick.img.xz) = e76c97fb0f9583074e18a1eaf9a32a5312d13b3b18745a720611a666eb210e0c
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64-mini-memstick.img) = 075a52b1eb03299decbf51fe78392c1c13b3046759aa2980fa09d34628505d85
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64-mini-memstick.img.xz) = baa01efd9ebf7cd9d98844b9487622ac4e198204f95804d37459705e9e5e4d18
-
 ```
 
 ### riscv64 GENERICSD:
@@ -505,7 +488,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-14.3-RELEASE-riscv-riscv64-GENERICSD.img.xz) = 6c12afd41a5282094ce707dab3d8b7f923d16a19ce1c01c6f707ec68cd4406b8304ea84d03a647ea0de0659f2705620c7496fcf2fc12ffc4ebecb75b03312b1f
 
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64-GENERICSD.img.xz) = 619c29c6c296e3a8cbcaa36eea79d3edb69ed531b12bab7eeef1cc7b7d8eb073
-
 ```
 
 ## 虚拟机磁盘镜像校验和
@@ -546,7 +528,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-amd64.raw.xz) = bcdf55da5bf848de1427e752e1280bd0ec7c7ef2b65037dfea8fc60f97274ebd
   SHA256 (FreeBSD-14.3-RELEASE-amd64.vhd.xz) = 5189c34a356425ba9b47b1599cf5e0b371d2d932896ef546c44c8f4d77b566ae
   SHA256 (FreeBSD-14.3-RELEASE-amd64.vmdk.xz) = 8e57be78df49c8acd75bf975a36e747bb8a2352efdaf7be583c5d37595f7a7ae
-
 ```
 
 ### i386 (x86):
@@ -577,7 +558,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-i386.raw.xz) = e3ff77943f5a6cc88f7aed69e0d969fb397e020bd4675d731e4adcfb135c6c13
   SHA256 (FreeBSD-14.3-RELEASE-i386.vhd.xz) = b2fcc912a8595fd34d25a7fa81dfcc24592ec1d1e7a95ee003bd493e3fe69e55
   SHA256 (FreeBSD-14.3-RELEASE-i386.vmdk.xz) = 6a8bc2730b20339041e5b1ff04c2c852e99b1006b1e5e4424921511f7fc8e83e
-
 ```
 
 ### aarch64 (arm64):
@@ -616,7 +596,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64.raw.xz) = c212d7053c759f3153aa14323edbc2aea9989a99e1bef8f6cd68fda3150d23ee
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64.vhd.xz) = 6d42d2c648383a1a1fac50b83cfdb4b3e626e75c23ad4018d48c1818fc38fb70
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64.vmdk.xz) = b25af40cb95d5e685aa021cc3762a5112e173decce1de91be1677d647822f2be
-
 ```
 
 ### riscv64:
@@ -647,7 +626,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64.raw.xz) = be66ce3e7f7163abc5d4a2e5eda1e3b665786889116f5edaeb85b758901c7de2
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64.vhd.xz) = cac75759e2fc4d61a679e9efb8c386fa4e6c6780d1d8938613d39f7126e703c5
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64.vmdk.xz) = eae757cc8335a6cc2e427fcde98f40fade41230d1ded9e59e5df8980a034ae4b
-
 ```
 
 ### amd64 (x86_64) BASIC-CI:
@@ -658,7 +636,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
   SHA256 (FreeBSD-14.3-RELEASE-amd64-BASIC-CI-ufs.raw.xz) = ec0f5a4bbe63aa50a725d9fee0f1931f850e9a21cbebdadb991df00f168d6805
   SHA256 (FreeBSD-14.3-RELEASE-amd64-BASIC-CI.raw.xz) = ec0f5a4bbe63aa50a725d9fee0f1931f850e9a21cbebdadb991df00f168d6805
-
 ```
 
 ### aarch64 (arm64) BASIC-CI:
@@ -669,10 +646,9 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-BASIC-CI-ufs.raw.xz) = 642e66f2b895851420e3eb20167a26055438312eea7a160c2c75883b050f856b
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-BASIC-CI.raw.xz) = 642e66f2b895851420e3eb20167a26055438312eea7a160c2c75883b050f856b
-
 ```
 
-## OCI 容器镜像校验和
+## OCI 容器校验和
 
 ### amd64 (x86_64):
 
@@ -684,7 +660,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-amd64-container-image-dynamic.txz) = a7214eff53716588a4fd3989c3ed70fb6523272cd5a533fc3882a83565007349
   SHA256 (FreeBSD-14.3-RELEASE-amd64-container-image-runtime.txz) = b2337037010094fa67a0a2f0fa2b20841c3ea58c65c325c3bc5068e20d6f2ac3
   SHA256 (FreeBSD-14.3-RELEASE-amd64-container-image-static.txz) = 4bff5acc8d5843d4d7d73c631472914c806ccc2a7ca2c93eb8a9b444b1d20f17
-
 ```
 
 ### i386 (x86):
@@ -697,7 +672,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-i386-container-image-dynamic.txz) = 110014eaf6348bc1c260fa1864be6f476cb130400cb7ad43f573d330dd0fb360
   SHA256 (FreeBSD-14.3-RELEASE-i386-container-image-runtime.txz) = 8b2d8d6b65fb6659f5b90d47ea052ac6fff47714902be463b89e38759bb46801
   SHA256 (FreeBSD-14.3-RELEASE-i386-container-image-static.txz) = 4d90851dcb900ec62e1be950a988661d0d1a6e6e4785d895072598b148bcfe8a
-
 ```
 
 ### aarch64 (arm64):
@@ -710,7 +684,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-container-image-dynamic.txz) = c29d7e45e0483fac4007a335a96fa83e9744ea60c2c2ac3ed9b1c5931bc1cf68
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-container-image-runtime.txz) = 87d598b8324b4091c78f6bef146f2372048537a30d1e449274a265d8804d3277
   SHA256 (FreeBSD-14.3-RELEASE-arm64-aarch64-container-image-static.txz) = 7c86f838c30a51e3a75a369109c03248264677bf40a439b840c6b79cd2ae768e
-
 ```
 
 ### riscv64:
@@ -723,7 +696,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64-container-image-dynamic.txz) = 42b410ca00d29893784154fb9f4058e6d5e62e30660b2f0f48a9817789f2bd89
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64-container-image-runtime.txz) = 2121f81c99b665f30164db3316800376380edf2bbd8b40d13423a70166def1b5
   SHA256 (FreeBSD-14.3-RELEASE-riscv-riscv64-container-image-static.txz) = 428e111e3a74c8111376b6711a10b8f7da20771349296608d3b73e667afeb760
-
 ```
 
-喜爱 FreeBSD？请向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 以支持本版本及未来的发行版！
+喜爱 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来的发行版！

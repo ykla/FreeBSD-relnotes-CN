@@ -1,22 +1,24 @@
 # FreeBSD 4.1.1-RELEASE 勘误
 
-如果在安装此版本 FreeBSD 之前你没有阅读任何其他文档，那么至少务必**阅读本发行版的勘误**，以免在已经发现并修复的问题上绊倒。此 ERRATA.TXT 文件按定义显然已经过时，但网络上的其他副本会保持更新，应作为你的发行版的“当前勘误”查阅。这些其他勘误副本位于：
+在安装此版本 FreeBSD 之前，如果你不打算阅读其他任何文档，至少无论如何都应该**阅读勘误**，以免遇到已经发现并修复的问题。这个 `ERRATA.TXT` 文件按定义显然已经过时，但其他副本会在网络上持续更新，应作为你所用发行版的“当前勘误”查阅。这些勘误副本位于：
 
 1. <http://www.FreeBSD.org/releases/>
-2. **ftp://ftp.FreeBSD.org/pub/FreeBSD/releases/<your-release>/ERRATA.TXT**（以及任何保持此位置最新镜像的站点）。
+2. **ftp://ftp.FreeBSD.org/pub/FreeBSD/releases/<your-release>/ERRATA.TXT**（以及任何保持该位置最新镜像的站点）。
 
-对此文件的任何更改也会自动发送电子邮件至：
+对此文件的任何更改也会自动通过电子邮件发送到：
 
-`freebsd-current@FreeBSD.org`
+freebsd-current@FreeBSD.org
 
-有关所有 FreeBSD 安全公告，请参见以下链接获取最新安全事件信息：
+有关所有 FreeBSD 安全公告，请参阅：
 
 <http://www.FreeBSD.org/security/>
 
----- 安全公告：
+以获取最新的安全事件信息。
+
+## 安全公告
 
 当前有效的安全公告：无
 
----- 系统更新信息：
+## 系统更新信息
 
 [返回发行版首页](../../)

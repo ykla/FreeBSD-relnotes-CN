@@ -2,63 +2,63 @@
 
 日期：2016 年 4 月 4 日
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 10.3-RELEASE 现已发布。这是 stable/10 分支的第四个版本，在 FreeBSD 10.2-RELEASE 的稳定性基础上进行了改进并引入了一些新功能。
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 10.3-RELEASE 现已发布。这是 stable/10 分支的第四个版本，它在 FreeBSD 10.2-RELEASE 的稳定性基础上有所改进，并引入了一些新功能。
 
 部分亮点如下：
 
-* UEFI 引导加载程序进行了多项改进：现在会读取 /boot/config 和 /boot.config 文件，多设备引导支持可用并解析命令行参数。此外，其帧缓冲驱动通过 GOP（Graphics Output Protocol）和 UGA（Universal Graphics Adapter）处理得到增强，允许在使用其中一种方法的系统上设置当前图形模式。而且，ZFS 引导能力也已添加到 UEFI 引导加载程序中，包括对多个 ZFS 引导环境（BE）的支持，例如 `sysutils/beadm` 提供的环境。
-* CAM Target Layer **ctl(4)** 现在支持高可用性配置。
-* Linux 兼容层经过大幅改进，现在能够在 amd64（x86_64）上运行 64 位应用程序，支持 1:1 线程、VDSO 以及足以适用于大多数程序的 **epoll(7)** 系列子集。
-* **em(4)** 和 **igb(4)** 驱动分别更新至版本 7.6.1 和 2.5.3。其中带来了对 Intel Skylake 代及更新芯片组中 i219/i219(2)/i219(3) 硬件的支持。
-* **isp(4)** 驱动更新和改进：现在还支持 16 Gbps Fibre Channel 适配器，改进了目标模式支持并完成了多 ID（NPIV）功能。
-* **ixgbe(4)** 驱动更新至 Intel FreeBSD Networking Group 版本 3.1.13-k，并新增对 X552 和 X550T 的支持。
-* `reroot` 支持的初步实现已添加到 **reboot(8)** 工具中，允许从临时源文件系统挂载根文件系统，而无需完全重启系统。
-* **bsdinstall(8)** 工具更新，允许在基于 UEFI 的系统上以自动模式创建根置于 ZFS 的安装。
-* **ifconfig(8)** 工具现在在指定参数 `-v` 且 NIC 驱动提供此类信息时报告 SFP/SFP+ 光模块数据，即 **cxgbe(4)**、**ixgbe(4)**、**mlx5en(4)** 和 **sfxge(4)**。
-* **jail(8)** 工具更新，新增参数 `-l`，可确保在使用时目标 Jail 环境干净。此外，**jail(8)** 在未指定命令时默认会在目标 Jail 内运行一个 shell。
-* **mkimg(1)** 工具更新，支持在 GPT 和 MBR 分区方案中使用 NTFS 文件系统。
-* **xz(1)** 工具更新至版本 5.2.2，提供对多线程压缩的支持。
-* GNOME 更新至版本 3.16.2。
-* TeXLive 更新至 TL2015。
-* Xorg-Server 更新至版本 1.17.4。
-* 以及更多……
+- UEFI 引导加载器获得多项改进：它现在会读取 **/boot/config** 和 **/boot.config** 文件，多设备引导支持已可用，并且会解析命令行参数。此外，其帧缓冲驱动增强了 GOP（图形输出协议）和 UGA（通用图形适配器）处理能力，可在使用其中一种方式的系统上设置当前图形模式。不仅如此，UEFI 引导加载器还新增了 ZFS 引导能力，包括对多个 ZFS 引导环境（BE）的支持，例如 `sysutils/beadm` 提供的那些。
+- CAM 目标层 **ctl(4)** 现在支持高可用设置。
+- Linux 兼容层得到大幅改进，现在可在 amd64（x86_64）上运行 64 位应用程序，支持 1:1 线程、VDSO 以及足以满足大多数程序的 `epoll(7)` 系列子集。
+- **em(4)** 和 **igb(4)** 驱动已分别更新至 7.6.1 和 2.5.3 版本。其中包括对 Intel Skylake 世代及更新芯片组上的 i219/i219(2)/i219(3) 硬件的支持。
+- **isp(4)** 驱动已更新并改进：现在也支持 16 Gbps 光纤通道适配器，目标模式支持得到改进，Multi-ID（NPIV）功能已完善。
+- **ixgbe(4)** 驱动已更新至 Intel FreeBSD 网络组的 3.1.13-k 版本，并新增对 X552 和 X550T 的支持。
+- **reboot(8)** 工具新增了 `reroot` 支持的初始实现，允许从临时源文件系统挂载根文件系统，而无需完整重启系统。
+- **bsdinstall(8)** 工具已更新，允许在基于 UEFI 的系统上以自动模式创建 root-on-ZFS 安装。
+- **ifconfig(8)** 工具现在会在指定 `-v` 选项且网卡驱动提供 SFP/SFP+ 光模块数据时报告这些数据，例如 **cxgbe(4)**、**ixgbe(4)**、**mlx5en(4)** 和 **sfxge(4)**。
+- **jail(8)** 工具已更新，新增 `-l` 选项，用于确保目标 jail 中环境干净。此外，**jail(8)** 现在在未给出命令时默认在目标 jail 中运行 shell。
+- **mkimg(1)** 工具已更新，支持 GPT 和 MBR 两种分区方案中的 NTFS 文件系统。
+- **xz(1)** 工具已更新至 5.2.2 版本，支持多线程压缩。
+- GNOME 已更新至 3.16.2 版本。
+- TeXLive 已更新至 TL2015。
+- Xorg-Server 已更新至 1.17.4 版本。
+- 以及更多……
 
 完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/10.3R/relnotes/>
-* <https://www.FreeBSD.org/releases/10.3R/errata/>
+- <https://www.FreeBSD.org/releases/10.3R/relnotes/>
+- <https://www.FreeBSD.org/releases/10.3R/errata/>
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- <https://www.FreeBSD.org/releng/>
 
 ## 获取途径
 
 FreeBSD 10.3-RELEASE 现已支持 amd64、i386、ia64、powerpc、powerpc64、sparc64 和 armv6 架构。
 
-FreeBSD 10.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可通过 FTP 下载，详见下文。虽然部分较小的 FTP 镜像可能不包含所有架构，但通常都会包含较常见的架构，如 amd64 和 i386。
+FreeBSD 10.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明通过 FTP 下载。虽然一些较小的 FTP 镜像可能不包含所有架构，但通常都会包含 amd64 和 i386 等较常见的架构。
 
-本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA256 和 MD5 校验和。
+本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA256 和 MD5 哈希值。
 
 发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/10.3R/signatures/>
+- <https://www.FreeBSD.org/releases/10.3R/signatures/>
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/10.3R/announce.asc>
+- <https://www.FreeBSD.org/releases/10.3R/announce.asc>
 
-amd64（x86_64）架构还提供额外的支持 UEFI 的镜像。
+此外还为 amd64（x86_64）架构提供支持 UEFI 的镜像。
 
 发行版所提供镜像的用途如下：
 
 **dvd1**
 
-包含安装 FreeBSD 基本系统、文档和少量预构建软件包（旨在启动图形工作站）所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
+包含安装 FreeBSD 基本操作系统和文档所需的全部内容，以及少量旨在让图形工作站启动并运行的预构建软件包。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
 
 **disc1**
 
-包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
+包含 FreeBSD 基本操作系统。还支持启动到基于“livefs”的救援模式。不含预构建的软件包。
 
 **bootonly**
 
@@ -104,14 +104,13 @@ amd64（x86_64）架构还提供额外的支持 UEFI 的镜像。
 
 FreeBSD 10.3-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD 介质。提供 FreeBSD 10.3 相关产品的供应商之一是：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. <https://www.freebsdmall.com>
 
 预安装的虚拟机镜像也可用于 amd64（x86_64）和 i386（x86_32）架构，提供 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
 
 FreeBSD 10.3-RELEASE amd64 还可在以下云托管平台上使用：
 
-* Amazon EC2(TM):
-AMI 在以下区域可用：
+- Amazon EC2(TM)：AMI 在以下区域可用：
 
 ```sh
 us-east-1 region: ami-2d6d6347
@@ -126,15 +125,11 @@ ap-southeast-1 region: ami-ddb47ebe
 ap-southeast-2 region: ami-bf0122dc
 ```
 
-AMI 也可在 Amazon Marketplace 中获取：
-<https://aws.amazon.com/marketplace/pp/B00KSS55FY/>
+  AMI 预计也将在 Amazon Marketplace 中提供：<https://aws.amazon.com/marketplace/pp/B00KSS55FY/>
 
-* Microsoft Azure(TM):
-部署说明请参见：
-<https://vmdepot.msopentech.com/Vhd/Show?vhdId=56718>
+- Microsoft Azure(TM)：有关部署说明，请参阅：<https://vmdepot.msopentech.com/Vhd/Show?vhdId=56718>
 
-* Google Compute Engine(TM):
-可使用 `gcloud` 工具部署实例：
+- Google Compute Engine(TM)：可使用 `gcloud` 工具部署实例：
 
 ```sh
 % gcloud compute instances create INSTANCE \
@@ -143,10 +138,9 @@ AMI 也可在 Amazon Marketplace 中获取：
 % gcloud compute ssh INSTANCE
 ```
 
-将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
+  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-* Hashicorp/Atlas Vagrant(TM):
-可使用 `vagrant` 工具部署实例：
+- Hashicorp/Atlas Vagrant(TM)：可使用 `vagrant` 工具部署实例：
 
 ```sh
 % vagrant init freebsd/FreeBSD-10.2-RELEASE
@@ -155,43 +149,43 @@ AMI 也可在 Amazon Marketplace 中获取：
 
 ## FTP
 
-FreeBSD 10.3-RELEASE 可从以下站点通过 FTP 下载：
+FreeBSD 10.3-RELEASE 可通过 FTP 从以下站点下载：
 
-* <ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/10.3/>
+- `ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/10.3/`
 
-但在尝试此站点之前，请先检查你的区域镜像：
+不过在尝试该站点之前，请先访问以下地址检查你所在区域的镜像：
 
-* `ftp://ftp.<your_country_code>.FreeBSD.org/pub/FreeBSD`
+- `\ftp://ftp.<your_country_code>.FreeBSD.org/pub/FreeBSD`
 
-任何额外的镜像站点将标记为 ftp2、ftp3 等。
+其他镜像站点将标记为 ftp2、ftp3，依此类推。
 
-关于 FreeBSD 镜像站点的更多信息可从以下地址找到：
+有关 FreeBSD 镜像站点的更多信息，请见：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
+- [http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](https://docs.freebsd.org/en/books/handbook/#mirrors-ftp)
 
-FreeBSD 10.3-RELEASE 虚拟机镜像可从以下地址通过 FTP 下载：
+FreeBSD 10.3-RELEASE 虚拟机镜像可通过 FTP 从以下地址下载：
 
-* <ftp://ftp.freebsd.org/pub/FreeBSD/releases/VM-IMAGES/10.3-RELEASE/>
+- `ftp://ftp.freebsd.org/pub/FreeBSD/releases/VM-IMAGES/10.3-RELEASE/`
 
-关于安装 FreeBSD 或将现有机器更新至 10.3-RELEASE 的说明，请参阅：
+有关安装 FreeBSD 或将现有机器更新至 10.3-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/10.3R/installation/>
+- <https://www.FreeBSD.org/releases/10.3R/installation/>
 
 ## 支持
 
-FreeBSD 10.3-RELEASE 将支持至 2018 年 4 月 1 日。生命周期结束日期可在以下地址找到：
+FreeBSD 10.3-RELEASE 将支持至 2018 年 4 月 1 日。生命周期终止日期可在以下地址找到：
 
-* <https://www.FreeBSD.org/security/>
+- <https://www.FreeBSD.org/security/>
 
 ## 基于 FreeBSD 的其他项目
 
-有许多基于 FreeBSD 的“第三方”项目。这些项目从将 FreeBSD 重新打包为对新手更友好的发行版，到在 Amazon 的 EC2 基础设施上提供 FreeBSD。关于这些第三方项目的更多信息，请参见：
+有许多基于 FreeBSD 的“第三方”项目。这些项目涵盖从将 FreeBSD 重新打包为更“适合新手”的发行版，到让 FreeBSD 可在 Amazon 的 EC2 基础设施上使用。有关这些第三方项目的更多信息，请见：
 
-* <https://wiki.FreeBSD.org/3rdPartyProjects>
+- <https://wiki.FreeBSD.org/3rdPartyProjects>
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或人力时间来支持 FreeBSD 10.3 的发布工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
+许多公司捐赠了设备、网络访问或人力，以支持 FreeBSD 10.3 的发布工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
 
 10.3-RELEASE 的发布工程团队包括：
 
@@ -302,6 +296,7 @@ SHA512 (FreeBSD-10.3-RELEASE-ia64-memstick.img) = 87e3b1aaf65ecd31a8eac4f6883509
 SHA512 (FreeBSD-10.3-RELEASE-ia64-memstick.img.xz) = 4ed89ce73c27f3842aea1c7f4ee4460eaa4198c982210908b7ee427ee096d0195bbdff796f93617db29a2e0e08838e0467cb6e6712a160ec4382aacdaf64760e
 SHA512 (FreeBSD-10.3-RELEASE-ia64-mini-memstick.img) = ff92620cc2fe12f740daf2e71d4acb7c5841403dc7a587eb1ee98d5fcf6d4c268512c25440cb5f02db82a11b305d39dab706d2284682f753e535a870f1d2f400
 SHA512 (FreeBSD-10.3-RELEASE-ia64-mini-memstick.img.xz) = 6f57985f258f5313b225d41d86f39ca33e21775d05bff63cdf3c238e36b8453b3ffd828cbd738a14d6cdca564f992201a9aa31800f04de604f749b9b04793d4c
+  
 ```
 
 ```sh
@@ -451,7 +446,7 @@ SHA512 (FreeBSD-10.3-RELEASE-amd64.vmdk.xz) = a4398490b189a26ad27393dc2724966d1c
 ```
 
 ```sh
-SHA256 (FreeBSD-10.3-RELEASE-amd64.qcow2.xz) = 4c587f1faaf48628b54d797ab2e2943556806634f3e6e597901391bf2f21
+4c587f1faaf48628b54d797ab2e2943556806634f3e6e597901391bf2f21
 SHA256 (FreeBSD-10.3-RELEASE-amd64.raw.xz) = 1d710ba643bf6a8ce5bff5a9d69b1657ccff83dd1f2df711d9b4e02f9aab7d06
 SHA256 (FreeBSD-10.3-RELEASE-amd64.vhd.xz) = 85a4fc46abd999be2a3d84db57526b4b806395a103819b603d7127b5601e7c3b
 SHA256 (FreeBSD-10.3-RELEASE-amd64.vmdk.xz) = e833b0d1f82c4c776b3d6f7b280cf43380f4142894bf727d1557ccd85d0627d2
@@ -473,4 +468,4 @@ SHA256 (FreeBSD-10.3-RELEASE-i386.vhd.xz) = e34745be6c91e28af87c77e9c9149958eb7e
 SHA256 (FreeBSD-10.3-RELEASE-i386.vmdk.xz) = 709987b9cc9fbcaeeecf930fb3cd6d985dcf83eaf95ddcc093cf1719a7805902
 ```
 
-喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本的发布！
+喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本版本及未来版本的发布！

@@ -2,116 +2,118 @@
 
 日期：2011 年 2 月 24 日
 
-FreeBSD 发行工程团队很高兴地宣布 FreeBSD 7.4-RELEASE 现已可用。这将是 7-STABLE 分支的最后一个发行版。部分亮点：
+FreeBSD 发行工程团队欣然宣布 FreeBSD 7.4-RELEASE 现已发布。这将是 7-STABLE 分支的最后一个发行版。
 
-* GNOME 更新至 2.32.1
-* KDE 更新至 4.5.5
-* 许多其他改进和错误修复
+主要亮点包括：
 
-关于新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
+- GNOME 更新至 2.32.1
+- KDE 更新至 4.5.5
+- 许多其他改进和错误修复
 
-* <http://www.FreeBSD.org/releases/7.4R/relnotes.html>
-* <http://www.FreeBSD.org/releases/7.4R/errata.html>
+完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
+
+- <http://www.FreeBSD.org/releases/7.4R/relnotes.html>
+- <http://www.FreeBSD.org/releases/7.4R/errata.html>
 
 关于 FreeBSD 发行工程活动的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/releng/>
+- <http://www.FreeBSD.org/releng/>
 
 ## 可用性
 
-FreeBSD 7.4-RELEASE 现已可用于 amd64、i386、ia64、pc98 和 sparc64 架构。
+FreeBSD 7.4-RELEASE 现已支持 amd64、i386、ia64、pc98 和 sparc64 架构。
 
-FreeBSD 7.4 可以从可引导 ISO 镜像或通过网络安装。所需文件可通过 FTP 或 BitTorrent 下载，如下节所述。虽然一些较小的 FTP 镜像可能不包含所有架构，但它们通常都会包含较常见的架构，如 amd64 和 i386。
+FreeBSD 7.4 可从可引导 ISO 镜像安装，也可通过网络安装。所需文件可通过 FTP 或 BitTorrent 下载，如下文所述。虽然一些较小的 FTP 镜像站可能不包含所有架构，但它们通常都会包含 amd64 和 i386 等较常见的架构。
 
-发行版 ISO 镜像的 MD5 和 SHA256 校验和附于本消息底部。
+发行版 ISO 镜像的 MD5 和 SHA256 哈希值附于本消息末尾。
 
-发行版中所提供镜像的用途如下：
+发行版所提供镜像的用途如下：
 
-**dvd1：**
+**dvd1**
 
-包含安装 FreeBSD 基本操作系统所需的全部内容、一组预构建的软件包以及文档。它还支持引导进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 介质的媒体，这应该能满足你的所有需求。
+包含安装 FreeBSD 基本系统所需的全部内容、一组预构建的软件包以及文档。它还支持引导进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 大小的介质，这应是你所需的全部。
 
-**disc1：**
+**disc1**
 
-包含适用于 CDROM 介质的 FreeBSD 基本操作系统和 xorg 软件包。此镜像上不包含其他软件包，但 disc2 和 disc3 镜像上有更多软件包（主要是 GNOME 和 KDE）。如果你选择在安装后安装软件包，应该只需要 disc1；只有想在安装期间安装 GNOME 或 KDE 时才需要 disc2/disc3。
+包含适用于 CDROM 大小介质的 FreeBSD 基本系统和 xorg 软件包。此镜像上没有其他软件包，但 disc2 和 disc3 镜像上有更多软件包（主要是 GNOME 和 KDE）。如果你选择在安装后安装软件包，应该只需要 disc1；只有想在安装期间安装 GNOME 或 KDE 时才需要 disc2/disc3。
 
-**livefs：**
+**livefs**
 
 包含对引导进入基于“livefs”的救援模式的支持，但不支持从 CD 本身进行安装。它旨在帮助救援现有系统，但如有必要也可用于进行基于网络的安装。
 
-**bootonly：**
+**bootonly**
 
-支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的支持。你需要从 CD 引导后进行基于网络的安装（例如从 FTP 服务器）。
+支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的支持。从 CD 引导后，你需要进行基于网络的安装（例如从 FTP 服务器）。
 
-FreeBSD 7.4-RELEASE 也可以从多家供应商购买 CD-ROM 或 DVD。其中一家将提供基于 FreeBSD 7.4 的产品的供应商是：
+FreeBSD 7.4-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD。提供基于 FreeBSD 7.4 的产品的一家供应商是：
 
-* FreeBSD Mall, Inc. <http://www.freebsdmall.com/>
+- FreeBSD Mall, Inc. <http://www.freebsdmall.com/>
 
 ## BitTorrent
 
-7.4-RELEASE ISO 可通过 BitTorrent 下载。下载镜像的 torrent 文件集合位于：
+7.4-RELEASE ISO 可通过 BitTorrent 获取。用于下载这些镜像的 torrent 文件集合可在以下地址获取：
 
-* <http://torrents.FreeBSD.org:8080/>
+- <http://torrents.FreeBSD.org:8080/>
 
 ## FTP
 
-截至本公告发布时，以下 FTP 站点提供 FreeBSD 7.4-RELEASE：
+截至本公告发布时，以下 FTP 站点提供 FreeBSD 7.4-RELEASE。
 
-* <ftp://ftp.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp1.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp2.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp7.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp12.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp13.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.cn.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.dk.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.fr.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.jp.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.ru.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp1.ru.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp.tw.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp4.tw.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp3.us.freebsd.org/pub/FreeBSD/>
-* <ftp://ftp10.us.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp1.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp2.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp7.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp12.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp13.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.cn.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.dk.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.fr.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.jp.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.ru.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp1.ru.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp.tw.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp4.tw.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp3.us.freebsd.org/pub/FreeBSD/>
+- <ftp://ftp10.us.freebsd.org/pub/FreeBSD/>
 
-但在尝试这些站点之前，请先访问以下地址查看你所在地区的镜像：
+不过，在尝试这些站点之前，请先访问以下地址查看你所在地区的镜像：
 
-* `ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
+- `ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
 
-任何额外的镜像站点将标记为 **ftp2**、**ftp3** 等。
+其他镜像站点将标记为 **ftp2**、**ftp3** 等。
 
 关于 FreeBSD 镜像站点的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html>
 
-关于安装 FreeBSD 的说明，请参阅 FreeBSD 手册第 2 章。它为新用户提供完整的安装指南，可在以下网址在线获取：
+关于安装 FreeBSD 的说明，请参阅 FreeBSD 手册第 2 章。它为 FreeBSD 新用户提供完整的安装指南，可在以下地址在线获取：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html>
 
 ## 从源代码更新
 
-FreeBSD 手册中描述了基于源代码更新的流程：
+FreeBSD 手册中介绍了基于源代码更新的流程：
 
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/synching.html>
-* <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/makeworld.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/synching.html>
+- <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/makeworld.html>
 
-用于更新源代码的分支标签为 `RELENG_7_4`（CVS）。对于 SVN，使用 `releng/7.4`。
+CVS 更新源代码使用的分支标签为 `RELENG_7_4`，SVN 则使用 `releng/7.4`。
 
 ## FreeBSD Update
 
-[freebsd-update(8)](http://www.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+7.4-RELEASE) 工具支持对运行早期 FreeBSD 发行版的 i386 和 amd64 系统进行二进制升级。运行 7.[0123]-RELEASE、7.4-BETA1 或 7.4-RC[123] 的系统可按以下方式升级：
+[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具支持对运行早期 FreeBSD 发行版的 i386 和 amd64 系统进行二进制升级。运行 7.[0123]-RELEASE、7.4-BETA1 或 7.4-RC[123] 的系统可按以下方式升级：
 
 ```sh
 # freebsd-update upgrade -r 7.4-RELEASE
 ```
 
-在此过程中，FreeBSD Update 可能会要求用户协助合并一些配置文件，或确认自动执行的合并是否正确完成。
+在此过程中，FreeBSD Update 可能会要求你协助合并一些配置文件，或确认自动执行的合并是否正确完成。
 
 ```sh
 # freebsd-update install
 ```
 
-在继续之前，必须使用新安装的内核重新启动系统。
+继续之前，必须使用新安装的内核重新启动系统。
 
 ```sh
 # shutdown -r now
@@ -124,17 +126,17 @@ FreeBSD 手册中描述了基于源代码更新的流程：
 # shutdown -r now
 ```
 
-早期 FreeBSD 发行版（FreeBSD 6.x）的用户也可以使用 `freebsd-update` 升级到 FreeBSD 7.4，但在第二次执行“freebsd-update install”之后将被提示重新构建所有第三方应用程序（例如从 Ports 树安装的任何内容），原因是 FreeBSD 6.x 和 FreeBSD 7.x 之间系统库的差异。
+早期 FreeBSD 发行版（FreeBSD 6.x）的用户也可以使用 `freebsd-update` 升级到 FreeBSD 7.4，但在第二次执行“freebsd-update install”之后，系统会提示你重新构建所有第三方应用程序（例如从 Ports 树安装的任何内容），以处理 FreeBSD 6.x 与 FreeBSD 7.x 之间系统库的差异。
 
 ## 支持
 
-FreeBSD 安全团队目前计划支持 FreeBSD 7.4 至 2013 年 2 月 28 日。强烈建议 FreeBSD 7.3 的用户在 FreeBSD 7.3 于 2012 年 3 月 31 日停止支持之前升级到 FreeBSD 7.4 或 FreeBSD 8.X。另请注意，FreeBSD 7.1 的支持于 2011 年 2 月 28 日结束。关于安全团队及其对各种 FreeBSD 分支支持的更多信息，请参阅：
+FreeBSD 安全团队目前计划支持 FreeBSD 7.4 至 2013 年 2 月 28 日。强烈建议 FreeBSD 7.3 用户在 2012 年 3 月 31 日 FreeBSD 7.3 生命周期结束之前，升级到 FreeBSD 7.4 或 FreeBSD 8.X。另请注意，FreeBSD 7.1 的支持将于 2011 年 2 月 28 日结束。关于安全团队及其对各 FreeBSD 分支支持的更多信息，请参阅：
 
-* <http://www.FreeBSD.org/security/>
+- <http://www.FreeBSD.org/security/>
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问权限或人力时间来支持 FreeBSD 7.4 的发行工程活动，包括 FreeBSD 基金会、Hewlett-Packard、Yahoo!、NetApp、Internet Systems Consortium 和 Sentex Communications。
+许多公司捐赠了设备、网络访问权限或工时来支持 FreeBSD 7.4 的发行工程活动，包括 FreeBSD 基金会、Hewlett-Packard、Yahoo!、NetApp、Internet Systems Consortium 和 Sentex Communications。
 
 7.4-RELEASE 的发行工程团队包括：
 

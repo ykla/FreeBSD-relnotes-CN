@@ -2,133 +2,138 @@
 
 日期：2014 年 11 月 14 日
 
-FreeBSD 发行工程团队很高兴地宣布 FreeBSD 10.1-RELEASE 现已可用。这是 stable/10 分支的第二个发行版本，提升了 FreeBSD 10.0-RELEASE 的稳定性，并引入了一些新功能。
+FreeBSD 发行工程团队很高兴地宣布 FreeBSD 10.1-RELEASE 现已可用。这是 stable/10 分支的第二个发行版本，在 FreeBSD 10.0-RELEASE 稳定性基础上有所改进，并引入了一些新功能。
 
-部分亮点：
+部分亮点如下：
 
-* 新增了控制台驱动 [vt(4)](https://man.freebsd.org/cgi/man.cgi?query=vt&sektion=4&format=html)。
-* 为 [bhyve(4)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=4&format=html) 增加了对 FreeBSD/i386 客户机的支持。
-* [bhyve(4)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=4&format=html) hypervisor 现在支持从 [zfs(8)](https://man.freebsd.org/cgi/man.cgi?query=zfs&sektion=8&format=html) 文件系统引导。
-* 为 `armv6` 内核增加了 SMP 支持，并在所有包含多核 CPU 的平台配置文件中默认启用。
-* 为 FreeBSD/amd64 架构新增了初始 UEFI 引导支持。
-* 新增了在系统引导期间缓存 [geli(8)](https://man.freebsd.org/cgi/man.cgi?query=geli&sektion=8&format=html) 口令的支持。
-* 为 IPv4 和 IPv6 协议栈新增了 UDP-Lite 协议（RFC 3828）支持。
-* 新增了新的文件系统自动挂载工具 [autofs(5)](https://man.freebsd.org/cgi/man.cgi?query=autofs&sektion=5&format=html)。
-* [sshd(8)](https://man.freebsd.org/cgi/man.cgi?query=sshd&sektion=8&format=html) 的 [rc.d(8)](https://man.freebsd.org/cgi/man.cgi?query=rc.d&sektion=8&format=html) 启动脚本现在会在调用 `ssh_keygen_alg()` 时，如果不存在 [sshd(8)](https://man.freebsd.org/cgi/man.cgi?query=sshd&sektion=8&format=html) 主机密钥，则生成 ED25519 [sshd(8)](https://man.freebsd.org/cgi/man.cgi?query=sshd&sektion=8&format=html) 主机密钥。
-* OpenSSH 已更新至 6.6p1 版本。
-* [nc(1)](https://man.freebsd.org/cgi/man.cgi?query=nc&sektion=1&format=html) 工具已更新至与 OpenBSD 5.5 中的版本一致。
-* Sendmail 已更新至 8.14.9。
-* [unbound(8)](https://man.freebsd.org/cgi/man.cgi?query=unbound&sektion=8&format=html) 缓存解析器和 ldns 已更新至 1.4.22 版本。
-* OpenPAM 已更新至 Ourouparia（20140912）。
-* OpenSSL 已更新至 1.0.1j 版本。
-* [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 软件包管理工具已更新至 1.3.8 版本。
+- 新增控制台驱动 [vt(4)](https://man.freebsd.org/cgi/man.cgi?query=vt&sektion=4&format=html)。
+- [bhyve(4)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=4&format=html) 新增对 FreeBSD/i386 客户机的支持。
+- [bhyve(4)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=4&format=html) 虚拟机监控程序现在支持从 [zfs(8)](https://man.freebsd.org/cgi/man.cgi?query=zfs&sektion=8&format=html) 文件系统启动。
+- `armv6` 内核新增 SMP 支持，并在所有含多核 CPU 的平台的配置文件中默认启用。
+- FreeBSD/amd64 架构新增对 UEFI 启动的初步支持。
+- 新增在系统启动期间缓存 [geli(8)](https://man.freebsd.org/cgi/man.cgi?query=geli&sektion=8&format=html) 口令的支持。
+- IPv4 和 IPv6 协议栈新增对 UDP-Lite 协议（RFC 3828）的支持。
+- 新增文件系统自动挂载设施 [autofs(5)](https://man.freebsd.org/cgi/man.cgi?query=autofs&sektion=5&format=html)。
+- 调用 `ssh_keygen_alg()` 时，如果 [sshd(8)](https://man.freebsd.org/cgi/man.cgi?query=sshd&sektion=8&format=html) 主机密钥尚不存在，[sshd(8)](https://man.freebsd.org/cgi/man.cgi?query=sshd&sektion=8&format=html) 的 [rc.d(8)](https://man.freebsd.org/cgi/man.cgi?query=rc.d&sektion=8&format=html) 启动脚本现在会生成 ED25519 主机密钥。
+- OpenSSH 已更新至 6.6p1 版本。
+- [nc(1)](https://man.freebsd.org/cgi/man.cgi?query=nc&sektion=1&format=html) 工具已更新，与 OpenBSD 5.5 中的版本一致。
+- Sendmail 已更新至 8.14.9。
+- [unbound(8)](https://man.freebsd.org/cgi/man.cgi?query=unbound&sektion=8&format=html) 缓存解析器和 ldns 已更新至 1.4.22 版本。
+- OpenPAM 已更新至 Ourouparia（20140912）。
+- OpenSSL 已更新至 1.0.1j 版本。
+- [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 软件包管理工具已更新至 1.3.8 版本。
 
 关于新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/10.1R/relnotes/>
-* <https://www.FreeBSD.org/releases/10.1R/errata/>
+- <https://www.FreeBSD.org/releases/10.1R/relnotes/>
+- <https://www.FreeBSD.org/releases/10.1R/errata/>
 
 关于 FreeBSD 发行工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- <https://www.FreeBSD.org/releng/>
 
 ## 可用性
 
 FreeBSD 10.1-RELEASE 现已可用于 amd64、i386、ia64、powerpc、powerpc64、sparc64 和 armv6 架构。
 
-FreeBSD 10.1-RELEASE 可以从可引导 ISO 镜像或通过网络安装。某些架构还支持从 USB 闪存盘安装。所需文件可通过 FTP 下载，如下节所述。虽然一些较小的 FTP 镜像可能不包含所有架构，但它们通常都会包含较常见的架构，如 amd64 和 i386。
+FreeBSD 10.1-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可通过 FTP 下载，如下节所述。虽然一些较小的 FTP 镜像可能不包含所有架构，但它们通常都会包含较常见的架构，如 amd64 和 i386。
 
-发行版 ISO 和闪存盘镜像的 SHA256 和 MD5 校验和附于本消息底部。
+发行版 ISO 和闪存盘镜像的 SHA256 和 MD5 哈希值附于本消息底部。
 
 本公告的 PGP 签名版本可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/10.1R/announce.asc>
+- <https://www.FreeBSD.org/releases/10.1R/announce.asc>
 
-为 amd64（x86_64）架构提供了额外的支持 UEFI 的镜像。
+此外还为 amd64（x86_64）架构提供支持 UEFI 的镜像。
 
-发行版中所提供镜像的用途如下：
+发行版所提供镜像的用途如下：
 
-*dvd1*：
-包含安装 FreeBSD 基本系统、文档以及一组旨在让图形工作站快速运行起来的预构建软件包所需的全部内容。它还支持引导进入基于“livefs”的救援模式。如果你能刻录并使用 DVD 大小的介质，这应该就是你所需的全部。
+**dvd1**
 
-*disc1*：
-包含 FreeBSD 基本系统。它还支持引导进入基于“livefs”的救援模式。不包含预构建软件包。
+包含安装 FreeBSD 基本操作系统、文档所需的全部内容，以及少量旨在让图形工作站启动并运行的预构建软件包。还支持启动进入基于“livefs”的救援模式。若你能刻录并使用 DVD 尺寸的介质，这应是你所需的全部。
 
-*bootonly*：
-支持使用 CDROM 驱动器引导机器，但不包含从 CD 本身安装 FreeBSD 的安装发行版组件。你需要从 CD 引导后执行基于网络的安装（例如从 FTP 服务器）。
+**disc1**
 
-*memstick*：
-可写入 USB 闪存盘（U 盘），用于在能够从 USB 驱动器引导的机器上执行安装。它还支持引导进入基于“livefs”的救援模式。不包含预构建软件包。
+包含 FreeBSD 基本操作系统。还支持启动进入基于“livefs”的救援模式。不含预构建的软件包。
 
-作为使用 memstick 镜像的一个示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应该可行：
+**bootonly**
+
+支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行集。从 CD 启动后，需要执行基于网络的安装（例如从 FTP 服务器）。
+
+**memstick**
+
+可写入 USB 闪存盘（U 盘），用于在可从 USB 驱动器启动的机器上进行安装。还支持启动进入基于“livefs”的救援模式。不含预构建的软件包。
+
+作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-10.1-RELEASE-amd64-memstick.img of=/dev/da0 bs=10240 conv=sync
 ```
 
-务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-*mini-memstick*：
-可写入 USB 闪存盘（U 盘）并用于引导机器，但不包含介质本身的安装发行版组件，与 bootonly 镜像类似。它还支持引导进入基于“livefs”的救援模式。不包含预构建软件包。
+**mini-memstick**
 
-作为使用 mini-memstick 镜像的一个示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应该可行：
+可写入 USB 闪存盘（U 盘）并用于启动机器，但介质本身不含安装发行集，与 bootonly 镜像类似。还支持启动进入基于“livefs”的救援模式。不含预构建的软件包。
+
+作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
 
 ```sh
 # dd if=FreeBSD-10.1-RELEASE-amd64-mini-memstick.img of=/dev/da0 bs=10240 conv=sync
 ```
 
-务必确保目标（of=）正确。
+务必确保目标（`of=`）正确。
 
-FreeBSD 10.1-RELEASE 也可以从多家供应商处购买 CD-ROM 或 DVD。将提供基于 FreeBSD 10.1-RELEASE 产品的供应商之一是：
+FreeBSD 10.1-RELEASE 还可从多家厂商以 CD-ROM 或 DVD 形式购买。将提供基于 FreeBSD 10.1 产品的厂商之一是：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. <https://www.freebsdmall.com>
 
-还为 amd64（x86_64）和 i386（x86_32）架构提供了预安装的虚拟机镜像，支持 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
+还以 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式以及原始（未格式化）镜像，为 amd64（x86_64）和 i386（x86_32）架构提供预装虚拟机镜像。
 
-FreeBSD 10.1-RELEASE 还可在以下云托管平台上使用：
+FreeBSD 10.1-RELEASE 还可在以下云托管平台上获取：
 
-* Amazon EC2(TM) <https://aws.amazon.com/marketplace/pp/B00KSS55FY/> [FreeBSD/amd64]
-* Microsoft Azure(TM) <https://vmdepot.msopentech.com/Vhd/Show?vhdId=49971&version=51112> [FreeBSD/amd64]，<https://vmdepot.msopentech.com/Vhd/Show?vhdId=49972&version=51113> [FreeBSD/i386]
+- Amazon EC2(TM) [FreeBSD/amd64](https://aws.amazon.com/marketplace/pp/B00KSS55FY/)
+- Microsoft Azure(TM) [FreeBSD/amd64](https://vmdepot.msopentech.com/Vhd/Show?vhdId=49971&version=51112)、[FreeBSD/i386](https://vmdepot.msopentech.com/Vhd/Show?vhdId=49972&version=51113)
 
 ## FTP
 
 FreeBSD 10.1-RELEASE 可从以下站点通过 ftp 下载：
 
-* `ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/10.1/`
+- `ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/10.1/`
 
-但在尝试此站点之前，请先通过以下方式检查你所在地区的镜像：
+不过，在尝试此站点之前，请先访问以下地址检查你的区域镜像：
 
-* `ftp://ftp.<your_country_code>.FreeBSD.org/pub/FreeBSD`
+- `ftp://ftp.<your_country_code>.FreeBSD.org/pub/FreeBSD`
 
 任何额外的镜像站点将标记为 ftp2、ftp3 等。
 
-关于 FreeBSD 镜像站点的更多信息可从以下地址获取：
+有关 FreeBSD 镜像站点的更多信息可在以下地址找到：
 
-* <https://docs.freebsd.org/en/books/handbook/mirrors/#mirrors-ftp>
+- <https://docs.freebsd.org/en/books/handbook/#mirrors-ftp>
 
-FreeBSD 10.1-RELEASE 虚拟机镜像可从以下地址通过 ftp 下载：
+FreeBSD 10.1-RELEASE 虚拟机镜像可通过以下地址用 ftp 下载：
 
-* `ftp://ftp.freebsd.org/pub/FreeBSD/releases/VM-IMAGES/10.1-RELEASE/`
+- `ftp://ftp.freebsd.org/pub/FreeBSD/releases/VM-IMAGES/10.1-RELEASE/`
 
-关于安装 FreeBSD 或将现有机器升级至 10.1-RELEASE 的说明，请参阅：
+有关安装 FreeBSD 或将现有机器更新到 10.1-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/10.1R/installation/>
+- <https://www.FreeBSD.org/releases/10.1R/installation/>
 
 ## 支持
 
-FreeBSD 10.1-RELEASE 将受支持至 2017 年 1 月 1 日。生命周期终止日期可从以下地址获取：
+FreeBSD 10.1-RELEASE 将获得支持至 2017 年 1 月 1 日。生命周期终止日期可在以下地址找到：
 
-* <https://www.FreeBSD.org/security/>
+- <https://www.FreeBSD.org/security/>
 
 ## 基于 FreeBSD 的其他项目
 
-有许多基于 FreeBSD 的“第三方”项目。这些项目涵盖从将 FreeBSD 重新打包为更“新手友好”的发行版，到在 Amazon 的 EC2 基础设施上提供 FreeBSD。关于这些第三方项目的更多信息，请参阅：
+有许多基于 FreeBSD 的“第三方”项目。这些项目从将 FreeBSD 重新打包为对“新手更友好”的发行版，到让 FreeBSD 在 Amazon 的 EC2 基础设施上可用，不一而足。有关这些第三方项目的更多信息，请参阅：
 
-* <https://wiki.FreeBSD.org/3rdPartyProjects>
+- <https://wiki.FreeBSD.org/3rdPartyProjects>
 
 ## 致谢
 
-许多公司捐赠了设备、网络接入或工时以支持 FreeBSD 10.1 的发行工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
+许多公司捐赠了设备、网络访问或工时，以支持 FreeBSD 10.1 的发行工程活动，包括 FreeBSD 基金会、Yahoo!、NetApp、Internet Systems Consortium、ByteMark Hosting、Sentex Communications、New York Internet、Juniper Networks、NLNet Labs、iXsystems 和 Yandex。
 
 10.1-RELEASE 的发行工程团队包括：
 
@@ -143,7 +148,7 @@ FreeBSD 10.1-RELEASE 将受支持至 2017 年 1 月 1 日。生命周期终止�
 | Steven Kreuzer <skreuzer@FreeBSD.org> | 发行工程 |
 | Xin Li <delphij@FreeBSD.org> | 发行工程，安全官 |
 | Josh Paetzel <jpaetzel@FreeBSD.org> | 发行工程 |
-| Colin Percival <cperciva@FreeBSD.org> | 前任安全官 |
+| Colin Percival <cperciva@FreeBSD.org> | 荣誉安全官 |
 | Craig Rodrigues <rodrigc@FreeBSD.org> | 发行工程 |
 | Hiroki Sato <hrs@FreeBSD.org> | 发行工程，文档 |
 | Gleb Smirnoff <glebius@FreeBSD.org> | 发行工程 |
@@ -396,4 +401,4 @@ MD5 (FreeBSD-10.1-RELEASE-i386.vhd.xz) = eac51224bfcf81bd14c55266b84d39e1
 MD5 (FreeBSD-10.1-RELEASE-i386.vmdk.xz) = 8bc11dadbdb10988d40b583a9167f4c7
 ```
 
-喜欢 FreeBSD？可以通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本的发布！
+喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本版本及未来版本的发布！

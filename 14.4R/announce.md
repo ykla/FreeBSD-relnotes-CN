@@ -2,59 +2,59 @@
 
 日期：2026 年 3 月 10 日
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 14.4-RELEASE 现已发布。这是 `stable/14` 分支的第五个版本。
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 14.4-RELEASE 现已发布。这是 stable/14 分支的第五个版本。
 
 部分亮点：
 
-* OpenSSH 升级至 10.0p2 版本，并默认使用混合后量子算法 mlkem768x25519-sha256。
+* OpenSSH 升级至 10.0p2 版本，现默认使用混合后量子算法 mlkem768x25519-sha256。
 
 * OpenZFS 升级至 2.2.9 版本。
 
-* nuageinit 的 cloud-init 兼容性显著改进。
+* nuageinit 的 cloud-init 兼容性显著改善。
 
-* Bhyve 虚拟机现可通过新增的 p9fs(4) 与主机共享文件系统。
+* Bhyve 虚拟机现可通过新的 p9fs(4) 与宿主共享文件系统。
 
-* 手册页工具和内容方面的重大改进。
+* 手册页工具与内容有重大改进。
 
 完整的新功能、支持的硬件和已知问题列表，请参阅在线发行说明、硬件兼容性说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/14.4R/relnotes/>
-* <https://www.FreeBSD.org/releases/14.4R/hardware/>
-* <https://www.FreeBSD.org/releases/14.4R/errata/>
+* [https://www.FreeBSD.org/releases/14.4R/relnotes/](https://www.freebsd.org/releases/14.4R/relnotes/)
+* [https://www.FreeBSD.org/releases/14.4R/hardware/](https://www.freebsd.org/releases/14.4R/hardware/)
+* [https://www.FreeBSD.org/releases/14.4R/errata/](https://www.freebsd.org/releases/14.4R/errata/)
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+* [https://www.FreeBSD.org/releng/](https://www.freebsd.org/releng/)
 
 ## 献词
 
-FreeBSD 项目将 FreeBSD 14.4-RELEASE 献给 Ken Smith 以示纪念，他于去年年底逝世。Ken 曾担任 FreeBSD 发布工程负责人 7 年，负责 FreeBSD 6 到 FreeBSD 10 的发布。
+FreeBSD 项目将 FreeBSD 14.4-RELEASE 献给去年年底去世的 Ken Smith 的记忆。Ken 担任 FreeBSD 发布工程负责人长达 7 年，负责 FreeBSD 6 至 FreeBSD 10 之间的发行版。
 
 ## 获取途径
 
 FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、powerpc64 和 riscv64 架构。
 
-FreeBSD 14.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明下载。
+FreeBSD 14.4-RELEASE 可从可启动 ISO 镜像安装，也可通过网络安装。部分架构还支持从 USB 记忆棒安装。所需文件可按以下方式下载。
 
-本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 校验和。
+发布 ISO、记忆棒和 SD 卡镜像的 SHA512 和 SHA256 哈希值见本消息末尾。
 
-发行版镜像的 PGP 签名校验和也可从以下地址获取：
+发布镜像的 PGP 签名校验和也可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/14.4R/signatures/>
+* [https://www.FreeBSD.org/releases/14.4R/signatures/](https://www.freebsd.org/releases/14.4R/signatures/)
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/14.4R/announce.asc>
+* [https://www.FreeBSD.org/releases/14.4R/announce.asc](https://www.freebsd.org/releases/14.4R/announce.asc)
 
-发行版所提供镜像的用途如下：
+随本发行版提供的镜像用途如下：
 
 **dvd1**
 
-包含安装 FreeBSD 基本系统、文档、调试发行版和少量预构建软件包（旨在启动图形工作站）所需的全部内容。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
+该镜像包含安装 FreeBSD 基本操作系统、文档、调试发行集所需的全部内容，以及一组面向打造图形工作站的小规模预构建软件包。它还支持启动进入基于“livefs”的救援模式。如果你能烧录并使用 DVD 尺寸的介质，这就已经足够。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
+此外，该镜像也可写入 amd64 架构的 USB 记忆棒（闪存盘），用于从能够引导 USB 驱动的机器进行安装。它同样支持启动进入基于“livefs”的救援模式。
 
-作为使用 dvd1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+举一个使用 dvd1 镜像的例子，假设在你的机器上 USB 驱动器显示为 **/dev/da0**，类似下面这样的命令应该可以工作：
 
 ```sh
 # dd if=FreeBSD-14.4-RELEASE-amd64-dvd1.iso \
@@ -65,11 +65,11 @@ FreeBSD 14.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **disc1**
 
-包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+该镜像包含 FreeBSD 基本操作系统。它还支持启动进入基于“livefs”的救援模式。没有预构建的软件包。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
+此外，该镜像也可写入 amd64 架构的 USB 记忆棒（闪存盘），用于从能够引导 USB 驱动的机器进行安装。它同样支持启动进入基于“livefs”的救援模式。没有预构建的软件包。
 
-作为使用 disc1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+举一个使用 disc1 镜像的例子，假设在你的机器上 USB 驱动器显示为 **/dev/da0**，类似下面这样的命令应该可以工作：
 
 ```sh
 # dd if=FreeBSD-14.4-RELEASE-amd64-disc1.iso \
@@ -80,11 +80,11 @@ FreeBSD 14.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **bootonly**
 
-支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
+该镜像支持使用光驱启动机器，但不包含从光盘本身安装 FreeBSD 的发行集。你需要从光盘引导后进行网络安装（例如从 HTTP 或 FTP 服务器）。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于 amd64 架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
+此外，该镜像也可写入 amd64 架构的 USB 记忆棒（闪存盘），用于从能够引导 USB 驱动的机器进行安装。它同样支持启动进入基于“livefs”的救援模式。没有预构建的软件包。
 
-作为使用 bootonly 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+举一个使用 bootonly 镜像的例子，假设在你的机器上 USB 驱动器显示为 **/dev/da0**，类似下面这样的命令应该可以工作：
 
 ```sh
 # dd if=FreeBSD-14.4-RELEASE-amd64-bootonly.iso \
@@ -95,9 +95,9 @@ FreeBSD 14.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **memstick**
 
-可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+该镜像可写入 USB 记忆棒（闪存盘），用于从能够引导 USB 驱动的机器进行安装。它还支持启动进入基于“livefs”的救援模式。没有预构建的软件包。
 
-作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+举一个使用 memstick 镜像的例子，假设在你的机器上 USB 驱动器显示为 **/dev/da0**，类似下面这样的命令应该可以工作：
 
 ```sh
 # dd if=FreeBSD-14.4-RELEASE-amd64-memstick.img \
@@ -108,9 +108,9 @@ FreeBSD 14.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **mini-memstick**
 
-可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
+该镜像可写入 USB 记忆棒（闪存盘），用于引导机器，但介质本身不包含安装发行集，与 bootonly 镜像类似。它还支持启动进入基于“livefs”的救援模式。没有预构建的软件包。
 
-作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+举一个使用 mini-memstick 镜像的例子，假设在你的机器上 USB 驱动器显示为 **/dev/da0**，类似下面这样的命令应该可以工作：
 
 ```sh
 # dd if=FreeBSD-14.4-RELEASE-amd64-mini-memstick.img \
@@ -121,11 +121,11 @@ FreeBSD 14.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 **FreeBSD/arm SD 卡镜像**
 
-可写入 SD 卡用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 5 GB 的 SD 卡。
+这些镜像可写入 SD 卡，用于引导支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装在小至 5 GB 的 SD 卡上。
 
-为方便无控制台访问系统的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 **ssh(1)** 访问。此外，`root` 用户密码设为 `root`；强烈建议获得系统访问权限后立即更改这两位用户的密码。
+为便于没有系统控制台访问权限的用户，默认提供密码为 `freebsd` 的 `freebsd` 用户，可用于 `ssh(1)` 访问。此外，root 用户密码设为 `root`；强烈建议在获得系统访问权限后修改这两个用户的密码。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，使用 **dd(1)** 工具，将 *KERNEL* 替换为系统对应的内核配置名。
+要将 FreeBSD/arm 镜像写入 SD 卡，请使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，将 *KERNEL* 替换为相应系统合适的内核配置名。
 
 ```sh
 # dd if=FreeBSD-14.4-RELEASE-arm64-aarch64-RPI.img \
@@ -134,119 +134,113 @@ FreeBSD 14.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 务必确保目标（`of=`）正确。
 
-amd64（x86_64）、i386（x86_32）、AArch64（arm64）和 RISCV（riscv64）架构还提供预安装的虚拟机镜像，格式包括 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及 raw（未格式化）镜像。
+amd64（x86_64）、i386（x86_32）、AArch64（arm64）和 RISCV（riscv64）架构还提供预装好的虚拟机镜像，格式为 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像，以及原始（未格式化）镜像。
 
-FreeBSD 14.4-RELEASE 还可在以下云托管平台上获取：
+FreeBSD 14.4-RELEASE 还可在以下云托管平台使用：
 
-* FreeBSD Amazon EC2(TM):
+* FreeBSD Amazon EC2:
 
-  FreeBSD/amd64 EC2 AMI ID 可在各区域的 Systems Manager Parameter Store 中使用以下键检索：
+FreeBSD/amd64 的 EC2 AMI ID 可在各区域的 Systems Manager Parameter Store 中使用以下密钥获取：
 
-  ```sh
-          /aws/service/freebsd/amd64/base/ufs/14.4/RELEASE
-          /aws/service/freebsd/amd64/base/zfs/14.4/RELEASE
-          /aws/service/freebsd/amd64/builder/ufs/14.4/RELEASE
-          /aws/service/freebsd/amd64/builder/zfs/14.4/RELEASE
-          /aws/service/freebsd/amd64/cloud-init/ufs/14.4/RELEASE
-          /aws/service/freebsd/amd64/cloud-init/zfs/14.4/RELEASE
-          /aws/service/freebsd/amd64/small/ufs/14.4/RELEASE
-          /aws/service/freebsd/amd64/small/zfs/14.4/RELEASE
-  ```
+```ini
+        /aws/service/freebsd/amd64/base/ufs/14.4/RELEASE
+        /aws/service/freebsd/amd64/base/zfs/14.4/RELEASE
+        /aws/service/freebsd/amd64/builder/ufs/14.4/RELEASE
+        /aws/service/freebsd/amd64/builder/zfs/14.4/RELEASE
+        /aws/service/freebsd/amd64/cloud-init/ufs/14.4/RELEASE
+        /aws/service/freebsd/amd64/cloud-init/zfs/14.4/RELEASE
+        /aws/service/freebsd/amd64/small/ufs/14.4/RELEASE
+        /aws/service/freebsd/amd64/small/zfs/14.4/RELEASE
+```
 
-  AMI 也可在 AWS Marketplace 获取：
+AMI 也可在 AWS Marketplace 获取：
 
-  ```sh
-          https://aws.amazon.com/marketplace/pp/prodview-sxzreyutwngxy (UFS)
-          https://aws.amazon.com/marketplace/pp/prodview-4csbncujmsgbk (ZFS)
-  ```
+```ini
+        https://aws.amazon.com/marketplace/pp/prodview-sxzreyutwngxy (UFS)
+        https://aws.amazon.com/marketplace/pp/prodview-4csbncujmsgbk (ZFS)
+```
 
-  FreeBSD/aarch64 EC2 AMI ID 可在各区域的 Systems Manager Parameter Store 中使用以下键检索：
+FreeBSD/aarch64 的 EC2 AMI ID 可在各区域的 Systems Manager Parameter Store 中使用以下密钥获取：
 
-  ```sh
-          /aws/service/freebsd/arm64/base/ufs/14.4/RELEASE
-          /aws/service/freebsd/arm64/base/zfs/14.4/RELEASE
-          /aws/service/freebsd/arm64/builder/ufs/14.4/RELEASE
-          /aws/service/freebsd/arm64/builder/zfs/14.4/RELEASE
-          /aws/service/freebsd/arm64/cloud-init/ufs/14.4/RELEASE
-          /aws/service/freebsd/arm64/cloud-init/zfs/14.4/RELEASE
-          /aws/service/freebsd/arm64/small/ufs/14.4/RELEASE
-          /aws/service/freebsd/arm64/small/zfs/14.4/RELEASE
-  ```
+```ini
+        /aws/service/freebsd/arm64/base/ufs/14.4/RELEASE
+        /aws/service/freebsd/arm64/base/zfs/14.4/RELEASE
+        /aws/service/freebsd/arm64/builder/ufs/14.4/RELEASE
+        /aws/service/freebsd/arm64/builder/zfs/14.4/RELEASE
+        /aws/service/freebsd/arm64/cloud-init/ufs/14.4/RELEASE
+        /aws/service/freebsd/arm64/cloud-init/zfs/14.4/RELEASE
+        /aws/service/freebsd/arm64/small/ufs/14.4/RELEASE
+        /aws/service/freebsd/arm64/small/zfs/14.4/RELEASE
+```
 
-  AMI 也可在 AWS Marketplace 获取：
+AMI 也可在 AWS Marketplace 获取：
 
-  ```sh
-          https://aws.amazon.com/marketplace/pp/prodview-axdyrrhr6pboq (UFS)
-          https://aws.amazon.com/marketplace/pp/prodview-7xtubzy4v4oo4 (ZFS)
-  ```
+```ini
+        https://aws.amazon.com/marketplace/pp/prodview-axdyrrhr6pboq (UFS)
+        https://aws.amazon.com/marketplace/pp/prodview-7xtubzy4v4oo4 (ZFS)
+```
 
-* Google Compute Engine(TM):
+* Google Compute Engine:
 
-  可使用 `gcloud` 工具部署实例：
+实例可使用 `gcloud` 工具部署：
 
-  ```sh
-        % gcloud compute instances create INSTANCE \
-          --image freebsd-14-4-release-amd64-ufs \
-          --image-project=freebsd-org-cloud-dev
-        % gcloud compute ssh INSTANCE
-  ```
+```sh
+      % gcloud compute instances create INSTANCE \
+        --image freebsd-14-4-release-amd64-ufs \
+        --image-project=freebsd-org-cloud-dev
+      % gcloud compute ssh INSTANCE
+```
 
-  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
+将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-  FreeBSD 镜像也可在 Google Compute Engine(TM) Marketplace 获取：
+FreeBSD 镜像也可在 Google Compute Engine Marketplace 获取：<https://console.cloud.google.com/marketplace/browse?filter=category:os&filter=price:free&q=freebsd>
 
-  <https://console.cloud.google.com/marketplace/browse?filter=category:os&filter=price:free&q=freebsd>
+* Microsoft Azure:
 
-* Microsoft Azure(TM):
-
-  FreeBSD 虚拟机镜像预计即将在 Azure Marketplace 上提供：
-
-  <https://azuremarketplace.microsoft.com/marketplace/apps/thefreebsdfoundation.freebsd-14_4>
+FreeBSD 虚拟机镜像预计很快可在 Azure Marketplace 获取：<https://azuremarketplace.microsoft.com/marketplace/apps/thefreebsdfoundation.freebsd-14_4>
 
 ## 下载
 
-FreeBSD 14.4-RELEASE 可从以下站点通过 https 下载：
+FreeBSD 14.4-RELEASE 可经由 https 从以下站点下载：
 
-* <https://download.freebsd.org/releases/ISO-IMAGES/14.4/>
+* [https://download.freebsd.org/releases/ISO-IMAGES/14.4/](https://download.freebsd.org/releases/ISO-IMAGES/14.4/)
 
-FreeBSD 14.4-RELEASE 虚拟机镜像可从以下地址下载：
+FreeBSD 14.4-RELEASE 虚拟机镜像可从以下位置下载：
 
-* <https://download.freebsd.org/releases/VM-IMAGES/14.4-RELEASE/>
+* [https://download.freebsd.org/releases/VM-IMAGES/14.4-RELEASE/](https://download.freebsd.org/releases/VM-IMAGES/14.4-RELEASE/)
 
-FreeBSD 14.4-RELEASE BASIC-CI 镜像可从以下地址下载：
+FreeBSD 14.4-RELEASE BASIC-CI 镜像可从以下位置下载：
 
-* <https://download.freebsd.org/releases/CI-IMAGES/14.4-RELEASE/>
+* [https://download.freebsd.org/releases/CI-IMAGES/14.4-RELEASE/](https://download.freebsd.org/releases/CI-IMAGES/14.4-RELEASE/)
 
-FreeBSD 14.4-RELEASE OCI 容器镜像可从以下地址下载：
+FreeBSD 14.4-RELEASE OCI 容器镜像可从以下位置下载：
 
-* <https://download.freebsd.org/releases/OCI-IMAGES/14.4-RELEASE/>
+* [https://download.freebsd.org/releases/OCI-IMAGES/14.4-RELEASE/](https://download.freebsd.org/releases/OCI-IMAGES/14.4-RELEASE/)
 
-也可在 Docker 和 GitHub 容器仓库中获取。
+这些镜像也可在 Docker 和 GitHub 容器仓库中获取。
 
-关于安装 FreeBSD 或将现有机器更新到 14.4-RELEASE 的说明，请参阅：
+有关安装 FreeBSD 或将现有机器升级到 14.4-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/14.4R/installation/>
+* [https://www.FreeBSD.org/releases/14.4R/installation/](https://www.freebsd.org/releases/14.4R/installation/)
 
 ## 支持
 
-本点版本 FreeBSD 14.4-RELEASE 将受支持至 2026 年 12 月 31 日。上一版本 FreeBSD 14.3-RELEASE 将于 2026 年 6 月 30 日到达生命周期终点。FreeBSD 14 发布系列将受支持至 2028 年 11 月 30 日。更多支持信息可在以下地址找到：
+本维护版本 FreeBSD 14.4-RELEASE 将支持至 2026 年 12 月 31 日。上一维护版本 FreeBSD 14.3-RELEASE 将于 2026 年 6 月 30 日结束生命周期。FreeBSD 14 发行系列将支持至 2028 年 11 月 30 日。更多支持信息见：
 
-* <https://www.FreeBSD.org/platforms/>
-* <https://www.FreeBSD.org/security/>
+* [https://www.FreeBSD.org/platforms/](https://www.freebsd.org/platforms/)
+* [https://www.FreeBSD.org/security/](https://www.freebsd.org/security/)
 
 ## 致谢
 
-许多公司为支持 FreeBSD 14.4 的发布工程活动捐赠了设备、网络访问或人力，包括：
+许多公司为 FreeBSD 14.4 的发布工程活动捐赠了设备、网络访问权限或人力，包括：
 
-| 供应商 |
-| :----- |
-| [FreeBSD 基金会](https://www.freebsdfoundation.org) |
-| [Juniper Networks](https://www.juniper.net) |
-| [New York Internet](https://www.nyi.net) |
-| [Open Sats Initiative](https://opensats.org) |
-| [Sentex Data Communications](https://www.sentex.ca) |
-| [Tarsnap](https://www.tarsnap.com) |
-| [365 Data Centers](https://365datacenters.com/) |
+* [The FreeBSD Foundation](https://www.freebsdfoundation.org)
+* [Juniper Networks](https://www.juniper.net)
+* [New York Internet](https://www.nyi.net)
+* [Open Sats Initiative](https://opensats.org)
+* [Sentex Data Communications](https://www.sentex.ca)
+* [Tarsnap](https://www.tarsnap.com)
+* [365 Data Centers](https://365datacenters.com)
 
 14.4-RELEASE 的发布工程团队包括：
 
@@ -268,7 +262,7 @@ FreeBSD 14.4-RELEASE OCI 容器镜像可从以下地址下载：
 
 ## 商标
 
-FreeBSD 是 FreeBSD 基金会的注册商标。
+FreeBSD 是 The FreeBSD Foundation 的注册商标。
 
 ## ISO 镜像校验和
 
@@ -276,7 +270,7 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
 
 ### amd64 (x86_64):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-amd64-bootonly.iso) = 331b01eb44f96deb5882d28f2711f3cb455b8a51536df6f5209bae4c4d298fc53136427b5c4d802c84b129fcc43706eb4b11a318bd2aa4cc2ea8146c0e4d6f4a
   SHA512 (FreeBSD-14.4-RELEASE-amd64-bootonly.iso.xz) = 1c5b680a9f3071e180c10b07b39676c84ecfcc882a41d104da16cef84dbdd2c7b08db7398d867d1775f0b054ba9772d625e4eb55fdd94b6b453581bc80ca14e1
   SHA512 (FreeBSD-14.4-RELEASE-amd64-disc1.iso) = 0f7ffc75be1b9393b255ea7ee08dd071029d8d76626c16bf730441b683c4d58b44b3b407bff9d3a6daf1dc6ac636ae0c74c65f8e0d96f5bd6ea36f269d0420d0
@@ -299,11 +293,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-amd64-mini-memstick.img) = 85f2120c9f58aa5f1e8e715731cbfd0083bfaf22ff97d88c69af15ff91ca78f1
   SHA256 (FreeBSD-14.4-RELEASE-amd64-mini-memstick.img.xz) = d24e42c405d09e5522a171ac407773f659716c14881f697d61987e4610232914
 
-```
+```ini
 
 ### i386 (x86):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-i386-bootonly.iso) = 0fdd53abcf9d71538d87fc0babbe479e3cb737a1fc2b2376ad0fdeef5637e2eb8bdd609505d9e76627698f667bf65d37a57218323dc9bf06715aa95b69134d3f
   SHA512 (FreeBSD-14.4-RELEASE-i386-bootonly.iso.xz) = 9f8857012abd14941e564ac3700365c74c82a0e6bf17cd40f3edc85502a368740013c168daa4c64af2e8e5e86a5ba3fa723347b4a3a88f08a570d6a7663782ee
   SHA512 (FreeBSD-14.4-RELEASE-i386-disc1.iso) = 0638b5f957efd7591a62ce9be9ee37ebc2cd8fc8df6d76071ebcb23d26f45a71d35becec7dfd4bdd76cc1f3653e7f304489f3292b40a71f8ada7adadab0fd094
@@ -326,11 +320,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-i386-mini-memstick.img) = 1c6f799bf80cf111444026850b34e7757da2faeac4f3a64cd514f936a375db10
   SHA256 (FreeBSD-14.4-RELEASE-i386-mini-memstick.img.xz) = 46d544fd223ace30d50745602b6ce5a24d01e4081ebd26f9aed3470f5c18183b
 
-```
+```ini
 
 ### aarch64 GENERIC:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-bootonly.iso) = 633635c0a621a2f37ce786a724cdadefc161ea6d03e0bc6a306be2df09e4d511a162e67ee8a666a9a6cbef16b892a2da3eb97ee8f3db1047837969b7975d1f69
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-bootonly.iso.xz) = fb922047b761355736ec81603fc3099074d1f87bc3e4ad7dc8ccc99206ad628e09bca5e98818208e31d7e3fdaaca54d0068cd4b5eae97d44a56325a070190e14
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-disc1.iso) = f958235831ada4f385449f52c1bdf9e45fd20ae913d274ba42b30d7f4b2c6da243591788cbcca8cad09e883ef2cec809a12cfd8ba5cd5933ffcf25c82bde05c8
@@ -353,74 +347,74 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-mini-memstick.img) = 905564f3a814e354023044eca5f44045d477b8304234a69896afecae4e7f188d
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-mini-memstick.img.xz) = bd3e8f8d9781429cd29329ae1b591da23dd4ddcda99e9c72b18883580bba5cca
 
-```
+```ini
 
 ### aarch64 RPI (3/4):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-RPI.img.xz) = c43fc8966cddebd5c5f0609b3154c53768fd5caf11621fae5b0a69c68b1cc22c1f6ff71ba87f32f2aa1fa4080d297c1f5880fbb6ead8d1b180fbb87f0fdcbec7
 
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-RPI.img.xz) = d20a775612362fa94d67585e901af79cabcb2e898d572f3c99fffb44da39186b
 
-```
+```ini
 
 ### aarch64 PINE64:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-PINE64.img.xz) = bf531b0f5f47c717429eced613dcb386b92b3413d58f2e093233ba22dea5481c2cfbe58f82ea372ba1ec4636f2db78ceb1dc7b693f03409c94772e0456c080f3
 
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-PINE64.img.xz) = 3a58b21a2f5aef3cad37a4d7562897e78a5a4f6db5426a1a3edbdebb9b26e08a
 
-```
+```ini
 
 ### aarch64 PINE64-LTS:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = 47f26400c6a83c70f8cee11ca9cb66e1ff0e2d563af7d56da8004c3e718ee2e8036ffc059fb0993103e882f8cdcdcd2e1201d4a85826c26e398a1b134a01dc04
 
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = dc90d45c11bdfd9778a74631510f8c6b120765c52c5defb9fb32f3a772faf0e0
 
-```
+```ini
 
 ### aarch64 PINEBOOK:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-PINEBOOK.img.xz) = 5fa592a9459fef192de5c6221ce9ab5b6f1dc78e142db0ff3c6c24768fa13f2b89581270f3c99e44badf8d396a1c79a5539a20dfabb78206ff6305b8f7b9084c
 
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-PINEBOOK.img.xz) = c326c8db6aaa3d9d5acce65a4d873af9877327623d2bc09f00f40bff90f58fd2
 
-```
+```ini
 
 ### aarch64 ROCK64:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-ROCK64.img.xz) = 847019b4d18d0780a47292ca6cbec5d65403a79618e7389fda2961a462bd036cbcf6103c4e304e4f5510b7bb93d7c868a07a466554145cbd87d5f9e91d3725a2
 
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-ROCK64.img.xz) = 6821095f6be3d39e44d86068f58544a4aa78d8742a4b06f0cbf9933f9c0ed22f
 
-```
+```ini
 
 ### aarch64 ROCKPRO64:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-ROCKPRO64.img.xz) = 4489ab34bf31c44af52df63b14b7df424fcdedadfd5deb4032486c9e16a88c54f70818b1eb6b9fa533f3148189ad858c7a57e41956aea215561d6e568d31694f
 
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-ROCKPRO64.img.xz) = a36ac4a867e7e956fef693dfb23863280e0feacb14a6138ea7bd889dd19254e2
 
-```
+```ini
 
 ### armv7 GENERICSD:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm-armv7-GENERICSD.img.xz) = 227f86df539347e890b8c33f91f18f65e8a5fb29ce37f606396315334bc8ebd59eb3953bf86a3d11c97fb2141454656692e5f18181c9ffa58c7f252c6faf9d59
 
   SHA256 (FreeBSD-14.4-RELEASE-arm-armv7-GENERICSD.img.xz) = 61f04f066487b3a0f6e1fddd2ac50180b71f1496d4f550a6791cb61051bb404a
 
-```
+```ini
 
 ### powerpc:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-bootonly.iso) = 60a337fd8716177910c93e78dbd93121d30a9160bca75d8487a84a543f29e7de739e49cd6c03b85a3e59a6ef249b47de2cac2cdbd9831f98ea5e31e596967e40
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-bootonly.iso.xz) = b35767dd45facf9d3b8dbbfd9f96664b01ea61df9908757a9e2b129bb3e2ed03a4e0ebec877e4d63aec1d139b08f4ae622045b99cc83b5c9915c2f60ef951b4a
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-disc1.iso) = 94cc0ea0d2f8074b3fcdf55270176a9b4e1c2ee7bb719d96d2f6a260c6e732fc973cce5f37f1c4d20a1e45eec7cd8849062a0984bd82515561cb5b5d197faa6d
@@ -431,11 +425,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-powerpc-disc1.iso) = edb3e7843bee9c1d798925faa77456c396371712cb97e18b0ed44997108369b9
   SHA256 (FreeBSD-14.4-RELEASE-powerpc-disc1.iso.xz) = 1d358dad0643dfb7ca2e63910cbec0deb8ae43106a8a74d4a80d91093430d39a
 
-```
+```ini
 
 ### powerpcspe:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpcspe-bootonly.iso) = c1868a60dd2a2a407e8f0ff4eb8f68d38193bd2795488db065c7dce618033a44b3e8dff105a61b0dd222b8538e282f6807bf03e7f868107d96a8979e96997d90
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpcspe-bootonly.iso.xz) = 97235f4012649594c8d3ddb7e9fe0711f2b31cba22cfe3c6f4e3cce8f0ee41dfb07be46fdbf0a7a696217c7a839402bff3e6e7b9548646ba17178a4de0fe6967
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpcspe-disc1.iso) = 773e63d316a294c0fc25c17239c1b25087cce8cca5e17ebabd3306a8dbce2aa3d33c1dcdf0afb35ad34c156f63f277670d06cb47796425dd49340cb8b919a473
@@ -446,11 +440,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-powerpc-powerpcspe-disc1.iso) = cea05f5f3be0f0bbe72d62a8df4102592804475efdf5ab744a54a1e0e87dd5fc
   SHA256 (FreeBSD-14.4-RELEASE-powerpc-powerpcspe-disc1.iso.xz) = b84ddde2050448cb92dab4bfd6535ddaf9513a9a62741e3ff01f3dc25dbff5e6
 
-```
+```ini
 
 ### powerpc64:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpc64-bootonly.iso) = 7322cb0dfb0050a35771bcf1650198bbe62d4c4c0d4f35141654c7dfca1646d71f8ce0639b2ba7617970b635d4352729c37b63432a8785c35c668df7a8a8ec0a
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpc64-bootonly.iso.xz) = 54435a85559b5ac23c90d0f879b0d3838bb29c7b295411eb64fc0c773c08a2f523c8085eebac506a9de891264a22666bd3e036c4e181c57bbcfc40bf20b8ab37
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpc64-disc1.iso) = 2a426d03cd3cd70395cd1a9d1e0321b6323da1994599320fe5c7f2d852c7e0a5fcb04aed2780045fd2abdb943ae963fd85379f2bd9646dc8392ea31ca9b9d0fe
@@ -461,11 +455,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-powerpc-powerpc64-disc1.iso) = 743d2be4d18c942f30ed77edd614cb11c0dedf44e7ef88bfc5193709135154a8
   SHA256 (FreeBSD-14.4-RELEASE-powerpc-powerpc64-disc1.iso.xz) = 03dc340ba36dabe2e6d4413fcde77f98ce2ff49e569083decc470f9b627225ee
 
-```
+```ini
 
 ### powerpc64le:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpc64le-bootonly.iso) = 549179b9702e06ace9c68e1b26feb578c915246414634832d4da0fb59f0679e907883f62dc3a0940624c06efe164cc07659fbe09155beb9f059bc70dd5a02a0e
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpc64le-bootonly.iso.xz) = afd53c189ff5bb607f68fe98e00f641eec5b87513da8c8f550479b1e104a7b029f1341f59121919bd6134d9e98a96d33c2c78ffe8604707223747c6d0238aac3
   SHA512 (FreeBSD-14.4-RELEASE-powerpc-powerpc64le-disc1.iso) = 99ca6362e5cf0854d7ddc94d82e387eae870b01e4a71a7734bcb43c36965b2133d6d969caec4fd6c9802f44790220f73cd50c83690e591a8d00e37cca6623b90
@@ -476,11 +470,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-powerpc-powerpc64le-disc1.iso) = bed02547ffd90aee5b8c2282814acd7d8ef18e443fd3363d6cdc02b42f7a9f37
   SHA256 (FreeBSD-14.4-RELEASE-powerpc-powerpc64le-disc1.iso.xz) = f18a6affc2c6c28af4d29482a64bf38e9f4b4a150eae7297bae8ab3c5fc076b4
 
-```
+```ini
 
 ### riscv64 GENERIC
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-bootonly.iso) = 0adfc3bd5ba75e6fcde1f7c5bef0d6345c7518d38548f625156186cdbaab542bc4f253bd529cfcf0c7fc1c6a4ba31752bbd316c55e9304e2251e3e243361dbcb
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-bootonly.iso.xz) = d4ed17bdd120f82e730eaf243c7897e27048c2eff5e69887c753e484ceefdf4fbc80b74973038ec4a592747061d9eeaf8af1ff5baffcad19a1bc67b65a6a45ea
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-disc1.iso) = c32217b40cc4bcc9b31c67e0ce6c8ebe04cb51b63fdedbe84d649d602eeb56c875fa213ff06f9533775d5d85eceaea0cbd387e6d8eaeb51311c3e5de47730b98
@@ -499,22 +493,22 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-riscv-riscv64-mini-memstick.img) = f6bf42a17ef387bfb3a51abada6a4aa81aea790027fce9e59c97e51d20c09e6e
   SHA256 (FreeBSD-14.4-RELEASE-riscv-riscv64-mini-memstick.img.xz) = ebda69b2bb624a84b0d2588d9274bce0f7b4507b762a524e055ca9d48698cae5
 
-```
+```ini
 
 ### riscv64 GENERICSD:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-GENERICSD.img.xz) = 323cc578ae88da0c0f94480f5dcfb4c3d3f0edb71dc4aaf0e8eb4df6caed8b947a18325b9dc2ce3d97a5b2a4a391b36d02f884633c0549d77229388aca92e602
 
   SHA256 (FreeBSD-14.4-RELEASE-riscv-riscv64-GENERICSD.img.xz) = 27da02df7dcc2c079d671c8353475021e37ee66a92c6a11885bd1b242841e22c
 
-```
+```ini
 
 ## 虚拟机磁盘镜像校验和
 
 ### amd64 (x86_64):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-amd64-BASIC-CLOUDINIT-ufs.qcow2.xz) = 8f1c7ef058259f0bb3d087ae31238021915832b6eb7a7d9bd438ad2c1aca42258c4b09e196bcc1487f0bab55663de28b9c26cc1eb2faa69b06dc7f1aca882af8
   SHA512 (FreeBSD-14.4-RELEASE-amd64-BASIC-CLOUDINIT-ufs.raw.xz) = b3dfed55092a4dfdd682e97bbcebc610c74aebe5931d765ea89894424497cee9fbc69ce040ba298b8ef034867c0ba2393f48767d20e29e2db954ba76d661c3bc
   SHA512 (FreeBSD-14.4-RELEASE-amd64-BASIC-CLOUDINIT-zfs.qcow2.xz) = 86b22a7a5e8cfe4f7ddf7555963852c749cd7e951b5d2e08e3e66cd54a6bdda7b950514a811f452304ae7caf921f41dd1fe5121c8792cd4092fe644d9f5838cb
@@ -549,11 +543,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-amd64.vhd.xz) = 7a66dc7e697ff8a3d72bd02df20742f0f05c72002a44cbf91b789bd641ef0ec2
   SHA256 (FreeBSD-14.4-RELEASE-amd64.vmdk.xz) = df70e7667e6cbb718cdab793c364f14453b0fd2bb98cdb78aa430c920b6d252a
 
-```
+```ini
 
 ### i386 (x86):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-i386-ufs.qcow2.xz) = c04c949910b1bb0fa69d8e91eea4313f5af3f6a4a153437413010b2d5ed17374b52c23d63dbca58eaa5f78da595cca35c507298735eca024eb8d0e13f6c181cd
   SHA512 (FreeBSD-14.4-RELEASE-i386-ufs.raw.xz) = c169fbafef052881e295e3e5a5a82624db47b59db98bd014901ddc0c32ed1d88c20490f40ac9cc57b3e86c841d88510089bc4409a14a0df5d204349cffb49854
   SHA512 (FreeBSD-14.4-RELEASE-i386-ufs.vhd.xz) = 074d4628829da82b2b8c4462dd092e180de0d2eb9f6c434c78ac350556426f482f879b5db75cfd5a4b4552f834f8cd53977bf14c931bb28434ce5ab40bf32ee6
@@ -580,11 +574,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-i386.vhd.xz) = c0dba5125cd9c0205359fc81b09cc5e19da6d1c0302d35720221151d4ec28247
   SHA256 (FreeBSD-14.4-RELEASE-i386.vmdk.xz) = 9e020d0108543390477371db1d37a1c3a86f47265a9a88fbfbe45ea8a631faaf
 
-```
+```ini
 
 ### aarch64 (arm64):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-BASIC-CLOUDINIT-ufs.qcow2.xz) = a0870781153e3725280d7d54586e5cd5705e962ac7a7220567f78e1f639ad7bf9d137aa4d5a6701bc5694093919c4c7e4317b6a72b3b2941e01deb581d5772f6
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-BASIC-CLOUDINIT-ufs.raw.xz) = 4fc40a5b7b89f755cd7ffd90838ccf5100e0786bd40c7e3544a76abdc6827ced49f49313dc626a1d5188acd9a18455e2e21abd4f86028ece8163f05b471968e5
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-BASIC-CLOUDINIT-zfs.qcow2.xz) = 0d6915fcdd6c3e8e01671311e9ecd0cdbc70f1ae5a5ad963253b69dca1835e8a5516b96329f17d71ba2d45537ffe864203fa9be4eb71b280a1884d0613c8f234
@@ -619,11 +613,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64.vhd.xz) = 1dc6047ac1ed24564cf27c0b3e3262e1b8afc413c10b0c23fcecbafb13d8eff8
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64.vmdk.xz) = 3a6210a53ccd919cf080e77b36fd87639b1636e8e35fe2cbad46cae404761750
 
-```
+```ini
 
 ### riscv64:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-ufs.qcow2.xz) = a1588d5a6e353787964ec15e3082c8241745162aa172f0f85cc97ee7621692250aa5dfe9ed1a311913fac0238ad356dfb81ef42a0cc43ff95690c78e6769e6de
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-ufs.raw.xz) = a138338e55dd587c49a2df079af19a58d871d54e2ff4c106db6e6fef3dd9588595bcc2850afabc006e6a3084defa4fe80cbd57130b873e7018c9f708b92eecad
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-ufs.vhd.xz) = ac5d999d43499de78c8b910de6e11d75688e84ee9ff18cf9334ede3b062442b48d34fa6e5fe6977f923fcf5fbb9b6eeb530c8059171ac1b0d7972528b8c5fd55
@@ -650,35 +644,35 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-riscv-riscv64.vhd.xz) = 5a53f3574b652500da38c6202af63bec76d70e51aa0af6c0a55b020e6061add5
   SHA256 (FreeBSD-14.4-RELEASE-riscv-riscv64.vmdk.xz) = 3d595b490d4e1fcc6d4ba3611939c3c274faccb216c03b8671b4b0ba5415d8ad
 
-```
+```ini
 
 ### amd64 (x86_64) BASIC-CI:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-amd64-BASIC-CI-ufs.raw.xz) = ce57a9ec6f68735f57369b3db54b0278456e1944579cd52f9e6a84a15cbf2ea5eb5d4c0a26a67dd49b6eccd1d3c024f1e5daed0be9c1827bc4078ec6fd88f3e7
   SHA512 (FreeBSD-14.4-RELEASE-amd64-BASIC-CI.raw.xz) = ce57a9ec6f68735f57369b3db54b0278456e1944579cd52f9e6a84a15cbf2ea5eb5d4c0a26a67dd49b6eccd1d3c024f1e5daed0be9c1827bc4078ec6fd88f3e7
 
   SHA256 (FreeBSD-14.4-RELEASE-amd64-BASIC-CI-ufs.raw.xz) = 627937af554eb6522891875ddc8cf5b86b40e9a12143c1b951f830b3f691de49
   SHA256 (FreeBSD-14.4-RELEASE-amd64-BASIC-CI.raw.xz) = 627937af554eb6522891875ddc8cf5b86b40e9a12143c1b951f830b3f691de49
 
-```
+```ini
 
 ### aarch64 (arm64) BASIC-CI:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-BASIC-CI-ufs.raw.xz) = 490a8a529cecd629c1f07e9d2c83062781f0737e6e7a9b2ac28bd3f7dee537f04250ef08c9979bd9660d20ebcdd295735f7a9a83a5fe0a7c466d1c3f3080ffe7
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-BASIC-CI.raw.xz) = 490a8a529cecd629c1f07e9d2c83062781f0737e6e7a9b2ac28bd3f7dee537f04250ef08c9979bd9660d20ebcdd295735f7a9a83a5fe0a7c466d1c3f3080ffe7
 
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-BASIC-CI-ufs.raw.xz) = 7654109696015cae14267eee4d04be904a3c17a3a2bedcb872ef015343eeda2b
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-BASIC-CI.raw.xz) = 7654109696015cae14267eee4d04be904a3c17a3a2bedcb872ef015343eeda2b
 
-```
+```ini
 
-## OCI 容器校验和
+## OCI 容器镜像校验和
 
 ### amd64 (x86_64):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-amd64-container-image-dynamic.txz) = c72ba5c2a31436e97a0ac82521274020befcb3024b5a1994370e3cece64cd7bdf16fdf1a00c8c628ae691b7665177618ec74fa89168e2302ebefcb343dc5b1d6
   SHA512 (FreeBSD-14.4-RELEASE-amd64-container-image-runtime.txz) = 2c58ad1f7fec0336167cca59c81222e1ccaa8e10cc66aae486d310fe0967c7edc7132ae9eba963adc94dd173a44e521e057525f3829ad9a4bcffe2b1b7cfff87
   SHA512 (FreeBSD-14.4-RELEASE-amd64-container-image-static.txz) = 6658dd917f856472ae819f9826394bbaa215260e7cf34f44f49ed59cf214e7bd8caac41933348783e7062ca25905b7b5e1cdef89acf3297c9cf26b5f654f929e
@@ -687,11 +681,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-amd64-container-image-runtime.txz) = 484dfcaf6a435a5940b1517cc213b63428032966c3f8f1d5044cfb5dc5ce8a1d
   SHA256 (FreeBSD-14.4-RELEASE-amd64-container-image-static.txz) = 9b61c1f53cc12e7fc461b3026aa5947d73ccee079cbfc91ec664fbcf9d2a2c60
 
-```
+```ini
 
 ### i386 (x86):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-i386-container-image-dynamic.txz) = 19698751042567d491cfa79f5b239bef5605881e52e27eb4877f2c383e854c796521ec02e2e9d68a04349202ee26523105fe59cf6eb49adf85e698d1ba43c0c0
   SHA512 (FreeBSD-14.4-RELEASE-i386-container-image-runtime.txz) = d3e0c1e890e6f442cee634a8ee6541922cb8799403160c47e4319e2db00dfa55e1dcaa355e893efc112145ff5d3eba8b8efaa688d8a8b2d0cbbf04461d30184f
   SHA512 (FreeBSD-14.4-RELEASE-i386-container-image-static.txz) = 6ad4d229b11c7a775270acd57ead366f770666507fb5e2067c572089104e427a05868341b6de4107e14a227949c4970435ffc44bb077175f8116384f2749394c
@@ -700,11 +694,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-i386-container-image-runtime.txz) = 5baab2dd83163426830d50557e779c94b5bffb0496aa1219bc95d0e84cbef957
   SHA256 (FreeBSD-14.4-RELEASE-i386-container-image-static.txz) = ff52fe0234ce0f126546630a1db8a5e07fd924c8c6aa26765f7b8dabd8bc346d
 
-```
+```ini
 
 ### aarch64 (arm64):
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-container-image-dynamic.txz) = 573a6d256569f1cb0aa9fa17bf571f0a8efe3b49b17387cd3839b2e9a74b20b6774430a601ac8961868916cac44e08238b4beca2828935e2f26ec5104719d0f0
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-container-image-runtime.txz) = bf30d76d5c8a4765bf15a4d567dc46da00b148f3ce5639bbd3fb70a6af89839c5e33d85a918faecfb98d3e82998d61efd613dd1cf315796b71905c9803d2c8f7
   SHA512 (FreeBSD-14.4-RELEASE-arm64-aarch64-container-image-static.txz) = 7b280d0e632351d1f05b25cb5cb922de7f0b6ccdd29b8cc93b2fb5ff31bdff41e4c58ea8aa81e3fe6e8132b7d320caf63c4ee78a4e986afd57c94f1e48c2b517
@@ -713,11 +707,11 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-container-image-runtime.txz) = f900f3c448e59b41bc2909b335d4a602e64755dde5a11653ce7728f3def92c51
   SHA256 (FreeBSD-14.4-RELEASE-arm64-aarch64-container-image-static.txz) = c7edd227c8ae8f2963efa05871a0e5ac29990b45f7dd10e6739e6d3f5aba164f
 
-```
+```ini
 
 ### riscv64:
 
-```sh
+```ini
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-container-image-dynamic.txz) = 34cbb7907e89aaa1122e66272ef3752e232b0d8177a92e4254ccef65fc9c1f47b4f46df65f144c85753438c216cc2fe818b48d6d88245dfbe9729ba8f65abe75
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-container-image-runtime.txz) = cba95e19c57399e9dcbc9b240874e9e3ecfb0061b6a3e020c131703a30df88160fd414e73780f692e80f177df351ca8b4afa31a8d3d37bbb00236abeba236f83
   SHA512 (FreeBSD-14.4-RELEASE-riscv-riscv64-container-image-static.txz) = 76cf52f6e376849ab315f56ed94cca8b83e97de33411f71a7ebe7812fe374f8b339204139e6f2433c268741ceb6c68244ad4e4dc5b64625955f1a31d010fa0b3
@@ -726,6 +720,7 @@ FreeBSD 14.4-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
   SHA256 (FreeBSD-14.4-RELEASE-riscv-riscv64-container-image-runtime.txz) = 65f88bcc6ff355eebac1d3f9005262d096f38b8739f13b270f065dac008e2930
   SHA256 (FreeBSD-14.4-RELEASE-riscv-riscv64-container-image-static.txz) = 47d66082086e3e6e91c18afaae9f6ddec74c9306ba091ca0e24bdac3bfc55a07
 
-```
+```ini
 
-喜欢 FreeBSD？请向 FreeBSD 基金会[捐款](https://www.freebsdfoundation.org/donate/)，支持本次及未来的发行！
+喜欢 FreeBSD 吗？
+用 [捐赠](https://www.freebsdfoundation.org/donate/) 向 FreeBSD 基金会捐款，以支持本发行版及后续发行版！

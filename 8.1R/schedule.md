@@ -2,7 +2,7 @@
 
 ## 引言
 
-这是 FreeBSD 8.1 的发布计划。关于发布工程流程的更多信息，请参阅网站上的 [发布工程](https://www.freebsd.org/releng/) 部分。
+这是 FreeBSD 8.1 的发布计划。关于发布工程流程的更多信息，请参阅网站上的[发布工程](https://www.freebsd.org/releng/)部分。
 
 关于即将发布的版本和已知问题的常规讨论应发送至公开的 [freebsd-current 邮件列表](mailto:FreeBSD-current@FreeBSD.org)。[MFC](https://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/freebsd-glossary.html#mfc-glossary) 请求应发送至 [re@FreeBSD.org](mailto:re@FreeBSD.org)。
 
@@ -18,8 +18,8 @@
 | RC1 | 2010 年 6 月 11 日 | 2010 年 6 月 14 日 | 第一个发布候选版本。 |
 | RC2 | 2010 年 6 月 25 日 | 2010 年 6 月 26 日 | 第二个发布候选版本。 |
 | RELEASE 构建 | 2010 年 7 月 9 日 | 2010 年 7 月 17 日 | 8.1-RELEASE 构建。 |
-| RELEASE 公告 | TBD | 2010 年 7 月 23 日 | 8.1-RELEASE 新闻稿。 |
-| 移交安全团队 | TBD | 2010 年 7 月 30 日 | RELENG_8_1 分支在公告后一至两周内移交给 FreeBSD 安全官团队。 |
+| RELEASE 公告 | 待定 | 2010 年 7 月 23 日 | 8.1-RELEASE 新闻稿。 |
+| 移交安全团队 | 待定 | 2010 年 7 月 30 日 | RELENG_8_1 分支在公告后一至两周内移交给 FreeBSD 安全官团队。 |
 
 ## 内部状态 / TODO
 

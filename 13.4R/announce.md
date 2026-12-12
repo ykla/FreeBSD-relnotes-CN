@@ -4,7 +4,6 @@
 
 FreeBSD 发布工程团队很高兴地宣布 FreeBSD 13.4-RELEASE 现已发布。由于本次发布处于旧版稳定分支的后期，新增功能较少；重点主要在于维护。因此，自 13.3-RELEASE 以来的更改主要由缺陷修复、驱动程序更新和外部维护软件的新版本组成。
 
-
 完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
 * <https://www.FreeBSD.org/releases/13.4R/relnotes/>
@@ -19,7 +18,6 @@ FreeBSD 发布工程团队很高兴地宣布 FreeBSD 13.4-RELEASE 现已发布�
 FreeBSD 13.4-RELEASE 现已支持 amd64、i386、powerpc、powerpc64、powerpc64le、powerpcspe、armv6、armv7、aarch64 和 riscv64 架构。
 
 FreeBSD 13.4-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。
-
 
 所需文件可按以下说明下载。
 

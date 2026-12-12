@@ -10,7 +10,7 @@ FreeBSD 15.0-RELEASE 的发行说明汇总了 15-STABLE 开发线上对 FreeBSD 
 
 本文档包含 FreeBSD 15.0-RELEASE 的发行说明。它描述了 FreeBSD 最近新增、变更或删除的特性，并提供了一些从旧版 FreeBSD 升级的说明。
 
-这些发行说明所适用的“release”发行版，代表 15-STABLE 开发分支上介于 14.0-RELEASE 与未来 15.1-RELEASE 之间的最新节点。关于此分支上预构建二进制“release”发行版的信息，可在 [https://www.FreeBSD.org/releases/](https://www.FreeBSD.org/releases/) 找到。有关获取此（或其他）FreeBSD“release”发行版的更多信息，可参阅 [FreeBSD 手册](https://docs.freebsd.org/en/books/handbook/) 的附录 [获取 FreeBSD](https://docs.freebsd.org/en/books/handbook/mirrors)。
+这些发行说明所对应的“release”发行版，是 15-STABLE 开发分支上介于 14.0-RELEASE 与未来 15.1-RELEASE 之间的最新节点。关于此分支上预构建二进制“release”发行版的信息，可在 [https://www.FreeBSD.org/releases/](https://www.FreeBSD.org/releases/) 找到。有关获取此（或其他）FreeBSD“release”发行版的更多信息，可参阅 [FreeBSD 手册](https://docs.freebsd.org/en/books/handbook/) 的附录 [获取 FreeBSD](https://docs.freebsd.org/en/books/handbook/mirrors)。
 
 建议所有用户在安装 FreeBSD 之前查阅发行勘误。勘误文档会随发行周期后期或发行之后发现的“最新”信息更新。通常，它包含已知缺陷、安全公告以及文档更正。FreeBSD 15.0-RELEASE 的最新勘误可在 FreeBSD 网站上找到。
 
@@ -26,7 +26,7 @@ FreeBSD 15.0-RELEASE 的发行说明汇总了 15-STABLE 开发线上对 FreeBSD 
 
 ### 从分发集升级
 
-使用 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 实用程序支持在快照与 RELEASE 版本之间进行二进制升级。请参阅特定发行版的升级流程 [FreeBSD 15.0-RELEASE 升级信息](https://www.freebsd.org/releases/15.0R/installation/#upgrade-binary)，更多细节见 FreeBSD 手册中的[二进制升级流程](https://docs.freebsd.org/en/books/handbook/cutting-edge/#freebsdupdate-upgrade)。该过程会更新未修改的用户空间工具，以及作为官方 FreeBSD 发行版一部分分发的未修改 GENERIC 内核。[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 实用程序要求待升级的主机具备 Internet 连接。
+使用 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 实用程序支持在快照与 RELEASE 版本之间进行二进制升级。请参阅针对特定发行版的升级流程，即 [FreeBSD 15.0-RELEASE 升级信息](https://www.freebsd.org/releases/15.0R/installation/#upgrade-binary)，更多细节见 FreeBSD 手册中的[二进制升级流程](https://docs.freebsd.org/en/books/handbook/cutting-edge/#freebsdupdate-upgrade)。该过程会更新未修改的用户空间工具，以及作为官方 FreeBSD 发行版一部分分发的未修改 GENERIC 内核。[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 实用程序要求待升级的主机具备 Internet 连接。
 
 ### 从软件包升级
 
@@ -132,7 +132,7 @@ c368ec8d05654bdaad34742c1d75b9b150bfc3892838cef32f6e5b036b0c0605 /usr/share/keys
 | [FreeBSD-EN-24:10:zfs](https://www.freebsd.org/security/advisories/FreeBSD-EN-24:10.zfs.asc) | 2024 年 6 月 19 日 | ZFS 中的内核内存泄露 |
 | [FreeBSD-EN-24:11:ldns](https://www.freebsd.org/security/advisories/FreeBSD-EN-24:11.ldns.asc) | 2024 年 6 月 19 日 | LDNS 使用在 resolv.conf 中被注释掉的名称服务器 |
 | [FreeBSD-EN-24:12:killpg](https://www.freebsd.org/security/advisories/FreeBSD-EN-24:12.killpg.asc) | 2024 年 6 月 19 日 | killpg 中的锁序反转导致活锁 |
-| [FreeBSD-EN-24:13:libc++](https://www.freebsd.org/security/advisories/FreeBSD-EN-24:13.libc%2B%2B.asc) | 2024 年 6 月 19 日 | 传递给堆分配的 std::string delete 的大小不正确 |
+| [FreeBSD-EN-24:13:libc++](https://www.freebsd.org/security/advisories/FreeBSD-EN-24:13.libc%2B%2B.asc) | 2024 年 6 月 19 日 | 在 delete 堆分配的 `std::string` 时传递了错误的大小 |
 | [FreeBSD-EN-24:14:ifconfig](https://www.freebsd.org/security/advisories/FreeBSD-EN-24:14.ifconfig.asc) | 2024 年 8 月 7 日 | ifconfig 子网掩码分配不正确 |
 | [FreeBSD-EN-24:15:calendar](https://www.freebsd.org/security/advisories/FreeBSD-EN-24:15.calendar.asc) | 2024 年 9 月 4 日 | [cron(8)](https://man.freebsd.org/cgi/man.cgi?query=cron&sektion=8&format=html) / [periodic(8)](https://man.freebsd.org/cgi/man.cgi?query=periodic&sektion=8&format=html) 会话登录 |
 | [FreeBSD-EN-24:16:pf](https://www.freebsd.org/security/advisories/FreeBSD-EN-24:16.pf.asc) | 2024 年 9 月 19 日 | pf 中的 ICMPv6 状态处理不正确 |
@@ -158,7 +158,7 @@ c368ec8d05654bdaad34742c1d75b9b150bfc3892838cef32f6e5b036b0c0605 /usr/share/keys
 
 ## 架构
 
-i386、armv6 和 32 位 powerpc 这些历史悠久的 32 位硬件平台已退役。32 位应用程序支持通过这些平台各自的 64 位平台中的 32 位兼容模式得以延续。armv7 平台仍是最后一个受支持的 32 位平台。感谢它们多年来的服务。
+i386、armv6 和 32 位 powerpc 这些历史悠久的 32 位硬件平台已退役。32 位应用程序支持通过各自 64 位平台上的 32 位兼容模式得以延续。armv7 平台仍是最后一个受支持的 32 位平台。感谢它们多年来的服务。
 
 ## 用户空间
 
@@ -206,7 +206,7 @@ Kerberos v5 认证服务 [krb5kdc(8)](https://man.freebsd.org/cgi/man.cgi?query=
 
 [grep(1)](https://man.freebsd.org/cgi/man.cgi?query=grep&sektion=1&format=html) 实用程序在递归搜索时不再默认跟随符号链接。这与手册页中记录的行为一致。[fc12c191c087](https://cgit.freebsd.org/src/commit/?id=fc12c191c087)
 
-[mdo(1)](https://man.freebsd.org/cgi/man.cgi?query=mdo&sektion=1&format=html) 实用程序现在支持完整指定目标凭据中的所有用户和组。为方便起见，除了完整显式指定之外，它还允许先从一个为所有属性提供默认值的基线出发（该基线可以是密码数据库中某个用户的登录凭据，也可以是当前凭据），然后有选择地修改这些属性。手册页已更新，以描述新选项及其交互方式。[4ffcb1a4a99c](https://cgit.freebsd.org/src/commit/?id=4ffcb1a4a99c)（由 FreeBSD 基金会；Google LLC（2025 年编程之夏）赞助）
+[mdo(1)](https://man.freebsd.org/cgi/man.cgi?query=mdo&sektion=1&format=html) 实用程序现在支持完整指定目标凭据中的所有用户和组。为方便起见，除了完整显式指定之外，它还允许先以一个为所有属性提供默认值的基线为起点（该基线可以是密码数据库中某个用户的登录凭据，也可以是当前凭据），然后有选择地修改这些属性。手册页已更新，以描述新选项及其交互方式。[4ffcb1a4a99c](https://cgit.freebsd.org/src/commit/?id=4ffcb1a4a99c)（由 FreeBSD 基金会；Google LLC（2025 年编程之夏）赞助）
 
 以单用户模式引导时，[init(8)](https://man.freebsd.org/cgi/man.cgi?query=init&sektion=8&format=html) 现在会将工作目录切换到 **/root**，仅在必要时回退到 **/**。不再安装指向 **/root/.profile** 的 **/.profile** 链接。[b4b91207ab6f](https://cgit.freebsd.org/src/commit/?id=b4b91207ab6f)、[ca771d7ae527](https://cgit.freebsd.org/src/commit/?id=ca771d7ae527)
 
@@ -238,7 +238,7 @@ One True Awk（[awk(1)](https://man.freebsd.org/cgi/man.cgi?query=awk&sektion=1&
 
 [jemalloc(3)](https://man.freebsd.org/cgi/man.cgi?query=jemalloc&sektion=3&format=html) 库已更新至 5.3.0 版本。[c43cad871720](https://cgit.freebsd.org/src/commit/?id=c43cad871720)
 
-[bmake(1)](https://man.freebsd.org/cgi/man.cgi?query=bmake&sektion=1&format=html) 构建系统已升级至 20250804，带来许多调试方面的改进、诸如检测并拒绝 `gmake` 语法的缺陷修复，以及诸如将 `-j` 的浮点参数用作可用 CPU 数倍数的特性改进。
+[bmake(1)](https://man.freebsd.org/cgi/man.cgi?query=bmake&sektion=1&format=html) 构建系统已升级至 20250804，带来许多调试方面的改进，包括检测并拒绝 `gmake` 语法等缺陷修复，以及将 `-j` 的浮点参数用作可用 CPU 数倍数等特性改进。
 
 [sendmail(8)](https://man.freebsd.org/cgi/man.cgi?query=sendmail&sektion=8&format=html) 套件已升级至 8.18.1 版本，解决了 CVE-2023-51765。[58ae50f31e95](https://cgit.freebsd.org/src/commit/?id=58ae50f31e95)
 
@@ -316,7 +316,7 @@ C 库中的许多字符串和内存操作现在在 amd64 系统上可用时使�
 
 [setgroups(2)](https://man.freebsd.org/cgi/man.cgi?query=setgroups&sektion=2&format=html) 和 [getgroups(2)](https://man.freebsd.org/cgi/man.cgi?query=getgroups&sektion=2&format=html) 系统调用以及 [initgroups(3)](https://man.freebsd.org/cgi/man.cgi?query=initgroups&sektion=3&format=html) 库函数已作变更，避免设置或报告有效组 ID，现在只处理附加组。此变更的主要目的是通过与 Linux/glibc、OpenBSD、NetBSD 及基于 illumos 的系统保持兼容，从而避免未来的安全问题。因此，几乎所有可移植应用程序都应已符合这一新行为，并将继续正常工作，甚至在这一过程中得到修复（例如，参见 [239e8c98636a](https://cgit.freebsd.org/src/commit/?id=239e8c98636a) 中影响 OpenSSH 的一个例子）。不过，出于谨慎，建议移植者、系统管理员和用户审计其使用 [setgroups(2)](https://man.freebsd.org/cgi/man.cgi?query=setgroups&sektion=2&format=html)、[getgroups(2)](https://man.freebsd.org/cgi/man.cgi?query=getgroups&sektion=2&format=html) 和 [initgroups(3)](https://man.freebsd.org/cgi/man.cgi?query=initgroups&sektion=3&format=html) 的应用程序，注意以下几点。应用程序必须在 [setgroups(2)](https://man.freebsd.org/cgi/man.cgi?query=setgroups&sektion=2&format=html) 或 [initgroups(3)](https://man.freebsd.org/cgi/man.cgi?query=initgroups&sektion=3&format=html) 之外，同时使用 [setgid(2)](https://man.freebsd.org/cgi/man.cgi?query=setgid&sektion=2&format=html) 或 [setegid(2)](https://man.freebsd.org/cgi/man.cgi?query=setegid&sektion=2&format=html) 来设置有效组 ID。它们不得对 [getgroups(2)](https://man.freebsd.org/cgi/man.cgi?query=getgroups&sektion=2&format=html) 返回数组的第一个元素作特殊处理，而应将其视为普通的附加组。更多信息请参阅 [setgroups(2)](https://man.freebsd.org/cgi/man.cgi?query=setgroups&sektion=2&format=html)、[getgroups(2)](https://man.freebsd.org/cgi/man.cgi?query=getgroups&sektion=2&format=html) 和 [initgroups(3)](https://man.freebsd.org/cgi/man.cgi?query=initgroups&sektion=3&format=html) 手册页中新增的 SECURITY CONSIDERATIONS 章节。已提供兼容性系统调用和库函数，因此在 FreeBSD 14 或更早系统上编译的二进制文件和库将继续完全按照以前的方式工作。[9da2fe96ff2e](https://cgit.freebsd.org/src/commit/?id=9da2fe96ff2e)、[8878569103a3](https://cgit.freebsd.org/src/commit/?id=8878569103a3)、[7132fb5edbc9](https://cgit.freebsd.org/src/commit/?id=7132fb5edbc9)、[2932e6f59bff](https://cgit.freebsd.org/src/commit/?id=2932e6f59bff)、[8878569103a3](https://cgit.freebsd.org/src/commit/?id=8878569103a3)（由 FreeBSD 基金会赞助）
 
-`libc` 包含兼容函数，可运行针对旧版 FreeBSD 编译的可执行文件和库。这些兼容函数本身若使用兼容性系统调用，将无法正确引用它们，导致运行时行为异常。此问题已修复。[47f5f89dbd27](https://cgit.freebsd.org/src/commit/?id=47f5f89dbd27)（由 FreeBSD 基金会赞助）
+`libc` 包含兼容函数，可运行针对旧版 FreeBSD 编译的可执行文件和库。这些兼容函数本身若使用兼容性系统调用，将无法正确引用它们，导致运行时行为异常。此问题修复完成。[47f5f89dbd27](https://cgit.freebsd.org/src/commit/?id=47f5f89dbd27)（由 FreeBSD 基金会赞助）
 
 [readdir_r(3)](https://man.freebsd.org/cgi/man.cgi?query=readdir_r&sektion=3&format=html) 函数已弃用，并可能在未来的发行版中移除。在程序中使用它将在编译期和链接期产生警告。[2bd157bc732a](https://cgit.freebsd.org/src/commit/?id=2bd157bc732a)（由 Klara, Inc. 赞助）
 
@@ -352,17 +352,17 @@ FreeBSD 项目现在发布兼容 OCI 的容器镜像。[8a688fcc242e](https://cg
 
 FreeBSD 项目现在发布 Oracle Cloud Infrastructure 镜像。更多信息请参阅 [Oracle Cloud Infrastructure FreeBSD 列表](https://cloudmarketplace.oracle.com/marketplace/app/freebsd-release)。[77b296a2582b](https://cgit.freebsd.org/src/commit/?id=77b296a2582b)
 
-Amazon EC2 云中的 “shutdown” 和 “reboot” API 现在可用于 arm64（“Graviton”）实例。[28b881840df7](https://cgit.freebsd.org/src/commit/?id=28b881840df7)（由 Amazon 赞助）
+Amazon EC2 云中的“shutdown”和“reboot” API 现在可用于 arm64（“Graviton”）实例。[28b881840df7](https://cgit.freebsd.org/src/commit/?id=28b881840df7)（由 Amazon 赞助）
 
 若干缺陷修复与配置变更共同实现了 x86 和 arm64（“Graviton”）EC2 实例上的设备热插拔。[ce9a34b1614e](https://cgit.freebsd.org/src/commit/?id=ce9a34b1614e)、[55c3348ed78f](https://cgit.freebsd.org/src/commit/?id=55c3348ed78f)、[d70bac252d30](https://cgit.freebsd.org/src/commit/?id=d70bac252d30)（由 Amazon 赞助）
 
 从较早 FreeBSD 发行版升级 EC2 实例的用户应在 **/boot/loader.conf** 中设置 `hw.pci.intx_reroute=0` 和 `debug.acpi.quirks="56"`。
 
-FreeBSD 项目现在发布 “small” EC2 镜像；即 “base” 镜像去除调试符号、测试、32 位库、LLDB 调试器、Amazon SSM Agent 和 AWS CLI 后的版本。[953142d6baf3](https://cgit.freebsd.org/src/commit/?id=953142d6baf3)（由 Amazon 赞助）
+FreeBSD 项目现在发布“small”EC2 镜像；即“base”镜像去除调试符号、测试、32 位库、LLDB 调试器、Amazon SSM Agent 和 AWS CLI 后的版本。[953142d6baf3](https://cgit.freebsd.org/src/commit/?id=953142d6baf3)（由 Amazon 赞助）
 
-FreeBSD 项目现在发布 “builder” EC2 镜像；这类镜像引导进入内存盘，将干净的 “base” 镜像解压到根磁盘（挂载于 **/mnt**）以便在创建 AMI 之前进行定制。[584265890303](https://cgit.freebsd.org/src/commit/?id=584265890303)（由 Amazon 赞助）
+FreeBSD 项目现在发布“builder”EC2 镜像；这类镜像引导进入内存盘，将干净的“base”镜像解压到根磁盘（挂载于 **/mnt**）以便在创建 AMI 之前进行定制。[584265890303](https://cgit.freebsd.org/src/commit/?id=584265890303)（由 Amazon 赞助）
 
-FreeBSD “base” EC2 镜像现在的引导速度比相应的 14.0-RELEASE 镜像快最多 76%，其中 arm64（“Graviton”）实例的改进最大。
+FreeBSD“base”EC2 镜像现在的引导速度比相应的 14.0-RELEASE 镜像快最多 76%，其中 arm64（“Graviton”）实例的改进最大。
 
 EC2 AMI 不再默认为 SSH 生成 RSA 主机密钥。若需要支持非常古老的 SSH 客户端，可通过在 **/etc/rc.conf** 中设置 `sshd_rsa_enable="YES"` 重新启用 RSA 主机密钥生成。[0aabcd75dbc2](https://cgit.freebsd.org/src/commit/?id=0aabcd75dbc2)（由 Amazon 赞助）
 
@@ -384,7 +384,7 @@ powerpc 上实现了 `fpu_kern_enter` 和 `fpu_kern_leave` 例程，从而可在
 
 现在可通过 [jail_set(2)](https://man.freebsd.org/cgi/man.cgi?query=jail_set&sektion=2&format=html) 和 [jail_get(2)](https://man.freebsd.org/cgi/man.cgi?query=jail_get&sektion=2&format=html) 中的 Jail 描述符，以及新增的 `jail_attach_jd(2)` 和 `jail_remove_jd(2)` 系统调用来访问 Jail。这样便能通过文件描述符接口操作 Jail，避免 Jail ID 固有的竞态条件，还可选择控制 Jail 的生命周期。[851dc7f859c2](https://cgit.freebsd.org/src/commit/?id=851dc7f859c2)
 
-Jail 和 Jail 描述符现在有相关联的 [kevent(2)](https://man.freebsd.org/cgi/man.cgi?query=kevent&sektion=2&format=html) 过滤器，可用于跟踪 Jail 的创建、变更、附加和移除。[1bd74d201a53](https://cgit.freebsd.org/src/commit/?id=1bd74d201a53)、[9d7f89ef2607](https://cgit.freebsd.org/src/commit/?id=9d7f89ef2607)
+Jail 和 Jail 描述符现在有对应的 [kevent(2)](https://man.freebsd.org/cgi/man.cgi?query=kevent&sektion=2&format=html) 过滤器，可用于跟踪 Jail 的创建、变更、附加和移除。[1bd74d201a53](https://cgit.freebsd.org/src/commit/?id=1bd74d201a53)、[9d7f89ef2607](https://cgit.freebsd.org/src/commit/?id=9d7f89ef2607)
 
 为 MAC 模块的 Jail 参数新增了通用的 `mac` 节点。今后所有 MAC 模块的 Jail 参数都将出现在该节点下。MAC 的入门介绍请参阅 [mac(4)](https://man.freebsd.org/cgi/man.cgi?query=mac&sektion=4&format=html)。首个使用者是 [mac_do(4)](https://man.freebsd.org/cgi/man.cgi?query=mac_do&sektion=4&format=html)。[5041b20503db](https://cgit.freebsd.org/src/commit/?id=5041b20503db)、[f3a06ced2568](https://cgit.freebsd.org/src/commit/?id=f3a06ced2568)（由 FreeBSD 基金会赞助）
 
@@ -406,11 +406,11 @@ vnet [sysctl(9)](https://man.freebsd.org/cgi/man.cgi?query=sysctl&sektion=9&form
 
 [sound(4)](https://man.freebsd.org/cgi/man.cgi?query=sound&sektion=4&format=html) 中的 `unit.*` 代码已停用，作为其中一部分，`hw.snd.maxunit` [loader(8)](https://man.freebsd.org/cgi/man.cgi?query=loader&sektion=8&format=html) 可调参数也已移除。[25723d66369f](https://cgit.freebsd.org/src/commit/?id=25723d66369f)（由 FreeBSD 基金会赞助）
 
-部分 AMD GPU 用户在使用 `drm-kmod` Ports 中的 amdgpu DRM 驱动（自 v5.15 起，即 **graphics/drm-515-kmod** Port）时所经历的逐渐变慢和卡死问题已修复。已知受影响的主要是搭载 Green Sardine、Polaris 10 和 20 以及 Vega 芯片的显卡用户。较新的 Intel 显卡（第 13 代及以后）也可能受到影响。[718d1928f874](https://cgit.freebsd.org/src/commit/?id=718d1928f874)、[4ca9190251bb](https://cgit.freebsd.org/src/commit/?id=4ca9190251bb)、[986edb19a49c](https://cgit.freebsd.org/src/commit/?id=986edb19a49c)、[9d1f3ce79d85](https://cgit.freebsd.org/src/commit/?id=9d1f3ce79d85)、[da257e519bc0](https://cgit.freebsd.org/src/commit/?id=da257e519bc0)（由 FreeBSD 基金会赞助）
+修复了部分 AMD GPU 用户在使用 `drm-kmod` Ports 中的 amdgpu DRM 驱动（自 v5.15 起，即 **graphics/drm-515-kmod** Port）时所经历的逐渐变慢和卡死问题。已知受影响的主要是搭载 Green Sardine、Polaris 10 和 20 以及 Vega 芯片的显卡用户。较新的 Intel 显卡（第 13 代及以后）也可能受到影响。[718d1928f874](https://cgit.freebsd.org/src/commit/?id=718d1928f874)、[4ca9190251bb](https://cgit.freebsd.org/src/commit/?id=4ca9190251bb)、[986edb19a49c](https://cgit.freebsd.org/src/commit/?id=986edb19a49c)、[9d1f3ce79d85](https://cgit.freebsd.org/src/commit/?id=9d1f3ce79d85)、[da257e519bc0](https://cgit.freebsd.org/src/commit/?id=da257e519bc0)（由 FreeBSD 基金会赞助）
 
 遍历内存域（NUMA）的代码在多个方面得到改进和修复，特别是降低了 DRM 驱动某些图形操作的延迟。[da257e519bc0](https://cgit.freebsd.org/src/commit/?id=da257e519bc0)、[83ad6d8d8eee](https://cgit.freebsd.org/src/commit/?id=83ad6d8d8eee)、[b15ff7214020](https://cgit.freebsd.org/src/commit/?id=b15ff7214020)（由 FreeBSD 基金会赞助）
 
-有效组 ID 现在存储在 `struct cred` 的新字段 `cr_gid` 中，并不再从 `cr_groups[]` 的第一个元素存放，`cr_groups[]` 现在只包含附加组。所有使用 `cr_groups[0]` 的下游及树外模块都必须改用 `cr_gid`；而周边代码中遍历 `cr_groups[]` 元素时排除 `cr_groups[0]` 的部分（即只想处理附加组的代码）也需要调整，因为附加组现在从 `&cr_groups[0]` 而不是 `&cr_groups[1]` 开始。需要同时兼容 15.0 和更早版本的代码可以使用 `cr_gid`（此前也以宏的形式存在），并通过判断 `&cr_groups[0] != &cr_gid` 的真值来确定如何正确遍历附加组。[be1f7435ef218b1df35](https://cgit.freebsd.org/src/commit/?id=be1f7435ef218b1df35)（由 FreeBSD 基金会赞助）
+有效组 ID 现在存储在 `struct cred` 的新字段 `cr_gid` 中，不再作为 `cr_groups[]` 的第一个元素存放，`cr_groups[]` 现在只包含附加组。所有使用 `cr_groups[0]` 的下游及树外模块都必须改用 `cr_gid`；而周边代码中遍历 `cr_groups[]` 元素时排除 `cr_groups[0]` 的部分（即只想处理附加组的代码）也需要调整，因为附加组现在从 `&cr_groups[0]` 而不是 `&cr_groups[1]` 开始。需要同时兼容 15.0 和更早版本的代码可以使用 `cr_gid`（此前也以宏的形式存在），并通过判断 `&cr_groups[0] != &cr_gid` 的真值来确定如何正确遍历附加组。[be1f7435ef218b1df35](https://cgit.freebsd.org/src/commit/?id=be1f7435ef218b1df35)（由 FreeBSD 基金会赞助）
 
 默认情况下，非特权进程不再能调试、调度或向子 Jail 中属于同一 UID 的进程发送信号。新增 [jail(8)](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8&format=html) 设置 `allow.unprivileged_parent_tampering`，用于在父 Jail 与子 Jail 中同一 UID 预期为同一用户的场景下恢复以前的行为。[8a5ceebece0311bc411](https://cgit.freebsd.org/src/commit/?id=8a5ceebece0311bc411)
 
@@ -426,7 +426,7 @@ vnet [sysctl(9)](https://man.freebsd.org/cgi/man.cgi?query=sysctl&sektion=9&form
 
 ### 设备驱动
 
-[tty(4)](https://man.freebsd.org/cgi/man.cgi?query=tty&sektion=4&format=html) 终端接口现在有 `IUTF8` 标志，可启用正确的 UTF-8 退格处理，默认设置，与默认的 UTF-8 locale 相适配。[bb830e346bd5](https://cgit.freebsd.org/src/commit/?id=bb830e346bd5)
+[tty(4)](https://man.freebsd.org/cgi/man.cgi?query=tty&sektion=4&format=html) 终端接口现在有 `IUTF8` 标志，该标志默认启用，可进行正确的 UTF-8 退格处理，与默认的 UTF-8 locale 相适配。[bb830e346bd5](https://cgit.freebsd.org/src/commit/?id=bb830e346bd5)
 
 现为 Intel E800 系列中支持 100 Gb/s 运行的 [ice(4)](https://man.freebsd.org/cgi/man.cgi?query=ice&sektion=4&format=html) 以太网控制器提供驱动。该驱动已升级至 1.43.2-k 版本。[38a1655adcb3](https://cgit.freebsd.org/src/commit/?id=38a1655adcb3)（由 Intel Corporation 赞助）
 
@@ -452,7 +452,7 @@ amd64 上现在支持多个 PCI MCFG 区域，从而可访问域（段）号不�
 
 新增对 ACPI GPIO _AEI 对象的支持。[1db6ffb2a482](https://cgit.freebsd.org/src/commit/?id=1db6ffb2a482)（由 Amazon 赞助）
 
-[nvme(4)](https://man.freebsd.org/cgi/man.cgi?query=nvme&sektion=4&format=html) 与 [nvmecontrol(8)](https://man.freebsd.org/cgi/man.cgi?query=nvmecontrol&sektion=8&format=html) 现已在所有架构上启用。[24687a65dd7f](https://cgit.freebsd.org/src/commit/?id=24687a65dd7f)、[aba2d7f89dcf](https://cgit.freebsd.org/src/commit/?id=aba2d7f89dcf)（由 Chelsio Communications and Netflix 赞助）
+[nvme(4)](https://man.freebsd.org/cgi/man.cgi?query=nvme&sektion=4&format=html) 与 [nvmecontrol(8)](https://man.freebsd.org/cgi/man.cgi?query=nvmecontrol&sektion=8&format=html) 现已在所有架构上启用。[24687a65dd7f](https://cgit.freebsd.org/src/commit/?id=24687a65dd7f)、[aba2d7f89dcf](https://cgit.freebsd.org/src/commit/?id=aba2d7f89dcf)（由 Chelsio Communications 与 Netflix 赞助）
 
 [mpi3mr(4)](https://man.freebsd.org/cgi/man.cgi?query=mpi3mr&sektion=4&format=html) 驱动版本已更新至 8.14.0.2.0。[e6d4b221ba7c](https://cgit.freebsd.org/src/commit/?id=e6d4b221ba7c)
 
@@ -527,7 +527,7 @@ IBM PC 软盘控制器 [fdc(4)](https://man.freebsd.org/cgi/man.cgi?query=fdc&se
 
 新增 Solaris 风格的扩展属性（在 NFSv4 中称为命名属性）。目前只有 ZFS（具体而言是将 `xattr` 属性设为 `dir` 的文件系统数据集）和 NFSv4 支持它们。这些属性以常规文件的形式呈现在目录中。更多信息请参阅 [named_attribute(7)](https://man.freebsd.org/cgi/man.cgi?query=named_attribute&sektion=7&format=html)。[2ec2ba7e232d](https://cgit.freebsd.org/src/commit/?id=2ec2ba7e232d)、[df58e8b1506f](https://cgit.freebsd.org/src/commit/?id=df58e8b1506f)、[f61844833ee8](https://cgit.freebsd.org/src/commit/?id=f61844833ee8)、[b1b607bd200f](https://cgit.freebsd.org/src/commit/?id=b1b607bd200f)、[ee95e4d02dbd](https://cgit.freebsd.org/src/commit/?id=ee95e4d02dbd)
 
-新增通过 TCP 传输访问远程 NVMe over Fabrics 控制器的支持。[nvmecontrol(8)](https://man.freebsd.org/cgi/man.cgi?query=nvmecontrol&sektion=8&format=html) 中新增的命令用于建立与远程控制器的连接。连接建立后，将移交给 [nvmf(4)](https://man.freebsd.org/cgi/man.cgi?query=nvmf&sektion=4&format=html) 内核模块，由其创建 `nvme__X__` 设备并将远程命名空间导出为 [nda(4)](https://man.freebsd.org/cgi/man.cgi?query=nda&sektion=4&format=html) 磁盘。[a1eda74167b5](https://cgit.freebsd.org/src/commit/?id=a1eda74167b5)、[1058c12197ab](https://cgit.freebsd.org/src/commit/?id=1058c12197ab)（由 Chelsio Communications 赞助）
+新增通过 TCP 传输访问远程 NVMe over Fabrics 控制器的支持。[nvmecontrol(8)](https://man.freebsd.org/cgi/man.cgi?query=nvmecontrol&sektion=8&format=html) 中新增的命令用于建立与远程控制器的连接。连接建立后，将移交给 [nvmf(4)](https://man.freebsd.org/cgi/man.cgi?query=nvmf&sektion=4&format=html) 内核模块，由其创建 `nvmeX` 设备并将远程命名空间导出为 [nda(4)](https://man.freebsd.org/cgi/man.cgi?query=nda&sektion=4&format=html) 磁盘。[a1eda74167b5](https://cgit.freebsd.org/src/commit/?id=a1eda74167b5)、[1058c12197ab](https://cgit.freebsd.org/src/commit/?id=1058c12197ab)（由 Chelsio Communications 赞助）
 
 新增通过 TCP 传输向远程 NVMe over Fabrics 主机导出命名空间的支持。[nvmft(4)](https://man.freebsd.org/cgi/man.cgi?query=nvmft&sektion=4&format=html) 内核模块为 CAM 目标层新增前端，将 [ctl(4)](https://man.freebsd.org/cgi/man.cgi?query=ctl&sektion=4&format=html) LUN 作为 NVMe 命名空间导出给远程主机。[ctld(8)](https://man.freebsd.org/cgi/man.cgi?query=ctld&sektion=8&format=html) 守护进程现在除 iSCSI 目标外还支持 NVMe 控制器，并负责接受传入的连接请求以及将已连接的队列对移交给 [nvmft(4)](https://man.freebsd.org/cgi/man.cgi?query=nvmft&sektion=4&format=html)。[a15f7c96a276](https://cgit.freebsd.org/src/commit/?id=a15f7c96a276)、[66b5296f1b29](https://cgit.freebsd.org/src/commit/?id=66b5296f1b29)（由 Chelsio Communications 赞助）
 
@@ -571,7 +571,7 @@ inode 数量超过 2G 的卷上 UFS 的可靠性得到显著提升。根本问�
 
 本节介绍引导加载器、引导菜单及其他与引导相关的变更。
 
-通过 [loader.conf(5)](https://man.freebsd.org/cgi/man.cgi?query=loader.conf&sektion=5&format=html) 中可选的 `loader_gfx` 变量，图形系统上可再次启用 ASCII [loader(8)](https://man.freebsd.org/cgi/man.cgi?query=loader&sektion=8&format=html) 艺术字。[bef6d85b6de5](https://cgit.freebsd.org/src/commit/?id=bef6d85b6de5)
+通过 [loader.conf(5)](https://man.freebsd.org/cgi/man.cgi?query=loader.conf&sektion=5&format=html) 中可选的 `loader_gfx` 变量，图形系统上可再次启用 ASCII [loader(8)](https://man.freebsd.org/cgi/man.cgi?query=loader&sektion=8&format=html) 字符画。[bef6d85b6de5](https://cgit.freebsd.org/src/commit/?id=bef6d85b6de5)
 
 [loader(8)](https://man.freebsd.org/cgi/man.cgi?query=loader&sektion=8&format=html) 现在会在其他配置文件之后读取 `local_loader_conf_files` 变量中列出的本地配置文件，该变量默认为 **/boot/loader.conf.local**。[a25531db0fc2](https://cgit.freebsd.org/src/commit/?id=a25531db0fc2)
 
@@ -615,9 +615,9 @@ netgraph 的 [ng_ipfw(4)](https://man.freebsd.org/cgi/man.cgi?query=ng_ipfw&sekt
 
 [pf(4)](https://man.freebsd.org/cgi/man.cgi?query=pf&sektion=4&format=html) 包过滤器新增运行时 [loader.conf(5)](https://man.freebsd.org/cgi/man.cgi?query=loader.conf&sektion=5&format=html) 可调参数 `net.pf.default_to_drop`，以及编译期选项 `PF_DEFAULT_TO_DROP`，使默认规则为丢弃。[7f7ef494f11d](https://cgit.freebsd.org/src/commit/?id=7f7ef494f11d)、[3965be101c43](https://cgit.freebsd.org/src/commit/?id=3965be101c43)
 
-[pf(4)](https://man.freebsd.org/cgi/man.cgi?query=pf&sektion=4&format=html) 新增 route-to 池选项 “prefer-ipv6-nexthop”，可通过 IPv6 网关路由 IPv4 数据包。[65c318630123](https://cgit.freebsd.org/src/commit/?id=65c318630123)、[d2761422eb0a](https://cgit.freebsd.org/src/commit/?id=d2761422eb0a)（由 InnoGames GmbH 赞助）
+[pf(4)](https://man.freebsd.org/cgi/man.cgi?query=pf&sektion=4&format=html) 新增 route-to 池选项“prefer-ipv6-nexthop”，可通过 IPv6 网关路由 IPv4 数据包。[65c318630123](https://cgit.freebsd.org/src/commit/?id=65c318630123)、[d2761422eb0a](https://cgit.freebsd.org/src/commit/?id=d2761422eb0a)（由 InnoGames GmbH 赞助）
 
-[pf(4)](https://man.freebsd.org/cgi/man.cgi?query=pf&sektion=4&format=html) 现在支持 OpenBSD 风格的 NAT 语法。可在 “pass” 和 “match” 规则中使用 “nat-to”、“rdr-to” 和 “binat-to”。旧的 “nat on ...” 语法仍可使用。[e0fe26691fc9](https://cgit.freebsd.org/src/commit/?id=e0fe26691fc9)（由 InnoGames GmbH 赞助）
+[pf(4)](https://man.freebsd.org/cgi/man.cgi?query=pf&sektion=4&format=html) 现在支持 OpenBSD 风格的 NAT 语法。可在“pass”和“match”规则中使用“nat-to”、“rdr-to”和“binat-to”。旧的“nat on ...”语法仍可使用。[e0fe26691fc9](https://cgit.freebsd.org/src/commit/?id=e0fe26691fc9)（由 InnoGames GmbH 赞助）
 
 [pfsync(4)](https://man.freebsd.org/cgi/man.cgi?query=pfsync&sektion=4&format=html) 协议已更新，以同步多个缺失的属性。这修复了带 route-to、af-to、rtable、dummynet、标签和 scrub 选项的状态同步。若需与较早版本的 FreeBSD 同步，可通过 `ifconfig pfsync0 version $VERSION` 配置协议版本，其中 $VERSION 对于 13.X 发行版为 1301，对于 14.X 为 1400。在运行 FreeBSD 15.0 的主机之间同步时默认为 1500。[99475087d63b](https://cgit.freebsd.org/src/commit/?id=99475087d63b)（由 InnoGames GmbH 赞助）
 
@@ -665,7 +665,7 @@ LinuxKPI 802.11 兼容层 [linuxkpi_wlan(4)](https://man.freebsd.org/cgi/man.cgi
 
 [bhyve(4)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=4&format=html) 和 [vmm(4)](https://man.freebsd.org/cgi/man.cgi?query=vmm&sektion=4&format=html) 现在支持 arm64 和 riscv 平台。**sysutils/u-boot-bhyve-arm64** 和 **sysutils/u-boot-bhyve-riscv** Port 提供了在这些平台上使用的引导加载器。[47e073941f4e](https://cgit.freebsd.org/src/commit/?id=47e073941f4e)、[d3916eace506](https://cgit.freebsd.org/src/commit/?id=d3916eace506)（由 Arm Ltd；Innovate UK；FreeBSD 基金会；University Politehnica of Bucharest 赞助）
 
-[bhyve(8)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=8&format=html) 现在支持 “slirp” 网络后端，可实现非特权用户网络。目前仅支持到客体的入站连接，不支持从客体发起的出站连接。该特性需要 **net/libslirp** Port。[c5359e2af5ab](https://cgit.freebsd.org/src/commit/?id=c5359e2af5ab)（由 Innovate UK 赞助）
+[bhyve(8)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=8&format=html) 现在支持“slirp”网络后端，可实现非特权用户网络。目前仅支持到客体的入站连接，不支持从客体发起的出站连接。该特性需要 **net/libslirp** Port。[c5359e2af5ab](https://cgit.freebsd.org/src/commit/?id=c5359e2af5ab)（由 Innovate UK 赞助）
 
 [bhyve(8)](https://man.freebsd.org/cgi/man.cgi?query=bhyve&sektion=8&format=html) 现在可为客体内存配置 NUMA 拓扑。此外，还可为每个客体 NUMA 域定义 [domainset(9)](https://man.freebsd.org/cgi/man.cgi?query=domainset&sektion=9&format=html) 策略，其中可指定用于承载各客体 NUMA 域客体物理内存的宿主内存，类似于 [cpuset(1)](https://man.freebsd.org/cgi/man.cgi?query=cpuset&sektion=1&format=html) 的 `-n` 选项。目前仅支持 amd64 客体。[f1d705d4f431](https://cgit.freebsd.org/src/commit/?id=f1d705d4f431)
 
@@ -687,7 +687,7 @@ Linux [inotify(2)](https://man.freebsd.org/cgi/man.cgi?query=inotify&sektion=2&f
 
 ## 多媒体
 
-音频栈获得许多改进，包括 [mixer(8)](https://man.freebsd.org/cgi/man.cgi?query=mixer&sektion=8&format=html) 中的热切换支持，以及新增 [mididump(1)](https://man.freebsd.org/cgi/man.cgi?query=mididump&sektion=1&format=html)。[cf9d2fb18433](https://cgit.freebsd.org/src/commit/?id=cf9d2fb18433)（由 FreeBSD 基金会赞助）[7224e9f2d4af](https://cgit.freebsd.org/src/commit/?id=7224e9f2d4af)（由 FreeBSD 基金会赞助）
+音频栈获得许多改进，包括 [mixer(8)](https://man.freebsd.org/cgi/man.cgi?query=mixer&sektion=8&format=html) 中的热切换支持，以及新增 [mididump(1)](https://man.freebsd.org/cgi/man.cgi?query=mididump&sektion=1&format=html)。[cf9d2fb18433](https://cgit.freebsd.org/src/commit/?id=cf9d2fb18433)、[7224e9f2d4af](https://cgit.freebsd.org/src/commit/?id=7224e9f2d4af)（由 FreeBSD 基金会赞助）
 
 新增实用程序 [sndctl(8)](https://man.freebsd.org/cgi/man.cgi?query=sndctl&sektion=8&format=html)，将查看和操作音频设备设置（sysctl、**/dev/sndstat**）的各种接口集中到一个实用程序中，其控件驱动的接口与 `mixer(8)` 类似。[44e5a0150835](https://cgit.freebsd.org/src/commit/?id=44e5a0150835)、[9a37f1024ceb](https://cgit.freebsd.org/src/commit/?id=9a37f1024ceb)（由 FreeBSD 基金会赞助）
 
@@ -721,7 +721,7 @@ Linux [inotify(2)](https://man.freebsd.org/cgi/man.cgi?query=inotify&sektion=2&f
 
 在新增将多个用户和组作为单条规则目标的支持（这导致规则语法变更）的过程中，[mac_do(4)](https://man.freebsd.org/cgi/man.cgi?query=mac_do&sektion=4&format=html) 手册页经过大幅修订。特别是新增了 JAIL SUPPORT 和 SECURITY CONSIDERATIONS 章节。[bc201841d139](https://cgit.freebsd.org/src/commit/?id=bc201841d139)（由 FreeBSD 基金会赞助）
 
-在记录完整指定目标凭据中所有用户和组这一新支持的过程中，[mdo(1)](https://man.freebsd.org/cgi/man.cgi?query=mdo&sektion=1&format=html) 手册页的现有内容得到充实。现在它具有更长的引言和一个新的 SECURITY CONSIDERATIONS 章节。[20ebb6ec5ac0](https://cgit.freebsd.org/src/commit/?id=20ebb6ec5ac0)（由 FreeBSD 基金会；Google LLC（2025 年编程之夏）赞助）
+在记录完整指定目标凭据中所有用户和组这一新支持的过程中，[mdo(1)](https://man.freebsd.org/cgi/man.cgi?query=mdo&sektion=1&format=html) 手册页的现有内容得到充实。现在它具有更长的引言，并新增了 SECURITY CONSIDERATIONS 章节。[20ebb6ec5ac0](https://cgit.freebsd.org/src/commit/?id=20ebb6ec5ac0)（由 FreeBSD 基金会；Google LLC（2025 年编程之夏）赞助）
 
 以太网交换机控制器 [mtkswitch(4)](https://man.freebsd.org/cgi/man.cgi?query=mtkswitch&sektion=4&format=html)、[ip17x(4)](https://man.freebsd.org/cgi/man.cgi?query=ip17x&sektion=4&format=html)、[ar40xx(4)](https://man.freebsd.org/cgi/man.cgi?query=ar40xx&sektion=4&format=html) 和 [e6000sw(4)](https://man.freebsd.org/cgi/man.cgi?query=e6000sw&sektion=4&format=html) 获得了初步的手册页。[37f00bc257d](https://cgit.freebsd.org/src/commit/?id=37f00bc257d)、[f750a114d2c](https://cgit.freebsd.org/src/commit/?id=f750a114d2c)、[91c975c3913](https://cgit.freebsd.org/src/commit/?id=91c975c3913)、[6da793a8caa](https://cgit.freebsd.org/src/commit/?id=6da793a8caa)
 

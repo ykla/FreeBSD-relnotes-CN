@@ -14,7 +14,7 @@ FreeBSD 是一款基于 4.4 BSD Lite 的操作系统，适用于 AMD64 和 Intel
 
 本 FreeBSD 发行版包含运行此类系统所需的全部内容，包括内核和基本系统中所有实用工具的完整源代码。安装源代码发行版后，可通过一条命令从头重新编译整个系统，这使其成为学生、研究人员或单纯想了解系统工作原理的用户的理想选择。
 
-本项目还提供大量第三方移植软件集合（Ports），便于获取和安装所有你喜爱的传统 UNIX 实用工具。每个 Port 由一组脚本组成，用于检索、配置、构建和安装某个软件，只需一条命令即可完成。超过 24,000 个 Port，从编辑器到编程语言再到图形应用程序，使 FreeBSD 成为功能强大且全面的操作环境，远超许多商业版 UNIX 所提供的功能。大多数 Port 还提供预编译的软件包，可通过安装程序快速安装。
+本项目还提供大量第三方移植软件集合（即“Ports 集合”），便于获取和安装所有你喜爱的传统 UNIX 实用工具。每个 Port 由一组脚本组成，用于检索、配置、构建和安装某个软件，只需一条命令即可完成。超过 24,000 个 Port，从编辑器到编程语言再到图形应用程序，使 FreeBSD 成为功能强大且全面的操作环境，远超许多商业版 UNIX 所提供的功能。大多数 Port 还提供预编译的软件包，可通过安装程序快速安装。
 
 ## 目标受众
 
@@ -22,7 +22,7 @@ FreeBSD 是一款基于 4.4 BSD Lite 的操作系统，适用于 AMD64 和 Intel
 
 ## 获取 FreeBSD
 
-FreeBSD 可通过多种方式获取。本节重点介绍主要用于获取完整 FreeBSD 发行版的方式，而非更新现有安装。
+FreeBSD 可通过多种方式获取。本节重点介绍主要用于获取完整 FreeBSD 发行版的那些方式，而非更新现有安装。
 
 ### CDROM 和 DVD
 
@@ -54,7 +54,7 @@ FreeBSD -RELEASE 发行版可从多家出版商订购 CDROM 或 DVD。这通常�
 
 作为主要由志愿者推动的项目，FreeBSD 项目始终欢迎愿意提供帮助的人手——期望实现的增强功能远多于实现这些功能所拥有的时间。如需就技术问题联系开发者或提供帮助，请联系 [freebsd-hackers 邮件列表](https://lists.freebsd.org/mailman/listinfo/freebsd-hackers)。
 
-上述邮件列表的流量可能较大。如果你的邮件访问速度较慢或费用较高，或只关注重大公告，可订阅 [freebsd-announce 邮件列表](https://lists.freebsd.org/mailman/listinfo/freebsd-announce)。
+请注意，这些邮件列表的流量可能*非常*大。如果你的邮件访问速度较慢或费用较高，或只关注重大公告，可订阅 [freebsd-announce 邮件列表](https://lists.freebsd.org/mailman/listinfo/freebsd-announce)。
 
 所有公共邮件列表均可供任何希望加入的人订阅。访问 [FreeBSD Mailman 信息页面](https://lists.freebsd.org/mailman/listinfo)，可获取关于加入各列表、访问归档等的更多信息。此外还有许多面向特定兴趣小组的邮件列表此处未提及；更多信息可从 Mailman 页面或 FreeBSD 网站的 [邮件列表](https://www.freebsd.org/support/#mailing-list) 部分获取。
 
@@ -101,7 +101,7 @@ FreeBSD -RELEASE 发行版可从多家出版商订购 CDROM 或 DVD。这通常�
 
 ### 书籍和文章
 
-FreeBSD 项目维护的两个非常实用的 FreeBSD 相关信息集合是 *FreeBSD 手册* 和 *FreeBSD FAQ*（常见问题解答）。[手册](https://docs.freebsd.org/en/books/handbook/) 和 [FAQ](https://docs.freebsd.org/en/books/faq/) 的在线版本可从 [FreeBSD 文档页面](https://docs.freebsd.org/) 或其镜像获取。如果安装 `doc` 发行版，可使用 Web 浏览器本地阅读手册和 FAQ。特别地，手册包含 FreeBSD 安装的分步指南。
+FreeBSD 项目维护的两个极为实用的 FreeBSD 相关信息集合是 *FreeBSD 手册* 和 *FreeBSD FAQ*（常见问题解答）。[手册](https://docs.freebsd.org/en/books/handbook/) 和 [FAQ](https://docs.freebsd.org/en/books/faq/) 的在线版本可从 [FreeBSD 文档页面](https://docs.freebsd.org/) 或其镜像获取。如果安装 `doc` 发行版，可使用 Web 浏览器在本地阅读手册和 FAQ。特别地，手册包含 FreeBSD 安装的分步指南。
 
 FreeBSD 项目维护的若干联机书籍和文章涵盖更专门的 FreeBSD 相关主题。这些材料涵盖广泛的主题，从邮件列表的有效使用，到 FreeBSD 与其他操作系统的双启动，再到新提交者的指南。与手册和 FAQ 一样，这些文档可从 FreeBSD 文档页面或 `doc` 发行版获取。
 
@@ -111,4 +111,4 @@ FreeBSD 项目维护的若干联机书籍和文章涵盖更专门的 FreeBSD 相
 
 FreeBSD 是世界各地数百甚至数千人累计工作的成果，他们投入了无数时间来完成本发行版。完整的 FreeBSD 开发者和贡献者列表，请参阅 FreeBSD 网站或其任何镜像上的 [FreeBSD 贡献者](https://docs.freebsd.org/en/articles/contributors/)。
 
-同时特别感谢全世界数以千计的 FreeBSD 用户和测试者，没有他们，本发行版将无法实现。
+此外，特别感谢全世界数以千计的 FreeBSD 用户和测试者，没有他们，本发行版将无法实现。

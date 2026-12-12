@@ -6,21 +6,21 @@ FreeBSD 发布工程团队很高兴地宣布 FreeBSD 12.3-RELEASE 现已发布�
 
 部分亮点如下：
 
-* 多项网络驱动程序更新。
-* 多项上游贡献软件更新。
-* 多项用户空间应用程序改进和内核错误修复。
-* 以及更多……
+- 多项网络驱动更新。
+- 多项上游贡献软件更新。
+- 多项用户空间应用程序改进和内核缺陷修复。
+- 以及更多……
 
-完整的新功能和已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
+完整的新功能与已知问题列表，请参阅在线发行说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/12.3R/relnotes/>
-* <https://www.FreeBSD.org/releases/12.3R/errata/>
+- [https://www.FreeBSD.org/releases/12.3R/relnotes/](https://www.FreeBSD.org/releases/12.3R/relnotes/)
+- [https://www.FreeBSD.org/releases/12.3R/errata/](https://www.FreeBSD.org/releases/12.3R/errata/)
 
 关于 FreeBSD 发布工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+- [https://www.FreeBSD.org/releng/](https://www.FreeBSD.org/releng/)
 
-## 献辞
+## 献词
 
 FreeBSD 项目将 FreeBSD 12.3-RELEASE 献给 Ian Lepore 以示纪念。
 
@@ -30,15 +30,15 @@ FreeBSD 12.3-RELEASE 现已支持 amd64、i386、powerpc、powerpc64、sparc64�
 
 FreeBSD 12.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明下载。
 
-本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 校验和。
+本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 哈希值。
 
 发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/12.3R/signatures/>
+- [https://www.FreeBSD.org/releases/12.3R/signatures/](https://www.FreeBSD.org/releases/12.3R/signatures/)
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/12.3R/announce.asc>
+- [https://www.FreeBSD.org/releases/12.3R/announce.asc](https://www.FreeBSD.org/releases/12.3R/announce.asc)
 
 发行版所提供镜像的用途如下：
 
@@ -117,9 +117,9 @@ FreeBSD 12.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 可写入 SD 卡并用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 512Mb 的 SD 卡上。
 
-为方便没有控制台访问权限的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设置为 `root`，强烈建议在获得系统访问权限后立即更改这两个用户的密码。
+为方便没有控制台访问权限的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 `ssh(1)` 访问。此外，`root` 用户密码设置为 `root`，强烈建议在获得系统访问权限后立即更改这两个用户的密码。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，请使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，将 *KERNEL* 替换为系统对应的内核配置名称。
+要将 FreeBSD/arm 镜像写入 SD 卡，请使用 `dd(1)` 工具，并将 *KERNEL* 替换为系统对应的内核配置名。
 
 ```sh
 # dd if=FreeBSD-12.3-RELEASE-arm-armv6-KERNEL.img \
@@ -128,126 +128,127 @@ FreeBSD 12.3-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架
 
 务必确保目标（`of=`）正确。
 
-FreeBSD 12.3-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD 介质。提供 FreeBSD 12.3 相关产品的供应商之一是：
+FreeBSD 12.3-RELEASE 也可从多家供应商处购买 CD-ROM 或 DVD。将提供基于 FreeBSD 12.3 产品的供应商之一是：
 
-* FreeBSD Mall, Inc. <https://www.freebsdmall.com>
+- FreeBSD Mall, Inc. [https://www.freebsdmall.com](https://www.freebsdmall.com)
 
-预安装的虚拟机镜像也可用于 amd64（x86_64）、i386（x86_32）和 AArch64（arm64）架构，提供 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像格式，以及原始（未格式化）镜像。
+amd64（x86_64）、i386（x86_32）和 AArch64（arm64）架构还提供预安装的虚拟机镜像，格式包括 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像，以及 raw（未格式化）镜像。
 
-FreeBSD 12.3-RELEASE amd64 还可在以下云托管平台上使用：
+FreeBSD 12.3-RELEASE amd64 还可在以下云托管平台上获取：
 
-* FreeBSD/amd64 Amazon EC2(TM):
-FreeBSD/amd64 EC2 AMI 在以下区域可用：
+- FreeBSD/amd64 Amazon EC2(TM)：AMI 可在以下区域获取：
 
-```sh
-  af-south-1 region: ami-0eb5b520bc6ffdf3c
-  eu-north-1 region: ami-049a940cffe531b08
-  ap-south-1 region: ami-0ce01cde4f9be6450
-  eu-west-3 region: ami-0ea2db3e85025dcfa
-  eu-west-2 region: ami-0265b59a89510e50f
-  eu-south-1 region: ami-0d3fa75e54398c77c
-  eu-west-1 region: ami-0d5cd35746013f7e3
-  ap-northeast-3 region: ami-00a2c8bfc41fbbcc1
-  ap-northeast-2 region: ami-0df9578e64d2a7ad8
-  me-south-1 region: ami-046b86645e3576f9b
-  ap-northeast-1 region: ami-09e3ff0f870e14442
-  sa-east-1 region: ami-072830fc32709dca5
-  ca-central-1 region: ami-03a70893a7eb10727
-  ap-east-1 region: ami-0cda17669412af91b
-  ap-southeast-1 region: ami-0c8858a5e3610b112
-  ap-southeast-2 region: ami-003a185d6bc902f22
-  eu-central-1 region: ami-08d7faf045c4b7a52
-  us-east-1 region: ami-0762f1426163a4437
-  us-east-2 region: ami-046c54f1c7e8cd30b
-  us-west-1 region: ami-051d9d9e981f07e53
-  us-west-2 region: ami-0c29a972614f0eaa0
-```
+  ```sh
+    af-south-1 region: ami-0eb5b520bc6ffdf3c
+    eu-north-1 region: ami-049a940cffe531b08
+    ap-south-1 region: ami-0ce01cde4f9be6450
+    eu-west-3 region: ami-0ea2db3e85025dcfa
+    eu-west-2 region: ami-0265b59a89510e50f
+    eu-south-1 region: ami-0d3fa75e54398c77c
+    eu-west-1 region: ami-0d5cd35746013f7e3
+    ap-northeast-3 region: ami-00a2c8bfc41fbbcc1
+    ap-northeast-2 region: ami-0df9578e64d2a7ad8
+    me-south-1 region: ami-046b86645e3576f9b
+    ap-northeast-1 region: ami-09e3ff0f870e14442
+    sa-east-1 region: ami-072830fc32709dca5
+    ca-central-1 region: ami-03a70893a7eb10727
+    ap-east-1 region: ami-0cda17669412af91b
+    ap-southeast-1 region: ami-0c8858a5e3610b112
+    ap-southeast-2 region: ami-003a185d6bc902f22
+    eu-central-1 region: ami-08d7faf045c4b7a52
+    us-east-1 region: ami-0762f1426163a4437
+    us-east-2 region: ami-046c54f1c7e8cd30b
+    us-west-1 region: ami-051d9d9e981f07e53
+    us-west-2 region: ami-0c29a972614f0eaa0
+  ```
 
-这些 AMI ID 可从各区域的 Systems Manager Parameter Store 中使用以下键检索：
+  AMI 也可在 Amazon Marketplace 获取：[https://aws.amazon.com/marketplace/pp/B07L6QV354/](https://aws.amazon.com/marketplace/pp/B07L6QV354/)
 
-**/aws/service/freebsd/amd64/base/ufs/12.3/RELEASE**
+  可使用以下键从各区域的 Systems Manager Parameter Store 检索这些 AMI ID：
 
-AMI 也可在 Amazon Marketplace 中获取：<https://aws.amazon.com/marketplace/pp/B07L6QV354/>
+  ```sh
+  	/aws/service/freebsd/amd64/base/ufs/12.3/RELEASE
+  ```
 
-FreeBSD/arm64 Amazon EC2(TM)：AMI 在以下区域可用：
+- FreeBSD/arm64 Amazon EC2(TM)：AMI 可在以下区域获取：
 
-```sh
-  af-south-1 region: ami-0bafdb11f21d34857
-  eu-north-1 region: ami-03aa15943bced5272
-  ap-south-1 region: ami-07f3cf46b968d2857
-  eu-west-3 region: ami-01d2b426e49f9e1ec
-  eu-west-2 region: ami-00a23846ec16aed8a
-  eu-south-1 region: ami-0f0c9c73e88f129bf
-  eu-west-1 region: ami-090898b9e7da158fc
-  ap-northeast-3 region: ami-05f946201fabf1abb
-  ap-northeast-2 region: ami-00be59b6a951c98f2
-  me-south-1 region: ami-0767087d3bfee825d
-  ap-northeast-1 region: ami-077df7c7a330a0dc3
-  sa-east-1 region: ami-0ab88db91655bb3d3
-  ca-central-1 region: ami-068e2a023de403a70
-  ap-east-1 region: ami-0c66499e650e24834
-  ap-southeast-1 region: ami-0641f80688e885d72
-  ap-southeast-2 region: ami-018fb7e6d549595e7
-  eu-central-1 region: ami-00e003af907b57862
-  us-east-1 region: ami-09a739e49858e7222
-  us-east-2 region: ami-02a0f1c14934f37b6
-  us-west-1 region: ami-081310253bb966725
-  us-west-2 region: ami-05d8a3e81f9e22c16
-```
+  ```sh
+    af-south-1 region: ami-0bafdb11f21d34857
+    eu-north-1 region: ami-03aa15943bced5272
+    ap-south-1 region: ami-07f3cf46b968d2857
+    eu-west-3 region: ami-01d2b426e49f9e1ec
+    eu-west-2 region: ami-00a23846ec16aed8a
+    eu-south-1 region: ami-0f0c9c73e88f129bf
+    eu-west-1 region: ami-090898b9e7da158fc
+    ap-northeast-3 region: ami-05f946201fabf1abb
+    ap-northeast-2 region: ami-00be59b6a951c98f2
+    me-south-1 region: ami-0767087d3bfee825d
+    ap-northeast-1 region: ami-077df7c7a330a0dc3
+    sa-east-1 region: ami-0ab88db91655bb3d3
+    ca-central-1 region: ami-068e2a023de403a70
+    ap-east-1 region: ami-0c66499e650e24834
+    ap-southeast-1 region: ami-0641f80688e885d72
+    ap-southeast-2 region: ami-018fb7e6d549595e7
+    eu-central-1 region: ami-00e003af907b57862
+    us-east-1 region: ami-09a739e49858e7222
+    us-east-2 region: ami-02a0f1c14934f37b6
+    us-west-1 region: ami-081310253bb966725
+    us-west-2 region: ami-05d8a3e81f9e22c16
+  ```
 
-这些 AMI ID 可从各区域的 Systems Manager Parameter Store 中使用以下键检索：
+  AMI 也可在 Amazon Marketplace 获取：[https://aws.amazon.com/marketplace/pp/B081NF7BY7/](https://aws.amazon.com/marketplace/pp/B081NF7BY7/)
 
-**/aws/service/freebsd/arm64/base/ufs/12.3/RELEASE**
+  可使用以下键从各区域的 Systems Manager Parameter Store 检索这些 AMI ID：
 
-AMI 也可在 Amazon Marketplace 中获取：<https://aws.amazon.com/marketplace/pp/B081NF7BY7/>
+  ```sh
+  	/aws/service/freebsd/arm64/base/ufs/12.3/RELEASE
+  ```
 
-* Google Compute Engine(TM)：
-可使用 `gcloud` 工具部署实例：
+- Google Compute Engine(TM)：可使用 `gcloud` 工具部署实例：
 
-```sh
-      % gcloud compute instances create INSTANCE \
-        --image freebsd-12-3-release-amd64 \
-        --image-project=freebsd-org-cloud-dev
-      % gcloud compute ssh INSTANCE
-```
+  ```sh
+        % gcloud compute instances create INSTANCE \
+          --image freebsd-12-3-release-amd64 \
+          --image-project=freebsd-org-cloud-dev
+        % gcloud compute ssh INSTANCE
+  ```
 
-将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
+  将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-FreeBSD 12.3-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中提供，待其完成第三方特定验证后，访问：<https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free>
+  FreeBSD 12.3-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 中提供，待其完成第三方特定验证后，访问：[https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free](https://console.cloud.google.com/launcher/browse?filter=category:os&filter=price:free)
 
-* Hashicorp/Atlas Vagrant(TM):
-可使用 `vagrant` 工具部署实例：
+- Hashicorp/Atlas Vagrant(TM)：可使用 `vagrant` 工具部署实例：
 
-```sh
-      % vagrant init freebsd/FreeBSD-12.3-RELEASE
-      % vagrant up
-```
+  ```sh
+        % vagrant init freebsd/FreeBSD-12.3-RELEASE
+        % vagrant up
+  ```
 
 ## 下载
 
-FreeBSD 12.3-RELEASE 可从以下站点通过 https 下载：
+FreeBSD 12.3-RELEASE 可通过 https 从以下站点下载：
 
-* <https://download.freebsd.org/ftp/releases/ISO-IMAGES/12.3/>
+- [https://download.freebsd.org/ftp/releases/ISO-IMAGES/12.3/](https://download.freebsd.org/ftp/releases/ISO-IMAGES/12.3/)
 
 FreeBSD 12.3-RELEASE 虚拟机镜像可从以下地址下载：
 
-* <https://download.freebsd.org/ftp/releases/VM-IMAGES/12.3-RELEASE/>
+- [https://download.freebsd.org/ftp/releases/VM-IMAGES/12.3-RELEASE/](https://download.freebsd.org/ftp/releases/VM-IMAGES/12.3-RELEASE/)
 
 关于安装 FreeBSD 或将现有机器更新至 12.3-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/12.3R/installation/>
+- [https://www.FreeBSD.org/releases/12.3R/installation/](https://www.FreeBSD.org/releases/12.3R/installation/)
 
 ## 支持
 
-根据新的 FreeBSD 支持模型，FreeBSD 12 发行系列将至少支持至 2024 年 6 月 30 日。本点发行版 FreeBSD 12.3-RELEASE 将支持至 FreeBSD 12.4-RELEASE 发布后至少三个月。其他支持信息可在以下地址找到：
+根据新的 FreeBSD 支持模式，FreeBSD 12 系列将至少支持至 2024 年 6 月 30 日。本点版本 FreeBSD 12.3-RELEASE 将至少支持至 FreeBSD 12.4-RELEASE 发布后三个月。更多支持信息可在以下地址找到：
 
-* <https://www.FreeBSD.org/security/>
+- [https://www.FreeBSD.org/security/](https://www.FreeBSD.org/security/)
 
-请注意，12.2 将支持至 12.3 发布日期起三个月后，目前计划为 2022 年 3 月 31 日。
+请注意，12.2 将支持至 12.3 发行日期后三个月，目前计划为 2022 年 3 月 31 日。
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或人力时间来支持 FreeBSD 12.3 的发布工程活动，包括：
+许多公司为支持 FreeBSD 12.3 的发布工程活动捐赠了设备、网络访问或人力，包括：
 
 | 供应商 |
 | :----- |
@@ -270,19 +271,19 @@ FreeBSD 12.3-RELEASE 虚拟机镜像可从以下地址下载：
 
 | 成员 | 角色 |
 | :--- | :--- |
-| Glen Barber <gjb@FreeBSD.org> | 发布工程负责人，12.3-RELEASE 发布工程师 |
+| Glen Barber <gjb@FreeBSD.org> | 发布工程负责人、12.3-RELEASE 发布工程师 |
 | Konstantin Belousov <kib@FreeBSD.org> | 发布工程 |
 | Antoine Brodin <antoine@FreeBSD.org> | 软件包构建 |
-| Bryan Drewery <bdrewery@FreeBSD.org> | 发布工程，软件包构建 |
-| Marc Fonvieille <blackend@FreeBSD.org> | 发布工程，文档 |
-| Xin Li <delphij@FreeBSD.org> | 发布工程，安全团队联络人 |
+| Bryan Drewery <bdrewery@FreeBSD.org> | 发布工程、软件包构建 |
+| Marc Fonvieille <blackend@FreeBSD.org> | 发布工程、文档 |
+| Xin Li <delphij@FreeBSD.org> | 发布工程、安全团队联络 |
 | Ed Maste <emaste@FreeBSD.org> | 安全官副手 |
 | Colin Percival <cperciva@FreeBSD.org> | 发布工程副负责人 |
-| Hiroki Sato <hrs@FreeBSD.org> | 发布工程，文档 |
+| Hiroki Sato <hrs@FreeBSD.org> | 发布工程、文档 |
 | Gleb Smirnoff <glebius@FreeBSD.org> | 发布工程 |
 | Gordon Tetlow <gordon@FreeBSD.org> | 安全官 |
 
-特别感谢 Tom Rhodes <trhodes@FreeBSD.org> 在发行说明上的工作。
+特别感谢 Tom Rhodes <trhodes@FreeBSD.org> 在发行说明方面所做的工作。
 
 ## 商标
 
@@ -314,6 +315,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-amd64-memstick.img.xz) = cb2af07ef25abba1e38aac7a2d98bd8fe75bf4ac748a210aa67f217b7ed5ba11
   SHA256 (FreeBSD-12.3-RELEASE-amd64-mini-memstick.img) = 605e8d9d2038d8eab8a4f04ac2b2c849d1aae938e3fa762f01c3b7ce10763ad4
   SHA256 (FreeBSD-12.3-RELEASE-amd64-mini-memstick.img.xz) = 593b844b37bff16904e288dc8457312b1e6494fa58ed8d1550b3ce23d45bf950
+
 ```
 
 ### i386 (x86):
@@ -340,6 +342,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-i386-memstick.img.xz) = 678a34611dfd93e846014e9d7ac202ca075d6923c89ed83bdc955d484e866cc7
   SHA256 (FreeBSD-12.3-RELEASE-i386-mini-memstick.img) = ec0ca1b5b2a5f9f044a85b0d59f04f0d229fba32d75f7e3eb32d7320345a1b59
   SHA256 (FreeBSD-12.3-RELEASE-i386-mini-memstick.img.xz) = 7fe964b320535723ef8b21b252b1dff29822de751d99cc2399fcbdcac3bc15e2
+
 ```
 
 ### powerpc:
@@ -366,6 +369,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-memstick.img.xz) = ab7857ce4e4df7c2e648eb7273c367bec0b581ba2d8e57c0d4ef0ef8af54591d
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-mini-memstick.img) = 44f4a1a285bb53007dea9102a3907199f0cea63cf6b5a45ebbb539d07bfe5e4d
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-mini-memstick.img.xz) = 551e38150bb97760f97a54e6f8a67d2e04d0fcf6cadcfe2dd536b03de5f35887
+
 ```
 
 ### powerpc64:
@@ -392,6 +396,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-powerpc64-memstick.img.xz) = edafe5c8ed3e335c48bbd563dbf00d092dede13bc555e510d58b38cec7fa2633
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-powerpc64-mini-memstick.img) = 95acbda67efe1e2c13cc965936a1fa2b23d4674c9564009d59760c68e77aee57
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-powerpc64-mini-memstick.img.xz) = 35fd854bea52f97b0343debcc0c79a7555a8e7987658f6533227f33972af849a
+
 ```
 
 ### powerpcspe:
@@ -418,6 +423,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-powerpcspe-memstick.img.xz) = 3671b4eb8cfe35780baa6c7fb533baef93c23aaa914eb2084e4a1671dd5bc06b
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-powerpcspe-mini-memstick.img) = 04fc5a35382eaa9ca9a1449b265176f6dceba212537f0c0b3f942a8f679cd9e5
   SHA256 (FreeBSD-12.3-RELEASE-powerpc-powerpcspe-mini-memstick.img.xz) = 2f47292f0bdabb5071ca4ef530becc2fd4a454293289bc236d19c670479a65af
+
 ```
 
 ### sparc64:
@@ -436,6 +442,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-sparc64-disc1.iso.xz) = 26743fd702f3248da4b8c131ed9b1494d1b4125ef1668272524e5cccf2a8d9b3
   SHA256 (FreeBSD-12.3-RELEASE-sparc64-dvd1.iso) = bc3fecac8f151a65415a62fd724f470ffb24eabbb9c391de98c5539f0bde2357
   SHA256 (FreeBSD-12.3-RELEASE-sparc64-dvd1.iso.xz) = d8db8e0aebda4c1fee3c4a1b4625d0d1b53340ca42d85ac1dbc7ebfc6ace27d8
+
 ```
 
 ### aarch64 GENERIC:
@@ -462,6 +469,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-arm64-aarch64-memstick.img.xz) = 0bd0bb4e79e917e9556263e35ed7079b3dd2fc330fc6bc47365ac0a003d7f348
   SHA256 (FreeBSD-12.3-RELEASE-arm64-aarch64-mini-memstick.img) = 7186322e8de5bc3d6cb3c6fbf1e608d25cda47b6afa8143a0d5c3e3824074f00
   SHA256 (FreeBSD-12.3-RELEASE-arm64-aarch64-mini-memstick.img.xz) = 9cb324a36414c38dd600a98a3cb754793b55e009a56206a8bbc3e170799f0425
+
 ```
 
 ### aarch64 PINE64:
@@ -470,6 +478,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm64-aarch64-PINE64.img.xz) = 8448b898ba0805ea43aa2873bca3d9e1679eb4c3762b9eee3413efc14ccc82c2d2750e2a1d08bf55950acc3f944b2af2f2752279c0c5761a8c96eb740125af15
 
   SHA256 (FreeBSD-12.3-RELEASE-arm64-aarch64-PINE64.img.xz) = 422c306dc86c8ce2aa167b30f1e32ac8cb12e35532afe4fc7891d5765ee8ed5b
+
 ```
 
 ### aarch64 PINE64-LTS:
@@ -478,6 +487,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = bf7e9b98eb15b19e16278acc0e69dd5162dafecf4b1dd88c8e68f08e9549a7337a81462617d1ef02843f1ef17d9f58b7a60fae3cc9c5114dba66988a462b97be
 
   SHA256 (FreeBSD-12.3-RELEASE-arm64-aarch64-PINE64-LTS.img.xz) = 0ff037e78d0ce5b0296a35cfdd24d225ce5ac4dd2ccb4a56d068410e49f54ca8
+
 ```
 
 ### armv7 BANANAPI:
@@ -486,6 +496,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm-armv7-BANANAPI.img.xz) = 4c51a6bae6390a40e46cc2281e94d706d087e01b1a0ab6a56d2a81a0faddbd11f14ffbafbc55c73cc789878ba8b77230672e79bae549d5b57cba095bd520b763
 
   SHA256 (FreeBSD-12.3-RELEASE-arm-armv7-BANANAPI.img.xz) = 3e9310dd5e3a375880b70ab5bfdf73c9673d0224fcd5f2bfe2cddff71668ae36
+
 ```
 
 ### armv7 CUBIEBOARD:
@@ -494,6 +505,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm-armv7-CUBIEBOARD.img.xz) = 7abe910bd417f0b2ebc0ca2f346980621449d6bfc7f82aa8e1018e7b0a0e4584b7bd08a6923d7714b6a4a46421a7d48f4f35b326d9d2229db7bfd77b53921857
 
   SHA256 (FreeBSD-12.3-RELEASE-arm-armv7-CUBIEBOARD.img.xz) = 79f2b48f20579c23df725ad73b1c12d19c91e73126cfd68ea09a3d57237273e5
+
 ```
 
 ### armv7 CUBIEBOARD2:
@@ -502,6 +514,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm-armv7-CUBIEBOARD2.img.xz) = 381d24253731afed8219e28b71c39832e02acd300b82f617953512a3984acc6983f0e2340a589e9ee78f77ee89f400085cc6f0e1ea397949630327156b853d44
 
   SHA256 (FreeBSD-12.3-RELEASE-arm-armv7-CUBIEBOARD2.img.xz) = dd4b3a507bac1dfc2e5a85522a33855b343b73914fb11ea1eb1d210b493ff847
+
 ```
 
 ### armv7 CUBOX-HUMMINGBOARD:
@@ -510,6 +523,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm-armv7-CUBOX-HUMMINGBOARD.img.xz) = c3c0872b504c9b8f0aab5e92e92902ec9f24175065f92bae6d900cd804a74753c2e63c22ea0038825967c466f94d1cb901fdc5e1bc793a70fffd0d6e76c6b814
 
   SHA256 (FreeBSD-12.3-RELEASE-arm-armv7-CUBOX-HUMMINGBOARD.img.xz) = 46c2c06bb332406f3be31b2db580809ccb790715d073c3552e3e3dd677700f96
+
 ```
 
 ### armv7 GENERICSD:
@@ -518,6 +532,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm-armv7-GENERICSD.img.xz) = 03063ef9a8da5ad407385296b33c00c237b5e75e9035cc2ad6646250aab54ac58d8e75612b91f38accbc1a759634369e2c322af9a9f975a6b8e8bd16bed392ec
 
   SHA256 (FreeBSD-12.3-RELEASE-arm-armv7-GENERICSD.img.xz) = 028a95a35f84d728f79efdc64e545f737103ae4fffb5f0d9d75265d6ce2c0a0e
+
 ```
 
 ### armv6 RPI-B:
@@ -526,6 +541,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm-armv6-RPI-B.img.xz) = 7b218b769c73a961e7d38401e4225e68c4de39d2ed9f36125566b9f541217f59401bd1ff447b59bfc3a25e76d51b3ed3c88404a00fd3ee7d1d9699642fa5e81e
 
   SHA256 (FreeBSD-12.3-RELEASE-arm-armv6-RPI-B.img.xz) = 77eecb051e278696cb12fdeb09a5e0354dd27f78baf7542226e4edde4218429f
+
 ```
 
 ### armv7 RPI2:
@@ -534,6 +550,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm-armv7-RPI2.img.xz) = 5993da947c9738757e7b08c9733ae07cc5b20fc439a8e07dcdf8cbf89d355db77fb47cf44e292dd37244438058d050218c2e8b67daab485ecb484bd3d91b0e04
 
   SHA256 (FreeBSD-12.3-RELEASE-arm-armv7-RPI2.img.xz) = 836ca37987b3d641e7f0831ca17ca395babd945d6396c0c8e029e37001306046
+
 ```
 
 ### armv7 WANDBOARD:
@@ -542,6 +559,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA512 (FreeBSD-12.3-RELEASE-arm-armv7-WANDBOARD.img.xz) = 3fb85398f8e79b41fc3c7be28e6550d48fe86cec12cda8ab8d76c37089def1b3a85ab07411dff1972d14aad7f173453683431a518f03b74f6c1cb6108737f66c
 
   SHA256 (FreeBSD-12.3-RELEASE-arm-armv7-WANDBOARD.img.xz) = 3bd3fe4fc5a97caee03af7ce5eb6f9192547a848dfc078682d1d9d3c5439184b
+
 ```
 
 ## 虚拟机磁盘镜像校验和
@@ -558,6 +576,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-amd64.raw.xz) = 8632f0467837a6b113d323074316774c0fb1f46207c8826e48fe905419036b26
   SHA256 (FreeBSD-12.3-RELEASE-amd64.vhd.xz) = 1e0cd4edabdfd1ab3df02c3d2ba57512bf762f24a1f563b6fbe220cd420cde47
   SHA256 (FreeBSD-12.3-RELEASE-amd64.vmdk.xz) = 7af7f0a0c7d30ec7616b235cbd29bae7847f1855ec0440259b970a3aa44bfe98
+
 ```
 
 ### i386 (x86):
@@ -572,6 +591,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-i386.raw.xz) = c7888166c86f76ff0d17bb5fefb355affe5bf61ec027da21a469e26336e39fc8
   SHA256 (FreeBSD-12.3-RELEASE-i386.vhd.xz) = c1d1f5dd71de58e53f6d73f108b0c14cb13b962c7ebdeea834c8adefa13cf507
   SHA256 (FreeBSD-12.3-RELEASE-i386.vmdk.xz) = c95fdf87b2fd0adcb2eb09cf3774dcd47d0f24d4348714a72845eee917bcc80e
+
 ```
 
 ### aarch64 (arm64):
@@ -586,6 +606,7 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
   SHA256 (FreeBSD-12.3-RELEASE-arm64-aarch64.raw.xz) = 0dc3ab3937b1d2333a5e9bf07b1b0a3ffa9fea4273e5e4c2ddc4d65f056fd0f4
   SHA256 (FreeBSD-12.3-RELEASE-arm64-aarch64.vhd.xz) = a458e7b84420c3276ab61f273aec4635a9f94dac81a6e99460a1ebcaeb30e689
   SHA256 (FreeBSD-12.3-RELEASE-arm64-aarch64.vmdk.xz) = cec259a4cc64514069de9883107d9e661a815cae75d06556f9fce2bc3737a0b8
+
 ```
 
-喜欢 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/) 来支持本版本及未来版本！
+热爱 FreeBSD？请通过向 FreeBSD 基金会 [捐赠](https://www.freebsdfoundation.org/donate/) 来支持本次及未来的发行版！

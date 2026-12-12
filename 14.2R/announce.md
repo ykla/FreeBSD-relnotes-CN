@@ -2,31 +2,31 @@
 
 日期：2024 年 12 月 3 日
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 14.2-RELEASE 现已发布。这是 **stable/14** 分支的第三个版本。
+FreeBSD 发行工程团队很高兴地宣布 FreeBSD 14.2-RELEASE 现已发布。这是 stable/14 分支的第三个版本。
 
 部分亮点：
 
 * OCI 容器镜像现已可用。
 
-* 安装程序现支持在安装 FreeBSD 基本系统之后下载并安装必要的固件软件包。
+* 安装程序现在支持在安装 FreeBSD 基本系统后下载并安装必要的固件软件包。
 
-* OpenZFS 升级到 2.2.6 版本。
+* OpenZFS 已升级至 2.2.6 版本。
 
-* OpenSSL 升级到 3.0.15 版本。
+* OpenSSL 已升级至 3.0.15 版本。
 
 完整的新功能、支持的硬件和已知问题列表，请参阅在线发行说明、硬件兼容性说明和勘误列表，地址如下：
 
-* <https://www.FreeBSD.org/releases/14.2R/relnotes/>
-* <https://www.FreeBSD.org/releases/14.2R/hardware/>
-* <https://www.FreeBSD.org/releases/14.2R/errata/>
+* [https://www.FreeBSD.org/releases/14.2R/relnotes/](https://www.FreeBSD.org/releases/14.2R/relnotes/)
+* [https://www.FreeBSD.org/releases/14.2R/hardware/](https://www.FreeBSD.org/releases/14.2R/hardware/)
+* [https://www.FreeBSD.org/releases/14.2R/errata/](https://www.FreeBSD.org/releases/14.2R/errata/)
 
-关于 FreeBSD 发布工程活动的更多信息，请参阅：
+关于 FreeBSD 发行工程活动的更多信息，请参阅：
 
-* <https://www.FreeBSD.org/releng/>
+* [https://www.FreeBSD.org/releng/](https://www.FreeBSD.org/releng/)
 
-## 献辞
+## 献词
 
-FreeBSD 项目将 FreeBSD 14.2-RELEASE 献给 Mike Karels 以表纪念。他为 BSD 贡献了 40 余年，在离世时担任发布工程副负责人。
+FreeBSD 项目将 FreeBSD 14.2-RELEASE 献给 Mike Karels 以示纪念。他为 BSD 贡献了 40 余年，去世时担任发行工程副负责人。
 
 ## 获取途径
 
@@ -34,237 +34,246 @@ FreeBSD 14.2-RELEASE 现已支持 amd64、i386、aarch64、armv7、powerpc、pow
 
 FreeBSD 14.2-RELEASE 可从可启动 ISO 镜像或通过网络安装。部分架构还支持从 USB 闪存盘安装。所需文件可按以下说明下载。
 
-本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 校验和。
+本消息底部包含发行版 ISO、闪存盘和 SD 卡镜像的 SHA512 和 SHA256 哈希值。
 
 发行版镜像的 PGP 签名校验和也可从以下地址获取：
 
-* <https://www.FreeBSD.org/releases/14.2R/signatures/>
+* [https://www.FreeBSD.org/releases/14.2R/signatures/](https://www.FreeBSD.org/releases/14.2R/signatures/)
 
 本公告的 PGP 签名版本可在以下地址获取：
 
-* <https://www.FreeBSD.org/releases/14.2R/announce.asc>
+* [https://www.FreeBSD.org/releases/14.2R/announce.asc](https://www.FreeBSD.org/releases/14.2R/announce.asc)
 
-发行版所提供镜像的用途如下：
+发行版所提供各镜像的用途如下：
 
 **dvd1**
 
-包含安装 FreeBSD 基本系统、文档、调试发行版和少量预构建软件包（旨在启动图形工作站）所需的全部内容。其中包含的软件包是在 FreeBSD 14.1-RELEASE 上构建的。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 介质，这应是你所需的全部。
+包含安装 FreeBSD 基本系统、文档、调试发行版和少量预构建软件包（旨在让图形工作站运行起来）所需的全部内容。所含软件包在 FreeBSD 14.1-RELEASE 上构建。还支持启动到基于“livefs”的救援模式。若你能刻录并使用 DVD 大小的介质，这应是你所需的全部。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于多数架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
+此外，对大多数架构，可将其写入 USB 闪存盘（U 盘），在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。
 
-作为使用 dvd1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用 dvd1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可正常工作：
 
 ```sh
 # dd if=FreeBSD-14.2-RELEASE-amd64-dvd1.iso \
     of=/dev/da0 bs=1m conv=sync
 ```
 
-务必确保目标（`of=`）正确。
+务必确认目标（`of=`）正确。
 
 **disc1**
 
-包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+包含 FreeBSD 基本系统。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于多数架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+此外，对大多数架构，可将其写入 USB 闪存盘（U 盘），在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-作为使用 disc1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用 disc1 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可正常工作：
 
 ```sh
 # dd if=FreeBSD-14.2-RELEASE-amd64-disc1.iso \
     of=/dev/da0 bs=1m conv=sync
 ```
 
-务必确保目标（`of=`）正确。
+务必确认目标（`of=`）正确。
 
 **bootonly**
 
-支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
+支持使用 CDROM 驱动器启动机器，但不包含从 CD 本身安装 FreeBSD 所需的安装发行版。从 CD 启动后，你需要执行基于网络的安装（例如从 HTTP 或 FTP 服务器）。
 
-此外，可将其写入 USB 闪存盘（U 盘）用于多数架构，在可从 USB 启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+此外，对大多数架构，可将其写入 USB 闪存盘（U 盘），在可从 USB 驱动器启动的机器上进行安装。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-作为使用 bootonly 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用 bootonly 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可正常工作：
 
 ```sh
 # dd if=FreeBSD-14.2-RELEASE-amd64-bootonly.iso \
     of=/dev/da0 bs=1m conv=sync
 ```
 
-务必确保目标（`of=`）正确。
+务必确认目标（`of=`）正确。
 
 **memstick**
 
-可写入 USB 闪存盘（U 盘），用于在可从 USB 启动的机器上进行安装。注意，在多数平台上可改用 disc1 ISO 镜像（包括写入 USB 闪存盘）。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+可写入 USB 闪存盘（U 盘），用于在可从 USB 驱动器启动的机器上进行安装。请注意，在大多数平台上可改用 disc1 ISO 镜像（包括写入 USB 闪存盘的情况）。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用 memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可正常工作：
 
 ```sh
 # dd if=FreeBSD-14.2-RELEASE-amd64-memstick.img \
     of=/dev/da0 bs=1m conv=sync
 ```
 
-务必确保目标（`of=`）正确。
+务必确认目标（`of=`）正确。
 
 **mini-memstick**
 
-可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。注意，在多数平台上可改用 bootonly ISO 镜像（包括写入 USB 闪存盘）。还支持启动到基于“livefs”的救援模式。不含预构建的第三方软件包。
+可写入 USB 闪存盘（U 盘）用于启动机器，但介质本身不包含安装发行版，与 bootonly 镜像类似。请注意，在大多数平台上可改用 bootonly ISO 镜像（包括写入 USB 闪存盘的情况）。还支持启动到基于“livefs”的救援模式。不含预构建软件包。
 
-作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可工作：
+作为使用 mini-memstick 镜像的示例，假设 USB 驱动器在你的机器上显示为 **/dev/da0**，类似如下命令应可正常工作：
 
 ```sh
 # dd if=FreeBSD-14.2-RELEASE-amd64-mini-memstick.img \
     of=/dev/da0 bs=1m conv=sync
 ```
 
-务必确保目标（`of=`）正确。
+务必确认目标（`of=`）正确。
 
 **FreeBSD/arm SD 卡镜像**
 
-可写入 SD 卡用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 5 GB 的 SD 卡。
+可写入 SD 卡，用于启动受支持的 arm 系统。SD 卡镜像包含完整的 FreeBSD 安装，可安装到小至 5 GB 的 SD 卡。
 
-为方便无控制台访问系统的用户，默认提供 `freebsd` 用户（密码为 `freebsd`）用于 [ssh(1)](https://man.freebsd.org/cgi/man.cgi?query=ssh&sektion=1&format=html) 访问。此外，`root` 用户密码设为 `root`；强烈建议获得系统访问权限后立即更改这两位用户的密码。
+为方便没有系统控制台访问权限的用户，默认提供一个密码为 `freebsd` 的 `freebsd` 用户，用于 **ssh(1)** 访问。此外，`root` 用户密码被设为 `root`；强烈建议在获得系统访问权限后更改这两个用户的密码。
 
-要将 FreeBSD/arm 镜像写入 SD 卡，使用 [dd(1)](https://man.freebsd.org/cgi/man.cgi?query=dd&sektion=1&format=html) 工具，将 *KERNEL* 替换为系统对应的内核配置名。
+要将 FreeBSD/arm 镜像写入 SD 卡，请使用 **dd(1)** 工具，并将 *KERNEL* 替换为系统对应的内核配置名称。
 
 ```sh
 # dd if=FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img \
     of=/dev/da0 bs=1m conv=sync
 ```
 
-务必确保目标（`of=`）正确。
+务必确认目标（`of=`）正确。
 
-FreeBSD 14.2-RELEASE 还可从多家供应商购买 DVD 介质。将提供基于 FreeBSD 14.2 的产品的供应商之一为：
+FreeBSD 14.2-RELEASE 也可从多家厂商处购买 DVD。提供基于 FreeBSD 14.2 产品的厂商之一是：
 
 * FreeBSD Mall, Inc. <https://www.freebsdmall.com>
 
-amd64（x86_64）、i386（x86_32）、AArch64（arm64）和 RISCV（riscv64）架构还提供预安装的虚拟机镜像，格式包括 `QCOW2`、`VHD` 和 `VMDK`，以及 raw（未格式化）镜像。
+amd64（x86_64）、i386（x86_32）、AArch64（arm64）和 RISCV（riscv64）架构还提供预安装虚拟机镜像，格式包括 `QCOW2`、`VHD` 和 `VMDK` 磁盘镜像，以及 raw（未格式化）镜像。
 
 FreeBSD 14.2-RELEASE 还可在以下云托管平台上获取：
 
-* FreeBSD/amd64 Amazon EC2(TM):
+* FreeBSD/amd64 Amazon EC2(TM)：
 
   FreeBSD/amd64 EC2 AMI ID 可在各区域的 Systems Manager Parameter Store 中使用以下键检索：
 
   ```sh
-          /aws/service/freebsd/amd64/base/ufs/14.2/RELEASE
-          /aws/service/freebsd/amd64/base/zfs/14.2/RELEASE
-          /aws/service/freebsd/amd64/cloud-init/ufs/14.2/RELEASE
-          /aws/service/freebsd/amd64/cloud-init/zfs/14.2/RELEASE
-          /aws/service/freebsd/amd64/small/ufs/14.2/RELEASE
-          /aws/service/freebsd/amd64/small/zfs/14.2/RELEASE
+        /aws/service/freebsd/amd64/base/ufs/14.2/RELEASE
+        /aws/service/freebsd/amd64/base/zfs/14.2/RELEASE
+        /aws/service/freebsd/amd64/cloud-init/ufs/14.2/RELEASE
+        /aws/service/freebsd/amd64/cloud-init/zfs/14.2/RELEASE
+        /aws/service/freebsd/amd64/small/ufs/14.2/RELEASE
+        /aws/service/freebsd/amd64/small/zfs/14.2/RELEASE
   ```
 
-  AMI 还可在 AWS Marketplace 获取：
+  AMI 也可在 AWS Marketplace 获取：
 
   ```sh
-          https://aws.amazon.com/marketplace/pp/prodview-sxzreyutwngxy (UFS)
-          https://aws.amazon.com/marketplace/pp/prodview-4csbncujmsgbk (ZFS)
+        https://aws.amazon.com/marketplace/pp/prodview-sxzreyutwngxy (UFS)
+        https://aws.amazon.com/marketplace/pp/prodview-4csbncujmsgbk (ZFS)
   ```
 
   FreeBSD/aarch64 EC2 AMI ID 可在各区域的 Systems Manager Parameter Store 中使用以下键检索：
 
   ```sh
-          /aws/service/freebsd/arm64/base/ufs/14.2/RELEASE
-          /aws/service/freebsd/arm64/base/zfs/14.2/RELEASE
-          /aws/service/freebsd/arm64/cloud-init/ufs/14.2/RELEASE
-          /aws/service/freebsd/arm64/cloud-init/zfs/14.2/RELEASE
-          /aws/service/freebsd/arm64/small/ufs/14.2/RELEASE
-          /aws/service/freebsd/arm64/small/zfs/14.2/RELEASE
+        /aws/service/freebsd/arm64/base/ufs/14.2/RELEASE
+        /aws/service/freebsd/arm64/base/zfs/14.2/RELEASE
+        /aws/service/freebsd/arm64/cloud-init/ufs/14.2/RELEASE
+        /aws/service/freebsd/arm64/cloud-init/zfs/14.2/RELEASE
+        /aws/service/freebsd/arm64/small/ufs/14.2/RELEASE
+        /aws/service/freebsd/arm64/small/zfs/14.2/RELEASE
   ```
 
-  AMI 还可在 AWS Marketplace 获取：
+  AMI 也可在 AWS Marketplace 获取：
 
   ```sh
-          https://aws.amazon.com/marketplace/pp/prodview-axdyrrhr6pboq (UFS)
-          https://aws.amazon.com/marketplace/pp/prodview-7xtubzy4v4oo4 (ZFS)
+        https://aws.amazon.com/marketplace/pp/prodview-axdyrrhr6pboq (UFS)
+        https://aws.amazon.com/marketplace/pp/prodview-7xtubzy4v4oo4 (ZFS)
   ```
 
-* Google Compute Engine(TM):
+* Google Compute Engine(TM)：
 
   可使用 `gcloud` 工具部署实例：
 
   ```sh
-        % gcloud compute instances create INSTANCE \
-          --image freebsd-14-2-release-amd64-ufs \
-          --image-project=freebsd-org-cloud-dev
-        % gcloud compute ssh INSTANCE
+  % gcloud compute instances create INSTANCE \
+    --image freebsd-14-2-release-amd64-ufs \
+    --image-project=freebsd-org-cloud-dev
+  % gcloud compute ssh INSTANCE
   ```
 
   将 *INSTANCE* 替换为 Google Compute Engine 实例的名称。
 
-  FreeBSD 14.2-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 上线，待其完成第三方特定验证后可获取：<https://console.cloud.google.com/marketplace/browse?filter=category:os&filter=price:free&q=freebsd>
+  FreeBSD 14.2-RELEASE 预计还将在 Google Compute Engine(TM) Marketplace 上架，待其完成第三方专项验证后：
 
-* Microsoft Azure(TM):
+  <https://console.cloud.google.com/marketplace/browse?filter=category:os&filter=price:free&q=freebsd>
 
-  FreeBSD 虚拟机镜像预计将在不久后于 Azure Marketplace 提供：<https://azuremarketplace.microsoft.com/marketplace/apps/thefreebsdfoundation.freebsd-14_2>
+* Microsoft Azure(TM)：
 
-* Oracle Cloud Infrastructure:
+  FreeBSD 虚拟机镜像预计不久将在 Azure Marketplace 上架：
 
-  FreeBSD 虚拟机镜像可在 OCI Marketplace 获取，支持 amd64 和 aarch64 架构，包括 UFS 和 ZFS 文件系统：<https://cloud.oracle.com/marketplace/application/125980175>
+  <https://azuremarketplace.microsoft.com/marketplace/apps/thefreebsdfoundation.freebsd-14_2>
 
-* Hashicorp/Atlas Vagrant(TM):
+* Oracle Cloud Infrastructure：
+
+  FreeBSD 虚拟机镜像可在 OCI Marketplace 获取，适用于 amd64 和 aarch64 架构，提供 UFS 和 ZFS 文件系统版本：
+
+  <https://cloud.oracle.com/marketplace/application/125980175>
+
+* Hashicorp/Atlas Vagrant(TM)：
 
   可使用 `vagrant` 工具部署实例：
 
   ```sh
-        % vagrant init freebsd/FreeBSD-14.2-RELEASE
-        % vagrant up
+  % vagrant init freebsd/FreeBSD-14.2-RELEASE
+  % vagrant up
   ```
 
 ## 下载
 
-FreeBSD 14.2-RELEASE 可从以下站点通过 https 下载：
+FreeBSD 14.2-RELEASE 可通过 https 从以下站点下载：
 
-* <https://download.freebsd.org/releases/ISO-IMAGES/14.2/>
+* [https://download.freebsd.org/releases/ISO-IMAGES/14.2/](https://download.freebsd.org/releases/ISO-IMAGES/14.2/)
 
 FreeBSD 14.2-RELEASE 虚拟机镜像可从以下地址下载：
 
-* <https://download.freebsd.org/releases/VM-IMAGES/14.2-RELEASE/>
+* [https://download.freebsd.org/releases/VM-IMAGES/14.2-RELEASE/](https://download.freebsd.org/releases/VM-IMAGES/14.2-RELEASE/)
 
 FreeBSD 14.2-RELEASE BASIC-CI 镜像可从以下地址下载：
 
-* <https://download.freebsd.org/releases/CI-IMAGES/14.2-RELEASE/>
+* [https://download.freebsd.org/releases/CI-IMAGES/14.2-RELEASE/](https://download.freebsd.org/releases/CI-IMAGES/14.2-RELEASE/)
 
 FreeBSD 14.2-RELEASE OCI 容器镜像可从以下地址下载：
 
-* <https://download.freebsd.org/releases/OCI-IMAGES/14.2-RELEASE/>
+* [https://download.freebsd.org/releases/OCI-IMAGES/14.2-RELEASE/](https://download.freebsd.org/releases/OCI-IMAGES/14.2-RELEASE/)
 
 关于安装 FreeBSD 或将现有机器更新到 14.2-RELEASE 的说明，请参阅：
 
-* <https://www.FreeBSD.org/releases/14.2R/installation/>
+* [https://www.FreeBSD.org/releases/14.2R/installation/](https://www.FreeBSD.org/releases/14.2R/installation/)
 
 ## 支持
 
-本版本 FreeBSD 14.2-RELEASE 将受支持至 2025 年 9 月 30 日。上一版本 FreeBSD 14.1-RELEASE 将于 2025 年 3 月 31 日到达生命周期终点。FreeBSD 14 发布系列将受支持至 2028 年 11 月 30 日。更多支持信息可在以下地址找到：
+本点版本 FreeBSD 14.2-RELEASE 将受支持至 2025 年 9 月 30 日。上一版本 FreeBSD 14.1-RELEASE 将于 2025 年 3 月 31 日到达生命周期终点。FreeBSD 14 发布系列将受支持至 2028 年 11 月 30 日。更多支持信息可在以下地址找到：
 
-* <https://www.FreeBSD.org/platforms/>
-* <https://www.FreeBSD.org/security/>
+* [https://www.FreeBSD.org/platforms/](https://www.FreeBSD.org/platforms/)
+* [https://www.FreeBSD.org/security/](https://www.FreeBSD.org/security/)
 
 ## 致谢
 
-许多公司为支持 FreeBSD 14.2 的发布工程活动捐赠了设备、网络访问或人力，包括：
+许多公司为支持 FreeBSD 14.2 的发行工程活动捐赠了设备、网络访问或人力，包括：
 
-| 公司 | 公司 |
-| :--- | :--- |
-| [FreeBSD 基金会](https://www.freebsdfoundation.org) | [Amazon](https://www.amazon.com) |
-| [Tarsnap](https://www.tarsnap.com) | [Sentex Data Communications](https://www.sentex.ca) |
-| [New York Internet](https://www.nyi.net) | [365 Data Centers](https://365datacenters.com/) |
-| [Juniper Networks](https://www.juniper.net) | |
+| 供应商 |
+| :----- |
+| [FreeBSD 基金会](https://www.freebsdfoundation.org) |
+| [Amazon](https://www.amazon.com) |
+| [Tarsnap](https://www.tarsnap.com) |
+| [Sentex Data Communications](https://www.sentex.ca) |
+| [New York Internet](https://www.nyi.net) |
+| [365 Data Centers](https://365datacenters.com/) |
+| [Juniper Networks](https://www.juniper.net) |
 
 14.2-RELEASE 的发布工程团队包括：
 
-| 成员 | 职责 |
+| 成员 | 角色 |
 | :--- | :--- |
-| Konstantin Belousov <kib@FreeBSD.org> | 发布工程 |
+| Konstantin Belousov <kib@FreeBSD.org> | 发行工程 |
 | Antoine Brodin <antoine@FreeBSD.org> | 软件包构建 |
-| Dave Cottlehuber <dch@FreeBSD.org> | 发布工程 |
-| Marc Fonvieille <blackend@FreeBSD.org> | 发布工程、文档 |
-| John Hixson <jhixson@FreeBSD.org> | 发布工程 |
-| Xin Li <delphij@FreeBSD.org> | 发布工程、安全团队联络 |
-| Mahdi Mokhtari <mmokhi@FreeBSD.org> | 发布工程 |
-| Ed Maste <emaste@FreeBSD.org> | 发布工程副负责人 |
-| Colin Percival <cperciva@FreeBSD.org> | 发布工程负责人、14.2-RELEASE 发布工程师 |
-| Doug Rabson <dfr@FreeBSD.org> | 发布工程 |
-| Muhammad Moinur Rahman <bofh@FreeBSD.org> | 发布工程 |
+| Dave Cottlehuber <dch@FreeBSD.org> | 发行工程 |
+| Marc Fonvieille <blackend@FreeBSD.org> | 发行工程、文档 |
+| John Hixson <jhixson@FreeBSD.org> | 发行工程 |
+| Xin Li <delphij@FreeBSD.org> | 发行工程、安全团队联络 |
+| Mahdi Mokhtari <mmokhi@FreeBSD.org> | 发行工程 |
+| Ed Maste <emaste@FreeBSD.org> | 发行工程副负责人 |
+| Colin Percival <cperciva@FreeBSD.org> | 发行工程负责人、14.2-RELEASE 发布工程师 |
+| Doug Rabson <dfr@FreeBSD.org> | 发行工程 |
+| Muhammad Moinur Rahman <bofh@FreeBSD.org> | 发行工程 |
 
 ## 商标
 
@@ -726,4 +735,6 @@ FreeBSD 是 FreeBSD 基金会的注册商标。
 
 ```
 
-喜欢 FreeBSD 吗？请通过向 FreeBSD 基金会[捐赠](https://freebsdfoundation.org/donate/) 来支持本版本及未来版本的发布！
+---
+
+喜爱 FreeBSD？请通过向 FreeBSD 基金会[捐赠](https://www.freebsdfoundation.org/donate/)来支持本版本及未来版本！

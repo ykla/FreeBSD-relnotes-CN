@@ -2,19 +2,19 @@
 
 ## 摘要
 
-本文列出 FreeBSD 11.4-RELEASE 的勘误项，包含发行后或在发行周期后期发现的、未能纳入发行版文档的重要信息。这些信息包括安全公告，以及与可能影响软件或文档运行或可用性相关的消息。在安装本版本 FreeBSD 之前，应始终查阅本文档的最新版本。
+本文列出 FreeBSD 11.4-RELEASE 的勘误项，包含发行后或在发行周期后期发现的、未能纳入发行版文档的重要信息。这些信息包括安全公告，以及可能影响软件或文档运行或可用性的消息。在安装本版本 FreeBSD 之前，应始终查阅本文档的最新版本。
 
 FreeBSD 11.4-RELEASE 的勘误文档将维护至 FreeBSD 11.4-RELEASE 生命周期结束。
 
 ## 引言
 
-本勘误文档包含关于 FreeBSD 11.4-RELEASE 的“最新消息”。在安装本版本之前，务必查阅本文档，以了解可能在发布后已经发现并修复的问题。
+本勘误文档包含关于 FreeBSD 11.4-RELEASE 的“最新消息”。在安装本版本之前，务必查阅本文档，以了解发行后的任何新发现，或可能已被发现并修复的问题。
 
-随发行版实际分发的任何勘误文档副本（例如在 CDROM 发行版上）按定义均已过时，但其他副本在互联网上保持更新，应作为本发行版的“当前勘误”查阅。这些其他勘误副本位于 <https://www.FreeBSD.org/releases/>，以及任何保持该位置最新镜像的站点。
+随发行版实际分发的任何勘误文档副本（例如 CDROM 发行介质上的副本）按定义均已过时，但其他副本在互联网上保持更新，应作为本发行版的“当前勘误”查阅。这些其他勘误副本位于 <https://www.FreeBSD.org/releases/>，以及任何保持该位置最新镜像的站点。
 
 FreeBSD 11.4-STABLE 的源代码和二进制快照也包含本文档的最新副本（截至快照生成时）。
 
-所有 FreeBSD CERT 安全公告列表，请参阅 <https://www.FreeBSD.org/security/>。
+有关所有 FreeBSD CERT 安全公告的列表，请参阅 <https://www.FreeBSD.org/security/>。
 
 ## 安全公告
 
@@ -26,8 +26,8 @@ FreeBSD 11.4-STABLE 的源代码和二进制快照也包含本文档的最新副
 | [FreeBSD-SA-20:21.usb_net](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:21.usb_net.asc) | 2020 年 8 月 5 日 | 内存损坏 |
 | [FreeBSD-SA-20:22.sqlite](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:22.sqlite.asc) | 2020 年 8 月 5 日 | 多个漏洞 |
 | [FreeBSD-SA-20:23.sendmsg](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:23.sendmsg.asc) | 2020 年 8 月 5 日 | 权限提升 |
-| [FreeBSD-SA-20:24.ipv6](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:24.ipv6.asc) | 2020 年 9 月 2 日 | 释放后使用漏洞 |
-| [FreeBSD-SA-20:25.sctp](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:25.sctp.asc) | 2020 年 9 月 2 日 | 释放后使用漏洞 |
+| [FreeBSD-SA-20:24.ipv6](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:24.ipv6.asc) | 2020 年 9 月 2 日 | 释放后使用缺陷 |
+| [FreeBSD-SA-20:25.sctp](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:25.sctp.asc) | 2020 年 9 月 2 日 | 释放后使用缺陷 |
 | [FreeBSD-SA-20:26.dhclient](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:26.dhclient.asc) | 2020 年 9 月 2 日 | 堆溢出 |
 | [FreeBSD-SA-20:27.ure](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:27.ure.asc) | 2020 年 9 月 15 日 | 包中包攻击 |
 | [FreeBSD-SA-20:28.bhyve_vmcs](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:28.bhyve_vmcs.asc) | 2020 年 9 月 15 日 | 通过 VMCS 权限提升 |
@@ -37,7 +37,7 @@ FreeBSD 11.4-STABLE 的源代码和二进制快照也包含本文档的最新副
 | [FreeBSD-SA-20:32.rtsold](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:32.rtsold.asc) | 2020 年 12 月 1 日 | 多个漏洞 |
 | [FreeBSD-SA-20:33.openssl](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-20:33.openssl.asc) | 2020 年 12 月 8 日 | NULL 指针解引用 |
 | [FreeBSD-SA-21:01.fsdisclosure](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-21:01.fsdisclosure.asc) | 2021 年 1 月 29 日 | 内核栈泄露 |
-| [FreeBSD-SA-21:02.xenoom](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-21:02.xenoom.asc) | 2021 年 1 月 29 日 | 内核恐慌 |
+| [FreeBSD-SA-21:02.xenoom](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-21:02.xenoom.asc) | 2021 年 1 月 29 日 | 内核 panic |
 | [FreeBSD-SA-21:03.pam_login_access](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-21:03.pam_login_access.asc) | 2021 年 2 月 24 日 | 权限提升 |
 | [FreeBSD-SA-21:04.jail_remove](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-21:04.jail_remove.asc) | 2021 年 2 月 24 日 | 权限提升 |
 | [FreeBSD-SA-21:05.jail_chdir](https://www.FreeBSD.org/security/advisories/FreeBSD-SA-21:05.jail_chdir.asc) | 2021 年 2 月 24 日 | 权限提升 |
@@ -54,9 +54,9 @@ FreeBSD 11.4-STABLE 的源代码和二进制快照也包含本文档的最新副
 
 | 勘误 | 日期 | 主题 |
 | :--- | :--- | :--- |
-| [FreeBSD-EN-20:15.mps](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-20:15.mps.asc) | 2020 年 7 月 8 日 | 内核恐慌 |
-| [FreeBSD-EN-20:17.linuxthread](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-20:17.linuxthread.asc) | 2020 年 9 月 2 日 | 内核恐慌 |
-| [FreeBSD-EN-20:18.getfsstat](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-20:18.getfsstat.asc) | 2020 年 9 月 2 日 | 内核恐慌 |
+| [FreeBSD-EN-20:15.mps](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-20:15.mps.asc) | 2020 年 7 月 8 日 | 内核 panic |
+| [FreeBSD-EN-20:17.linuxthread](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-20:17.linuxthread.asc) | 2020 年 9 月 2 日 | 内核 panic |
+| [FreeBSD-EN-20:18.getfsstat](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-20:18.getfsstat.asc) | 2020 年 9 月 2 日 | 内核 panic |
 | [FreeBSD-EN-20:20.tzdata](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-20:20.tzdata.asc) | 2020 年 12 月 1 日 | 时区数据库信息更新 |
 | [FreeBSD-EN-21:01.tzdata](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-21:01.tzdata.asc) | 2021 年 1 月 29 日 | 时区数据库信息更新 |
 | [FreeBSD-EN-21:02.extattr](https://www.FreeBSD.org/security/advisories/FreeBSD-EN-21:02.extattr.asc) | 2021 年 1 月 29 日 | UFS 扩展属性损坏 |

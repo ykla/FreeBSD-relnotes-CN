@@ -10,13 +10,13 @@
 
 ## 关于 FreeBSD
 
-FreeBSD 是基于 4.4 BSD Lite2 衍生的开源操作系统，运行于 64 位 x86 架构 PC 硬件（amd64）、32 位 x86 架构 PC 硬件（i386）、64 位 Arm ARMv8-A AArch64 系统（aarch64）、32 位 Arm ARMv6/7 系统（armv6/7）、PowerPC 系统（powerpc、powerpc64）以及 RISC-V（riscv64）系统。
+FreeBSD 是从 4.4 BSD Lite2 衍生的开源操作系统，运行于 64 位 x86 架构 PC 硬件（amd64）、32 位 x86 架构 PC 硬件（i386）、64 位 Arm ARMv8-A AArch64 系统（aarch64）、32 位 Arm ARMv6/7 系统（armv6/7）、PowerPC 系统（powerpc、powerpc64）以及 RISC-V 系统（riscv64）。
 
 FreeBSD 兼容多种外设和配置，可用于软件开发、游戏、互联网服务提供等各类场景。
 
 本版本 FreeBSD 包含运行此类系统所需的全部内容，包括内核和基本系统中所有实用程序的完整源代码。安装源代码发行版后，可通过一条命令从零开始重新编译整个系统，非常适合学生、研究人员或希望了解系统运作原理的用户。
 
-FreeBSD 还提供大量第三方移植软件（Ports），便于获取和安装各类经典 UNIX 实用程序。每个 Port 由一组脚本组成，通过一条命令即可获取、配置、编译并安装软件。超过 30,000 个 Port，涵盖编辑器、编程语言、图形应用等，使 FreeBSD 成为功能强大且全面的操作环境，远超许多商业 UNIX 版本所提供的内容。多数 Port 还提供预编译的软件包，可通过 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 实用程序快速安装。
+FreeBSD 还提供大量第三方移植软件（Ports），便于获取和安装各类经典 UNIX 实用程序。每个 Port 由一组脚本组成，通过一条命令即可获取、配置、编译并安装软件。从编辑器到编程语言再到图形应用，超过 37,000 个 Port 使 FreeBSD 成为功能强大且全面的操作环境，远超许多商业版 UNIX 所提供的内容。多数 Port 还提供预编译的软件包，可通过 [pkg(8)](https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8&format=html) 实用程序快速安装。
 
 ## 目标受众
 
@@ -63,7 +63,7 @@ FreeBSD 项目主要由志愿者推动，始终欢迎有意协助的人士加入
 
 安装过程中，可通过文档菜单查阅这些文档。系统安装完成后，可重新运行 [bsdinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=bsdinstall&sektion=8&format=html) 实用程序再次访问该菜单。
 
-> **注意**：如需了解任何最新消息或发行后的问题，在安装任何发行版前阅读其勘误至关重要。随各发行版附带的勘误文件（通常就在本文件旁）按定义已过时，但互联网上保留有持续更新的副本，应将其视为本版本的当前勘误。这些勘误副本位于 [https://www.FreeBSD.org/releases](https://www.FreeBSD.org/releases)（以及任何保持该位置最新镜像的站点）。
+> **注意**：如需了解任何最新消息或发行后的问题，在安装任何发行版前阅读其勘误至关重要。随各发行版附带的勘误文件（通常就在本文件旁）按定义已过时，但互联网上保留有持续更新的副本，应将其视为本版本的当前勘误。这些勘误副本位于 <https://www.FreeBSD.org/releases>（以及任何保持该位置最新镜像的站点）。
 
 ### 手册页
 
@@ -75,7 +75,7 @@ FreeBSD 项目主要由志愿者推动，始终欢迎有意协助的人士加入
 
 ### 书籍和文章
 
-FreeBSD 项目维护的文档包括实用的 *FreeBSD Handbook*，其中包含安装和升级操作系统的详细指南；以及 *FreeBSD FAQ*（常见问题解答）。[手册](https://docs.freebsd.org/en/books/handbook/) 和 [FAQ](https://docs.freebsd.org/en/books/faq/) 在 [文档门户](https://docs.freebsd.org/) 和镜像站点在线提供。
+FreeBSD 项目维护的文档包括实用的 *FreeBSD Handbook*，其中包含安装和升级操作系统的详细指南；以及 *FreeBSD FAQ*（常见问题解答）。[手册](https://docs.freebsd.org/en/books/handbook/) 和 [FAQ](https://docs.freebsd.org/en/books/faq/) 在 [文档门户](https://docs.freebsd.org/en) 和镜像站点在线提供。
 
 项目维护的其他书籍和文章更为专业化——涵盖从邮件列表的有效使用、FreeBSD 与其他操作系统的双系统启动，到新提交者的指南等广泛主题。与手册和 FAQ 一样，这些文档位于文档门户、镜像站点和 **doc** 仓库中。
 
