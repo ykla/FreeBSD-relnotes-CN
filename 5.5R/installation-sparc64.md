@@ -161,7 +161,7 @@ FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 
 
 SLIP 支持相当原始，主要限于硬连线链路，例如两台计算机之间的串行电缆。链路必须是硬连线的，因为 SLIP 安装目前不提供拨号功能。如果你需要用调制解调器拨出，或先与链路对话再连接，则应改用 PPP 工具。
 
-如果你使用 PPP，请确保手边有互联网服务提供商的 IP 地址和 DNS 信息，因为在安装过程的早期就会用到。你可能还���要知道自己的 IP 地址，不过 PPP 支持动态地址协商，如果 ISP 支持，可以直接从 ISP 获取该信息。
+如果你使用 PPP，请确保手边有互联网服务提供商的 IP 地址和 DNS 信息，因为在安装过程的早期就会用到。你可能还需要知道自己的 IP 地址，不过 PPP 支持动态地址协商，如果 ISP 支持，可以直接从 ISP 获取该信息。
 
 你还需要知道如何使用各种“AT 命令”以通过你的调制解调器拨出，因为 PPP 拨号器只提供一个非常简单的终端模拟器。
 
@@ -257,7 +257,7 @@ README.HTM      cdrom.inf       crypto          info            tools
    Ports 集合可以像任何其他发行版一样安装，解压后约需 190MB 空间。有关 Ports 集合的更多信息，可以从 [http://www.FreeBSD.org/ports/](http://www.freebsd.org/ports/) 获取，如果你安装了 `doc` 发行版，也可以在本地的 `/usr/share/doc/handbook` 中获取。
 7. 最后，`tools` 目录包含各种 DOS 工具，用于探测磁盘几何参数、安装引导管理器等。它完全是可选的，仅为方便用户而提供。
 
-典型的发行版目录（例如 `info` ���行版）内部如下所示：
+典型的发行版目录（例如 `info` 发行版）内部如下所示：
 
 ```sh
 CHECKSUM.MD5    info.ab         info.ad         info.inf        install.sh
@@ -274,7 +274,7 @@ info.aa         info.ac         info.ae         info.mtree
 
 `info.inf` 文件也是必需的，因为安装程序要读取它，以确定在获取和拼接发行版时需要查找多少个分片。把发行版放到软盘上时，`.inf` 文件**必须**位于每个发行版集合的第一张软盘上！
 
-`info.mtree` 文件是另一个非必需文件，仅供用户参考。它包含**解包后**发行版文件的 MD5 签名，稍后可与 [mtree(8)](https://man.freebsd.org/cgi/man.cgi?query=mtree&sektion=8&format=html) 程序配合，对照文件可能发生的任何改动来验证安装权限和校验和。与 `base` 发���版配合使用时，这是检测系统是否遭受特洛伊木马攻击的绝佳方法。
+`info.mtree` 文件是另一个非必需文件，仅供用户参考。它包含**解包后**发行版文件的 MD5 签名，稍后可与 [mtree(8)](https://man.freebsd.org/cgi/man.cgi?query=mtree&sektion=8&format=html) 程序配合，对照文件可能发生的任何改动来验证安装权限和校验和。与 `base` 发行版配合使用时，这是检测系统是否遭受特洛伊木马攻击的绝佳方法。
 
 最后，`install.sh` 文件供那些希望在安装完成后再安装发行版的用户使用。例如，要在系统安装完成后从 CDROM 安装 info 发行版，可以这样做：
 

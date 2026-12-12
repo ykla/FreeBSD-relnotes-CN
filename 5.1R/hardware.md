@@ -4,10 +4,10 @@ FreeBSD 的硬件兼容列表针对不同平台分别定制，因为许多设备
 
 FreeBSD 5.1-RELEASE 的硬件兼容列表可在以下平台获取：
 
-- [alpha](5.1-alpha-hardware.md)
-- [i386](5.1-i386-hardware.md)
-- [ia64](5.1-ia64-hardware.md)
-- [pc98](5.1-pc98-hardware.md)
-- [sparc64](5.1-sparc64-hardware.md)
+- [alpha](https://www.freebsd.org/releases/5.1R/hardware-alpha/)
+- [i386](https://www.freebsd.org/releases/5.1R/hardware-i386/)
+- [ia64](https://www.freebsd.org/releases/5.1R/hardware-ia64/)
+- [pc98](https://www.freebsd.org/releases/5.1R/hardware-pc98/)
+- [sparc64](https://www.freebsd.org/releases/5.1R/hardware-sparc64/)
 
 当前正在开发的所有平台列表可在 [支持的平台](https://www.freebsd.org/platforms/) 页面上找到。

@@ -1,7 +1,5 @@
 # FreeBSD 4.9-RELEASE i386 发行说明（2003 年 10 月 28 日）
 
-- 原文链接：[FreeBSD/i386 4.9-RELEASE Release Notes](https://www.freebsd.org/releases/4.9R/relnotes-i386/)
-
 **FreeBSD 项目**
 
 版权所有 © 2000, 2001, 2002, 2003 FreeBSD 文档项目
@@ -10,105 +8,101 @@
 $FreeBSD: src/release/doc/en_US.ISO8859-1/relnotes/common/new.sgml,v 1.22.2.386 2003/10/19 18:33:34 bmah Exp $
 ```
 
-FreeBSD 4.9-RELEASE 的发行说明包含自 4.8-RELEASE 以来对 FreeBSD 基本系统所做变更的摘要。列出了内核和用户空间的变更，以及自上次发布以来发布的适用于基本系统的安全公告。还简要介绍了升级过程。
+FreeBSD 4.9-RELEASE 的发行说明汇总了自 4.8-RELEASE 以来对 FreeBSD 基本系统所做的变更，同时列出内核和用户空间的变更，以及上次发行以来针对基本系统发布的安全公告。文中还简要介绍了升级方面的注意事项。
 
 ## 1 引言
 
-本文档包含 FreeBSD 4.9-RELEASE 在 i386 硬件平台上的发行说明。它介绍了自 4.8-RELEASE 以来新增（或变更）的 FreeBSD 新特性。同时提供了有关从以前版本升级的说明。
+本文档包含 FreeBSD 4.9-RELEASE 在 i386 硬件平台上的发行说明。它描述了自 4.8-RELEASE 以来新增（或变更）的 FreeBSD 功能，并提供了一些从先前版本升级的说明。
 
-此版本的 FreeBSD 4.9-RELEASE 是发布版本。可以在 [ftp://ftp.FreeBSD.org/](ftp://ftp.freebsd.org/) 或其任一镜像站点找到。更多关于获取此（或其他）FreeBSD 发布版本的信息，请参阅 [FreeBSD 手册](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/) 中的 [`获取 FreeBSD`](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/mirrors.html) 附录。
+此 FreeBSD 4.9-RELEASE 发行版是一个发行版本。可在 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 或其任意镜像获取。有关获取此（或其他）FreeBSD 发行版的更多信息，请参见 [FreeBSD 手册](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/)中的[“获取 FreeBSD”](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors.html)附录。
 
 ## 2 新特性
 
-本节介绍了自 4.8-RELEASE 以来，FreeBSD 中最显著的新特性或变更。典型的发行说明条目包括新驱动程序或硬件支持、新命令或选项、重要的 bug 修复或第三方的软件升级。同时列出了 4.8-RELEASE 后发布的基本系统安全公告。
+本节介绍自 4.8-RELEASE 以来 FreeBSD 中最引人注目的新增或变更功能。典型的发行说明条目记录新的驱动程序或硬件支持、新命令或选项、重要的 bug 修复，或第三方软件的升级。4.8-RELEASE 之后发布的基本系统安全公告也一并列出。
 
 ### 2.1 安全公告
 
-修复了 **sendmail** 中的一个远程可利用的缓冲区溢出漏洞。更多信息请参阅安全公告 [FreeBSD-SA-03:07](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:07.sendmail.asc)。在 FreeBSD 4.8-RELEASE 中，此漏洞通过供应商提供的补丁修复了（但修复太晚，未能纳入发行说明）。在 FreeBSD 4.9-RELEASE 中，通过引入新的 **sendmail** 版本修复。
+修复了 **sendmail** 中一个可远程利用的缓冲区溢出漏洞。详情请参见安全公告 [FreeBSD-SA-03:07](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:07.sendmail.asc)。在 FreeBSD 4.8-RELEASE 中，此漏洞是通过厂商提供的补丁修复的（但为时已晚，未能写入发行说明）。在 FreeBSD 4.9-RELEASE 中，则通过导入新版本的 **sendmail** 修复。
 
-修复了 [realpath(3)](http://www.freebsd.org/cgi/man.cgi?query=realpath&sektion=3&manpath=FreeBSD+4.9-RELEASE) 中的一个单字节缓冲区溢出漏洞。更多信息请参阅安全公告 [FreeBSD-SA-03:08](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:08.realpath.asc)。
+修复了 [realpath(3)](https://man.freebsd.org/cgi/man.cgi?query=realpath&sektion=3&format=html) 中的一个单字节缓冲区溢出。请参见安全公告 [FreeBSD-SA-03:08](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:08.realpath.asc)。
 
-修复了一个可能导致内核尝试传递无效信号的 bug，该 bug 可能导致内核 Panic。更多信息请参阅安全公告 [FreeBSD-SA-03:09](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:09.signal.asc)。
+修复了一个可能使内核尝试投递无效信号的 bug。该 bug 可能导致内核恐慌。更多信息请参见安全公告 [FreeBSD-SA-03:09](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:09.signal.asc)。
 
-修复了 iBCS2 仿真模块中的一个 bug，该 bug 可能导致泄露内核内存内容。此模块在 FreeBSD 中默认未启用。更多信息请参阅安全公告 [FreeBSD-SA-03:10](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:10.ibcs2.asc)。
+修复了 iBCS2 仿真模块中的一个 bug，该 bug 可能泄露内核内存的内容。此模块在 FreeBSD 中默认未启用。更多信息请参见安全公告 [FreeBSD-SA-03:10](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:10.ibcs2.asc)。
 
-通过引入新的 **sendmail** 版本，修复了 **sendmail** 实现的 DNS 映射功能中的编程错误。更多信息请参阅安全公告 [FreeBSD-SA-03:11](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:11.sendmail.asc)。请注意，此功能未在 FreeBSD 提供的默认配置文件中使用。
+**sendmail** 的“DNS maps”功能实现中的一个编程错误，已通过导入新版本的 **sendmail** 修复。更多信息可参见安全公告 [FreeBSD-SA-03:11](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:11.sendmail.asc)。请注意，FreeBSD 随附的默认配置文件并不使用此功能。
 
-修复了 **OpenSSH** 中的缓冲区管理 bug，该 bug 可能导致崩溃。更多信息请参阅安全公告 [FreeBSD-SA-03:12](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:12.openssh.asc)。
+修复了 **OpenSSH** 中一个可能导致崩溃的缓冲区管理 bug。更多信息可参见安全公告 [FreeBSD-SA-03:12](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:12.openssh.asc)。
 
-修复了 **sendmail** 中的缓冲区溢出漏洞。更多信息请参阅安全公告 [FreeBSD-SA-03:13](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:13.sendmail.asc)。
+修复了 **sendmail** 中的一个缓冲区溢出。更多信息可参见安全公告 [FreeBSD-SA-03:13](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:13.sendmail.asc)。
 
-修复了一个 bug，该 bug 可能导致内核在 ARP 缓存代码中造成资源耗尽，最终导致系统 Panic。更多信息请参阅安全公告 [FreeBSD-SA-03:14](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:14.arp.asc)。
+修复了一个 bug，该 bug 可能使内核在 ARP 缓存代码中造成资源耗尽，最终导致系统恐慌。更多信息可参见安全公告 [FreeBSD-SA-03:14](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:14.arp.asc)。
 
-修复了 **OpenSSH** PAM 挑战/认证子系统中的多个错误。这些错误的影响不同，详细信息请参阅安全公告 [FreeBSD-SA-03:15](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:15.openssh.asc)。
+修复了 **OpenSSH** PAM 挑战/认证子系统中的若干错误。这些 bug 的影响各不相同，详情请参见安全公告 [FreeBSD-SA-03:15](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:15.openssh.asc)。
 
-修复了 [readv(2)](http://www.freebsd.org/cgi/man.cgi?query=readv&sektion=2&manpath=FreeBSD+4.9-RELEASE) 系统调用中的 bug，该 bug 可能导致系统崩溃或特权升级。更多信息请参阅安全公告 [FreeBSD-SA-03:16](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:16.filedesc.asc)。
+修复了 [readv(2)](https://man.freebsd.org/cgi/man.cgi?query=readv&sektion=2&format=html) 系统调用中的一个 bug，该 bug 可能导致系统崩溃或权限提升。更多信息可参见安全公告 [FreeBSD-SA-03:16](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:16.filedesc.asc)。
 
-修复了 [procfs(5)](http://www.freebsd.org/cgi/man.cgi?query=procfs&sektion=5&manpath=FreeBSD+4.9-RELEASE) 和 [linprocfs(5)](http://www.freebsd.org/cgi/man.cgi?query=linprocfs&sektion=5&manpath=FreeBSD+4.9-RELEASE) 中的 bug，该 bug 可能导致泄露内核内存的内容。更多信息请参阅安全公告 [FreeBSD-SA-03:17](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:17.procfs.asc)。
+修复了 [procfs(5)](https://man.freebsd.org/cgi/man.cgi?query=procfs&sektion=5&format=html) 和 [linprocfs(5)](https://man.freebsd.org/cgi/man.cgi?query=linprocfs&sektion=5&format=html) 中的一个 bug，该 bug 可能泄露内核内存的内容。更多信息可参见安全公告 [FreeBSD-SA-03:17](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:17.procfs.asc)。
 
-修复了 **OpenSSL** 中的四个独立的安全漏洞，这些漏洞可能允许远程攻击者使使用 **OpenSSL** 的应用程序崩溃，或以应用程序的权限执行任意代码。更多信息请参阅安全公告 [FreeBSD-SA-03:18](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:18.openssl.asc)。
+修复了 **OpenSSL** 中四个独立的安全缺陷，这些缺陷可能允许远程攻击者使使用 **OpenSSL** 的应用程序崩溃，或以该应用程序的权限执行任意代码。更多信息可参见安全公告 [FreeBSD-SA-03:18](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:18.openssl.asc)。
 
 ### 2.2 内核变更
 
-修复了一个 bug，该 bug 导致 [atkbd(4)](http://www.freebsd.org/cgi/man.cgi?query=atkbd&sektion=4&manpath=FreeBSD+4.9-RELEASE) 在控制台初始化时注册 AT 键盘，即使没有连接 AT 键盘。现在，当只连接 USB 键盘时，不再需要使用 `kbdcontrol -k` **/dev/kbd1**。
+修复了一个 bug：即使在未连接 AT 键盘的情况下，[atkbd(4)](https://man.freebsd.org/cgi/man.cgi?query=atkbd&sektion=4&format=html) 也会在控制台初始化期间注册 AT 键盘。现在只连接 USB 键盘时，不再需要 `kbdcontrol -k /dev/kbd1`。
 
-驱动程序 [hifn(4)](http://www.freebsd.org/cgi/man.cgi?query=hifn&sektion=4&manpath=FreeBSD+4.9-RELEASE) 现在支持 7955 和 7956 芯片组的对称加密。
+[hifn(4)](https://man.freebsd.org/cgi/man.cgi?query=hifn&sektion=4&format=html) 驱动程序现在支持 7955 和 7956 芯片组的对称加密。
 
-新增驱动程序 [safe(4)](http://www.freebsd.org/cgi/man.cgi?query=safe&sektion=4&manpath=FreeBSD+4.9-RELEASE)，以支持基于 SafeNet 1141 和 1741 的加密加速器。
+新增 [safe(4)](https://man.freebsd.org/cgi/man.cgi?query=safe&sektion=4&format=html) 驱动程序，用于支持基于 SafeNet 1141 和 1741 的加密加速器。
 
-> **警告：**
->
-> 此驱动程序应视为实验性，使用时应谨慎。
+> **警告：** 此驱动程序应视为实验性，使用时应当谨慎。
 
-> **注意：**
->
-> 公钥支持尚未实现。
+> **注意：** 公钥支持尚未实现。
 
 #### 2.2.1 平台特定硬件支持
 
-修复了一个 bug，该 bug 导致内核无法在 Intel 80386 处理器上启动。
+修正了一个导致内核无法在 Intel 80386 处理器上启动的 bug。
 
-增加了对 Intel Pentium Pro 及更高版本处理器的物理地址扩展（PAE）功能的支持。这允许在机器中使用最多 64GB 的 RAM，尽管任何单个进程（或 FreeBSD 内核）可用的内存量保持不变。[pae(4)](http://www.freebsd.org/cgi/man.cgi?query=pae&sektion=4&manpath=FreeBSD+4.9-RELEASE) 手册页提供了有关此功能的更多详细信息。
+新增对 Intel Pentium Pro 及更高版本处理器上物理地址扩展（PAE）功能的支持。这样一台机器最多可使用 64GB 的 RAM，不过任何单个进程（或 FreeBSD 内核）可用的内存量保持不变。[pae(4)](https://man.freebsd.org/cgi/man.cgi?query=pae&sektion=4&format=html) 手册页对此功能有更详细的说明。
 
 #### 2.2.2 引导加载程序变更
 
 #### 2.2.3 网络接口支持
 
-[bge(4)](http://www.freebsd.org/cgi/man.cgi?query=bge&sektion=4&manpath=FreeBSD+4.9-RELEASE) 现在支持基于 Broadcom 5705 的千兆以太网 NIC。
+[bge(4)](https://man.freebsd.org/cgi/man.cgi?query=bge&sektion=4&format=html) 现在支持基于 Broadcom 5705 的千兆以太网 NIC。
 
-驱动程序 [dc(4)](http://www.freebsd.org/cgi/man.cgi?query=dc&sektion=4&manpath=FreeBSD+4.9-RELEASE) 可再次正确地通过 Davicom DC9102 卡传输数据包。
+[dc(4)](https://man.freebsd.org/cgi/man.cgi?query=dc&sektion=4&format=html) 驱动程序重新能够通过 Davicom DC9102 卡正确传输数据包。
 
-新增 `proatm` 驱动程序，以支持 ProSum 的 ProATM（基于 IDT77252）接口。此驱动程序类似于 FreeBSD-CURRENT 中的 `patm` 驱动程序。
+新增 `proatm` 驱动程序，用于支持 ProSum 的 ProATM（基于 IDT77252）接口。此驱动类似于 FreeBSD-CURRENT 中的 `patm` 驱动。
 
-新增网络驱动程序 [rue(4)](http://www.freebsd.org/cgi/man.cgi?query=rue&sektion=4&manpath=FreeBSD+4.9-RELEASE)，提供对基于 RealTek RTL8150 USB 到快速以太网控制器芯片的以太网适配器的支持。
+新增 [rue(4)](https://man.freebsd.org/cgi/man.cgi?query=rue&sektion=4&format=html) 网络驱动程序，为基于 RealTek RTL8150 USB 转快速以太网控制器芯片的以太网适配器提供支持。
 
-新增驱动程序 [sbsh(4)](http://www.freebsd.org/cgi/man.cgi?query=sbsh&sektion=4&manpath=FreeBSD+4.9-RELEASE)，以支持 Granch SBNI16 SHDSL 调制解调器。
+新增用于 Granch SBNI16 SHDSL 调制解调器的 [sbsh(4)](https://man.freebsd.org/cgi/man.cgi?query=sbsh&sektion=4&format=html) 驱动程序。
 
-[sk(4)](http://www.freebsd.org/cgi/man.cgi?query=sk&sektion=4&manpath=FreeBSD+4.9-RELEASE) 现在支持基于 SK-9521 V2.0 和 3COM 3C940 的千兆以太网 NIC。
+[sk(4)](https://man.freebsd.org/cgi/man.cgi?query=sk&sektion=4&format=html) 现在支持基于 SK-9521 V2.0 和 3COM 3C940 的千兆以太网 NIC。
 
-当 [wi(4)](http://www.freebsd.org/cgi/man.cgi?query=wi&sektion=4&manpath=FreeBSD+4.9-RELEASE) 设备配置为关闭时，挂起/恢复支持现在能正确工作。
+当设备被配置为关闭状态时，[wi(4)](https://man.freebsd.org/cgi/man.cgi?query=wi&sektion=4&format=html) 驱动程序的挂起/恢复支持现在能正确工作。
 
 #### 2.2.4 网络协议
 
-修复了 [ipfw(4)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&manpath=FreeBSD+4.9-RELEASE) 限制规则处理中的一个 bug，该 bug 可能导致各种内核 Panic。
+修复了 [ipfw(4)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&format=html) limit 规则处理中的一个 bug，该 bug 可能导致各种内核恐慌。
 
-[ipfw(4)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&manpath=FreeBSD+4.9-RELEASE) 规则现在支持逗号分隔的地址列表（例如 `1.2.3.4, 5.6.7.8/30, 9.10.11.12/22`），并允许在逗号后添加空格，以使地址列表更具可读性。
+[ipfw(4)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&format=html) 规则现在支持逗号分隔的地址列表（例如 `1.2.3.4, 5.6.7.8/30, 9.10.11.12/22`），并允许在逗号后加空格，使地址列表更易读。
 
-[ipfw(4)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&manpath=FreeBSD+4.9-RELEASE) 规则现在支持 C++ 风格的注释。每个注释与其规则一起存储，并通过 [ipfw(8)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&manpath=FreeBSD+4.9-RELEASE) 命令 `show` 显示。
+[ipfw(4)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&format=html) 规则现在支持 C++ 风格的注释。每条注释都与其规则一起保存，并可通过 [ipfw(8)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&format=html) 的 `show` 命令显示。
 
-[ipfw(8)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&manpath=FreeBSD+4.9-RELEASE) 现在可以修改 [ipfw(4)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&manpath=FreeBSD+4.9-RELEASE) 规则集 31 中的规则，该规则集原本是只读的并用于默认规则。它们可以通过命令 `ipfw delete set 31` 删除，但不能通过命令 `ipfw flush` 删除。这实现了一种灵活的持久规则形式。更多信息请参阅 [ipfw(8)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&manpath=FreeBSD+4.9-RELEASE)。
+[ipfw(8)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&format=html) 现在可以修改 31 号规则集中的 [ipfw(4)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&format=html) 规则，该规则集以前是只读的，用于存放默认规则。这些规则可用 `ipfw delete set 31` 命令删除，但不会被 `ipfw flush` 命令删除。这实现了一种灵活的“持久规则”形式。更多细节可参见 [ipfw(8)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&format=html)。
 
-内核中新增了对协议无关组播（PIM）路由的支持。
+内核新增了对协议无关组播路由的支持。
 
 #### 2.2.5 磁盘和存储
 
-驱动程序 [da(4)](http://www.freebsd.org/cgi/man.cgi?query=da&sektion=4&manpath=FreeBSD+4.9-RELEASE) 不再尝试向 USB 和 Firewire 设备发送 6 字节命令。USB 设备的特殊处理（希望现在不再需要）已被禁用；要恢复旧行为，可以在内核配置中添加 `options DA_OLD_QUIRKS`。
+[da(4)](https://man.freebsd.org/cgi/man.cgi?query=da&sektion=4&format=html) 驱动程序不再尝试向 USB 和 Firewire 设备发送 6 字节命令。针对 USB 设备的特殊处理（希望现在已不再需要）已被禁用；要恢复旧行为，请在内核配置中添加 `options DA_OLD_QUIRKS`。
 
-驱动程序 [twe(4)](http://www.freebsd.org/cgi/man.cgi?query=twe&sektion=4&manpath=FreeBSD+4.9-RELEASE) 现在支持 3ware 通用 API。
+[twe(4)](https://man.freebsd.org/cgi/man.cgi?query=twe&sektion=4&format=html) 驱动程序现在支持 3ware 通用 API。
 
 #### 2.2.6 文件系统
 
-新的内核选项 **DIRECTIO** 启用了支持跳过缓冲区缓存并将数据直接放入用户空间缓冲区的读取操作。此功能要求在文件描述符上设置标志 `O_DIRECT`，并且读取操作的偏移量和长度必须是物理介质扇区大小的倍数。
+一个新的内核选项 `DIRECTIO` 启用了对绕过缓冲区缓存、直接将数据放入用户空间缓冲区的读取操作的支持。此功能要求文件描述符上设置了 `O_DIRECT` 标志，并且读取操作的偏移量和长度都是物理介质扇区大小的整数倍。
 
 #### 2.2.7 PCCARD 支持
 
@@ -116,68 +110,64 @@ FreeBSD 4.9-RELEASE 的发行说明包含自 4.8-RELEASE 以来对 FreeBSD 基�
 
 ### 2.3 用户空间变更
 
-[arp(8)](http://www.freebsd.org/cgi/man.cgi?query=arp&sektion=8&manpath=FreeBSD+4.9-RELEASE) 现在支持选项 `-i`，以将当前操作的作用域限制为特定接口上的 ARP 条目。此选项仅适用于显示操作。它在具有众多网络接口的路由器上应当非常有用。
+[arp(8)](https://man.freebsd.org/cgi/man.cgi?query=arp&sektion=8&format=html) 现在支持 `-i` 选项，用于将当前操作的范围限制在特定接口上的 ARP 条目。此选项仅适用于显示操作。它在拥有大量网络接口的路由器上应当很有用。
 
-[chroot(8)](http://www.freebsd.org/cgi/man.cgi?query=chroot&sektion=8&manpath=FreeBSD+4.9-RELEASE) 现在允许通过选项 `-u`、`-g` 和 `-G` 分别可选设置在 `chroot` 环境中使用的用户、主组或组列表。
+[chroot(8)](https://man.freebsd.org/cgi/man.cgi?query=chroot&sektion=8&format=html) 现在允许通过 `-u`、`-g` 和 `-G` 选项，分别选择在 chroot 环境中使用的用户、主组或组列表。
 
-[ipfw(8)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&manpath=FreeBSD+4.9-RELEASE) 命令 `list` 和 `show` 现在支持规则编号范围。
+[ipfw(8)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&format=html) 的 `list` 和 `show` 命令现在支持规则编号范围。
 
-[ipfw(8)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&manpath=FreeBSD+4.9-RELEASE) 现在支持标志 `-n`，用于测试命令的语法，而不实际更改任何内容。
+[ipfw(8)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=8&format=html) 现在支持 `-n` 标志，用于测试命令的语法而不实际更改任何内容。
 
-[mount_msdos(8)](http://www.freebsd.org/cgi/man.cgi?query=mount_msdos&sektion=8&manpath=FreeBSD+4.9-RELEASE) 工具现在支持选项 `-M`，用于指定文件系统中目录的最大文件权限。
+[mount_msdos(8)](https://man.freebsd.org/cgi/man.cgi?query=mount_msdos&sektion=8&format=html) 工具现在支持 `-M` 选项，用于指定文件系统中目录的最大文件权限。
 
-[systat(1)](http://www.freebsd.org/cgi/man.cgi?query=systat&sektion=1&manpath=FreeBSD+4.9-RELEASE) 现在包括显示 IPv6 和 ICMPv6 流量的功能。
+[systat(1)](https://man.freebsd.org/cgi/man.cgi?query=systat&sektion=1&format=html) 现在包含 IPv6 和 ICMPv6 流量的显示。
 
-[uudecode(1)](http://www.freebsd.org/cgi/man.cgi?query=uudecode&sektion=1&manpath=FreeBSD+4.9-RELEASE) 和 [b64decode(1)](http://www.freebsd.org/cgi/man.cgi?query=b64decode&sektion=1&manpath=FreeBSD+4.9-RELEASE) 现在支持标志 `-r`，用于解码可能缺少初始和结尾框架行的原始（或损坏的）文件。
+[uudecode(1)](https://man.freebsd.org/cgi/man.cgi?query=uudecode&sektion=1&format=html) 和 [b64decode(1)](https://man.freebsd.org/cgi/man.cgi?query=b64decode&sektion=1&format=html) 现在支持 `-r` 标志，用于解码可能缺少开头（有时还有结尾）框架行的原始（或损坏）文件。
 
 ### 2.4 第三方软件
 
-Intel ACPI 20030228 发行版（带有本地 FreeBSD 变更和支持代码）已被导入。此功能应被视为实验性，并且应在部署到生产环境之前进行测试。
+已导入 Intel ACPI 20030228 发行版（包含 FreeBSD 本地修改和支持代码）。此功能应视为实验性，在部署到生产环境之前应先进行测试。
 
-> **注意：**
->
-> 与 FreeBSD-CURRENT 不同，ACPI 驱动程序必须通过将 `device acpica` 添加到内核配置中静态编译进内核。没有内核模块。此驱动程序不包含在默认的 **GENERIC** 内核中。
+> **注意：** 与 FreeBSD-CURRENT 不同，ACPI 驱动程序必须通过在内核配置中添加 `device acpica` 静态编译进内核。它没有内核模块。默认的 `GENERIC` 内核中不包含此驱动程序。
 
 **groff** 已从 1.18.1 更新到 1.19。
 
-**lukemftpd**（默认情况下不构建）已从 1.2beta1 更新到 2003 年 1 月 5 日的 NetBSD CVS 仓库快照。
+**lukemftpd**（默认不构建）已从 1.2beta1 更新到 NetBSD CVS 仓库 2003 年 1 月 5 日的快照。
 
 **OpenSSL** 已从 0.9.7a 更新到 0.9.7c。
 
-**sendmail** 已更新到版本 8.12.9。
+**sendmail** 已更新到 8.12.9 版。
 
 **texinfo** 已从 4.5 更新到 4.6。
 
-时区数据库已从 tzdata2003a 版本更新到 tzdata2003d 版本。
+时区数据库已从 `tzdata2003a` 版更新到 `tzdata2003d` 版。
 
-### 2.5 Ports/软件包
+### 2.5 Ports/软件包集合基础设施
 
-[pkg_create(1)](http://www.freebsd.org/cgi/man.cgi?query=pkg_create&sektion=1&manpath=FreeBSD+4.9-RELEASE) 现在支持选项 `-C`，允许软件包注册与其冲突的其他软件包列表。如果列出的某个软件包已经存在，它们将拒绝安装（通过 [pkg_add(1)](http://www.freebsd.org/cgi/man.cgi?query=pkg_add&sektion=1&manpath=FreeBSD+4.9-RELEASE)）。[pkg_add(1)](http://www.freebsd.org/cgi/man.cgi?query=pkg_add&sektion=1&manpath=FreeBSD+4.9-RELEASE) 的标志 `-f` 可以覆盖此冲突检查。
+[pkg_create(1)](https://man.freebsd.org/cgi/man.cgi?query=pkg_create&sektion=1&format=html) 现在支持 `-C` 选项，允许软件包登记与其冲突的其他软件包列表。如果列表中某个软件包已存在，它们将拒绝安装（通过 [pkg_add(1)](https://man.freebsd.org/cgi/man.cgi?query=pkg_add&sektion=1&format=html)）。[pkg_add(1)](https://man.freebsd.org/cgi/man.cgi?query=pkg_add&sektion=1&format=html) 的 `-f` 标志可以覆盖此冲突检查。
 
 ### 2.6 发布工程和集成
 
-**GNOME** 的支持版本已从 2.2 更新到 2.4。
+受支持的 **GNOME** 版本已从 2.2 更新到 2.4。
 
-**KDE** 的支持版本已从 3.1 更新到 3.1.4。
+受支持的 **KDE** 版本已从 3.1 更新到 3.1.4。
 
 ## 3 从旧版 FreeBSD 升级
 
-如果你正在从 FreeBSD 的早期版本升级，通常有三种选择：
+如果你要从 FreeBSD 的早期版本升级，通常有三种选择：
 
-- 使用 [sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+4.9-RELEASE) 的二进制升级选项。这个方法可能是最快的，尽管它假设你的 FreeBSD 安装没有使用任何特殊的编译选项。
-- 执行完整的 FreeBSD 重新安装。严格来说，这不是一种升级方法，无论如何通常比二进制升级更不方便，因为它需要你手动备份和恢复 **/etc** 的内容。然而，在你需要（或想要）更改磁盘分区的情况下，这可能会有用。
-- 从 **/usr/src** 的源代码升级。这条路更灵活，但需要更多的磁盘空间、时间和技术专长。更多信息请参阅 [FreeBSD 手册](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/) 中的 [`使用 make world`](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/makeworld.html) 章节。从非常旧版本的 FreeBSD 升级可能会有问题；在这种情况下，通常执行二进制升级或完整重新安装会更有效。
+- 使用 [sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 的二进制升级选项。这也许是最快的方法，但它假定你的 FreeBSD 安装未使用特殊的编译选项。
+- 完整重装 FreeBSD。严格来说这并不是一种升级方法，而且无论如何通常不如二进制升级方便，因为它需要你手动备份和恢复 **/etc** 的内容。不过，在你想要（或需要）更改磁盘分区时，它可能很有用。
+- 从 **/usr/src** 中的源代码升级。这条途径更灵活，但需要更多磁盘空间、时间和技术水平。更多信息请参见 [FreeBSD 手册](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/)中的[“使用 `make world`”](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/makeworld.html)一节。从非常旧的 FreeBSD 版本升级可能会出现问题；遇到这种情况时，通常执行二进制升级或完整重装更为有效。
 
-请阅读 `INSTALL.TXT` 文件以获取更多信息，最好在开始升级之前阅读。如果你从源代码升级，请确保阅读 **/usr/src/UPDATING** 文件。
+请阅读 `INSTALL.TXT` 文件以获取更多信息，最好在开始升级**之前**阅读。如果你从源代码升级，请务必同时阅读 **/usr/src/UPDATING**。
 
-最后，如果你想使用各种方式跟踪 FreeBSD 的 `-STABLE` 或 `-CURRENT` 分支，请务必查阅 [FreeBSD 手册](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/) 中的 [`-CURRENT 与 -STABLE`](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/current-stable.html) 章节。
+最后，如果你想用各种方式跟踪 FreeBSD 的 -STABLE 或 -CURRENT 分支，请务必查阅 [FreeBSD 手册](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/)中的[“-CURRENT 与 -STABLE”](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/current-stable.html)一节。
 
-> **重要：**
->
-> 只有在备份 **所有** 数据和配置文件之后，才应尝试升级 FreeBSD。
+> **重要：** 当然，升级 FreeBSD 只应在备份**所有**数据和配置文件之后进行。
 
-可以从 [ftp://ftp.FreeBSD.org/](ftp://ftp.freebsd.org/) 下载此文件以及其他与发布相关的文档。
+本文档及其他与发行相关的文档可从 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 下载。
 
-如有 FreeBSD 相关问题，请先阅读 [文档](http://www.freebsd.org/docs.html) 再联系 [questions@FreeBSD.org](mailto:questions@FreeBSD.org)。
+如有关于 FreeBSD 的问题，请先阅读[文档](http://www.FreeBSD.org/docs.html)，再联系 <[questions@FreeBSD.org](mailto:questions@FreeBSD.org)>。
 
-如有关于此文档的问题，请通过电子邮件联系 [doc@FreeBSD.org](mailto:doc@FreeBSD.org)。
+如有关于本文档的问题，请发送电子邮件至 <[doc@FreeBSD.org](mailto:doc@FreeBSD.org)>。

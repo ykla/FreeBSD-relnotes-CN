@@ -1369,10 +1369,10 @@ AX88772：
 
 [ixgbe(4)](https://man.freebsd.org/cgi/man.cgi?query=ixgbe&sektion=4&format=html) 驱动支持以下卡：
 
-- Intel(R) 10 Gigabit XF SR/AF Dual Port Server Adapter
-- Intel(R) 10 Gigabit XF SR/LR Server Adapter
-- Intel(R) 82598EB 10 Gigabit AF Network Connection
-- Intel(R) 82598EB 10 Gigabit AT CX4 Network Connection
+- Intel 10 Gigabit XF SR/AF Dual Port Server Adapter
+- Intel 10 Gigabit XF SR/LR Server Adapter
+- Intel 82598EB 10 Gigabit AF Network Connection
+- Intel 82598EB 10 Gigabit AT CX4 Network Connection
 
 [jme(4)](https://man.freebsd.org/cgi/man.cgi?query=jme&sektion=4&format=html) 设备驱动为以下以太网控制器提供支持：
 

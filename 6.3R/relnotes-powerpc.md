@@ -1,4 +1,4 @@
-# FreeBSD 6.3-RELEASE amd64 发行说明（2008 年 1 月 18 日）
+# FreeBSD 6.3-RELEASE powerpc 发行说明（2008 年 1 月 18 日）
 
 **FreeBSD 项目**
 
@@ -24,7 +24,7 @@ FreeBSD 6.3-RELEASE 的发行说明概述了 6.3-STABLE 开发线上对 FreeBSD 
 
 ## 1 引言
 
-本文档包含 FreeBSD 6.3-RELEASE 在 AMD64 硬件平台上的发行说明。它描述了 FreeBSD 最近新增、更改或删除的功能，还提供了一些关于从 FreeBSD 以前版本升级的说明。
+本文档包含 FreeBSD 6.3-RELEASE 在 PowerPC 硬件平台上的发行说明。它描述了 FreeBSD 最近新增、更改或删除的功能，还提供了一些关于从 FreeBSD 以前版本升级的说明。
 
 此 FreeBSD 6.3-RELEASE 是一个正式发行版本，可在 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 或其任何镜像站点找到。有关获取此（或其他）FreeBSD 发行版本的更多信息，请参阅 [《FreeBSD 手册》](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/)的[“获取 FreeBSD”附录](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors.html)。
 
@@ -64,8 +64,6 @@ OpenSSL 中的缓冲区溢出（先前某个安全补丁修复有误）已更正
 
 新增 [acpi_dock(4)](https://man.freebsd.org/cgi/man.cgi?query=acpi_dock&sektion=4&format=html) 驱动，用于通过 ACPI 控制笔记本电脑扩展坞功能。
 
-新增 [coretemp(4)](https://man.freebsd.org/cgi/man.cgi?query=coretemp&sektion=4&format=html) 驱动，用于在 Intel® Core™ 处理器上读取温度。
-
 ##### 2.2.2.1 多媒体支持
 
 新增 [snd_envy24(4)](https://man.freebsd.org/cgi/man.cgi?query=snd_envy24&sektion=4&format=html) 驱动，支持 Envy24 系列音频芯片。
@@ -89,8 +87,6 @@ OpenSSL 中的缓冲区溢出（先前某个安全补丁修复有误）已更正
 [em(4)](https://man.freebsd.org/cgi/man.cgi?query=em&sektion=4&format=html) 驱动已更新至 Intel 的 6.7.2 版。
 
 新增 [msk(4)](https://man.freebsd.org/cgi/man.cgi?query=msk&sektion=4&format=html) 驱动。它支持使用 Marvell/SysKonnect Yukon II 千兆以太网控制器的网络接口。
-
-新增 [mxge(4)](https://man.freebsd.org/cgi/man.cgi?query=mxge&sektion=4&format=html) 驱动，支持 Myricom Myri10GE 万兆以太网适配器。更多细节请参阅 [mxge(4)](https://man.freebsd.org/cgi/man.cgi?query=mxge&sektion=4&format=html)。
 
 [vge(4)](https://man.freebsd.org/cgi/man.cgi?query=vge&sektion=4&format=html) 驱动现在支持 [altq(4)](https://man.freebsd.org/cgi/man.cgi?query=altq&sektion=4&format=html)。
 

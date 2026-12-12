@@ -24,7 +24,7 @@ FreeBSD 6.3-RELEASE 的发行说明概述了 6.3-STABLE 开发线上对 FreeBSD 
 
 ## 1 引言
 
-本文档包含 FreeBSD 6.3-RELEASE 在 AMD64 硬件平台上的发行说明。它描述了 FreeBSD 最近新增、更改或删除的功能，还提供了一些关于从 FreeBSD 以前版本升级的说明。
+本文档包含 FreeBSD 6.3-RELEASE 在 i386 硬件平台上的发行说明。它描述了 FreeBSD 最近新增、更改或删除的功能，还提供了一些关于从 FreeBSD 以前版本升级的说明。
 
 此 FreeBSD 6.3-RELEASE 是一个正式发行版本，可在 [ftp://ftp.FreeBSD.org/](ftp://ftp.FreeBSD.org/) 或其任何镜像站点找到。有关获取此（或其他）FreeBSD 发行版本的更多信息，请参阅 [《FreeBSD 手册》](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/)的[“获取 FreeBSD”附录](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors.html)。
 

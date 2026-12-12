@@ -487,7 +487,7 @@ FreeBSD 位于 BIOS 磁盘 1 上，类型为 `ad`，FreeBSD 磁盘号为 2，因
 2:da(0,a)kernel
 ```
 
-这告诉 FreeBSD 你想从 BIOS 磁盘 2 启动，即系统中的第一块 SCSI 磁盘。如果只有一块 IDE 磁盘，则应改用 '1:'。
+这告诉 FreeBSD 你想从 BIOS 磁盘 2 启动，即系统中的第一块 SCSI 磁盘。如果只有一块 IDE 磁盘，则应改用 `1:`。
 
 确定正确的值后，可以用标准文本编辑器将命令按你原本会输入的样子写入 **/boot.config** 文件。除非另有指示，FreeBSD 会将此文件的内容作为 `boot:` 提示符的默认响应。
 
@@ -515,7 +515,7 @@ FreeBSD 位于 BIOS 磁盘 1 上，类型为 `ad`，FreeBSD 磁盘号为 2，因
 
 **4.2.8.** 我在 IBM ThinkPad™ 笔记本上启动了安装软盘，键盘完全乱了。
 
-较旧的 IBM 笔记本使用非标准键盘控制器，因此必须告诉键盘驱动（atkbd0）进入一种在 ThinkPad 上可用的特殊模式。在 UserConfig 中将 atkbd0 的 'Flags' 改为 0x4，应该就能正常工作。（在 Input 菜单中查找 'Keyboard'。）
+较旧的 IBM 笔记本使用非标准键盘控制器，因此必须告诉键盘驱动（atkbd0）进入一种在 ThinkPad 上可用的特殊模式。在 UserConfig 中将 atkbd0 的“Flags”改为 0x4，应该就能正常工作。（在 Input 菜单中查找“Keyboard”。）
 
 **4.2.9.** 我的系统找不到 Intel EtherExpress 16 网卡。
 

@@ -7,4 +7,4 @@ FreeBSD 4.8-RELEASE 的安装说明适用于以下平台：
 - [alpha](https://www.freebsd.org/releases/4.8R/installation-alpha/)
 - [i386](https://www.freebsd.org/releases/4.8R/installation-i386/)
 
-有关当前正在开发的所有平台列表，请参见[支持的平台](https://www.freebsd.org/platforms/)页面。
+当前正在开发的所有平台列表可在[支持的平台](https://www.freebsd.org/platforms/)页面找到。

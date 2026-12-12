@@ -1,118 +1,122 @@
 # FreeBSD 6.2-RELEASE 发行公告
 
 **日期：** 2007 年 1 月 15 日星期一 00:29:19 -0500
-**发件人：** Ken Smith [kensmith@FreeBSD.org](mailto:kensmith@FreeBSD.org)
+
+**发件人：** Ken Smith <[kensmith@FreeBSD.org](mailto:kensmith@FreeBSD.org)>
+
 **收件人：** [freebsd-announce@FreeBSD.org](mailto:freebsd-announce@FreeBSD.org)
+
 **主题：** [FreeBSD-Announce] FreeBSD 6.2 已发布
 
-FreeBSD 发布工程团队很高兴地宣布 FreeBSD 6.2-RELEASE 现已发布。此版本延续了 6-STABLE 分支的开发，提供了性能和稳定性改进、许多 bug 修复和新功能。其中一些亮点：
+FreeBSD 发布工程团队很高兴地宣布 FreeBSD 6.2-RELEASE 已可获取。此发行版延续了 6-STABLE 分支的开发，提供了性能和稳定性改进、许多错误修复和新功能。部分亮点如下：
 
-- [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+6.2-RELEASE) 为安全修复和勘误补丁提供官方支持的二进制更新
+- [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 为安全修复和勘误补丁提供官方支持的二进制更新
 - 实验性的 CAPP 安全事件审计支持
 - OpenBSM 审计命令行工具套件和库
 - KDE 更新至 3.5.4，GNOME 更新至 2.16.1
-- 集成了 [csup(1)](https://man.freebsd.org/cgi/man.cgi?query=csup&sektion=1&manpath=FreeBSD+6.2-RELEASE) CVSup 客户端
-- 向 [geli(8)](https://man.freebsd.org/cgi/man.cgi?query=geli&sektion=8&manpath=FreeBSD+6.2-RELEASE) 添加了磁盘完整性保护和认证
-- 新增 [amdsmb(4)](https://man.freebsd.org/cgi/man.cgi?query=amdsmb&sektion=4&manpath=FreeBSD+6.2-RELEASE)、[enc(4)](https://man.freebsd.org/cgi/man.cgi?query=enc&sektion=4&manpath=FreeBSD+6.2-RELEASE)、[ipmi(4)](https://man.freebsd.org/cgi/man.cgi?query=ipmi&sektion=4&manpath=FreeBSD+6.2-RELEASE)、[nfsmb(4)](https://man.freebsd.org/cgi/man.cgi?query=nfsmb&sektion=4&manpath=FreeBSD+6.2-RELEASE)、[stge(4)](https://man.freebsd.org/cgi/man.cgi?query=stge&sektion=4&manpath=FreeBSD+6.2-RELEASE) 驱动程序
-- [ipfw(4)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&manpath=FreeBSD+6.2-RELEASE) 数据包标记
+- 现已包含集成的 CVSup 客户端 [csup(1)](https://man.freebsd.org/cgi/man.cgi?query=csup&sektion=1&format=html)
+- [geli(8)](https://man.freebsd.org/cgi/man.cgi?query=geli&sektion=8&format=html) 新增磁盘完整性保护和认证
+- 新增 [amdsmb(4)](https://man.freebsd.org/cgi/man.cgi?query=amdsmb&sektion=4&format=html)、[enc(4)](https://man.freebsd.org/cgi/man.cgi?query=enc&sektion=4&format=html)、[ipmi(4)](https://man.freebsd.org/cgi/man.cgi?query=ipmi&sektion=4&format=html)、[nfsmb(4)](https://man.freebsd.org/cgi/man.cgi?query=nfsmb&sektion=4&format=html)、[stge(4)](https://man.freebsd.org/cgi/man.cgi?query=stge&sektion=4&format=html) 驱动
+- [ipfw(4)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&format=html) 数据包标记
 - Linux 仿真支持 sysfs
 - BIND 更新至 9.3.3
-- 许多驱动程序更新，包括 [em(4)](https://man.freebsd.org/cgi/man.cgi?query=em&sektion=4&manpath=FreeBSD+6.2-RELEASE)、[arcmsr(4)](https://man.freebsd.org/cgi/man.cgi?query=arcmsr&sektion=4&manpath=FreeBSD+6.2-RELEASE)、[ath(4)](https://man.freebsd.org/cgi/man.cgi?query=ath&sektion=4&manpath=FreeBSD+6.2-RELEASE)、[bce(4)](https://man.freebsd.org/cgi/man.cgi?query=bce&sektion=4&manpath=FreeBSD+6.2-RELEASE)、[ata(4)](https://man.freebsd.org/cgi/man.cgi?query=ata&sektion=4&manpath=FreeBSD+6.2-RELEASE) 和 [iwi(4)](https://man.freebsd.org/cgi/man.cgi?query=iwi&sektion=4&manpath=FreeBSD+6.2-RELEASE)
+- 许多驱动更新，包括 [em(4)](https://man.freebsd.org/cgi/man.cgi?query=em&sektion=4&format=html)、[arcmsr(4)](https://man.freebsd.org/cgi/man.cgi?query=arcmsr&sektion=4&format=html)、[ath(4)](https://man.freebsd.org/cgi/man.cgi?query=ath&sektion=4&format=html)、[bce(4)](https://man.freebsd.org/cgi/man.cgi?query=bce&sektion=4&format=html)、[ata(4)](https://man.freebsd.org/cgi/man.cgi?query=ata&sektion=4&format=html) 和 [iwi(4)](https://man.freebsd.org/cgi/man.cgi?query=iwi&sektion=4&format=html)
 
-有关新功能和已知问题的完整列表，请参见在线发行说明和勘误列表，地址如下：
+有关新功能和已知问题的完整列表，请参阅在线发行说明和勘误列表，地址如下：
 
-- [http://www.FreeBSD.org/releases/6.2R/relnotes.html](http://www.freebsd.org/releases/6.2R/relnotes.html)
-- [http://www.FreeBSD.org/releases/6.2R/errata.html](http://www.freebsd.org/releases/6.2R/errata.html)
+[http://www.FreeBSD.org/releases/6.2R/relnotes.html](http://www.FreeBSD.org/releases/6.2R/relnotes.html)
 
-有关 FreeBSD 发布工程活动的更多信息，请参见：
+[http://www.FreeBSD.org/releases/6.2R/errata.html](http://www.FreeBSD.org/releases/6.2R/errata.html)
 
-[http://www.FreeBSD.org/releng/](http://www.freebsd.org/releng/)
+有关 FreeBSD 发布工程活动的更多信息，请参阅：
 
-## 可用性
+[http://www.FreeBSD.org/releng/](http://www.FreeBSD.org/releng/)
 
-FreeBSD 6.2-RELEASE 现已为 alpha、amd64、i386、ia64、pc98、powerpc 和 sparc64 架构提供。它可从可引导 ISO 镜像安装或通过网络安装；所需文件可通过 FTP 或 BitTorrent 下载，具体见下文所述。虽然某些较小的 FTP 镜像可能不包含所有架构，但通常都会包含较常见的架构，如 i386 和 amd64。
+## 可获取性
+
+FreeBSD 6.2-RELEASE 现可用于 alpha、amd64、i386、ia64、pc98、powerpc 和 sparc64 架构。你可以从可引导的 ISO 镜像安装，也可以通过互联网安装；所需文件可按下文各节所述通过 FTP 或 BitTorrent 下载。虽然一些较小的 FTP 镜像站点可能不提供全部架构，但它们通常都会包含较常见的架构，如 i386 和 amd64。
 
 发行版 ISO 镜像的 MD5 和 SHA256 哈希值附在本消息末尾。
 
-大多数架构的发行版 ISO 镜像内容已发生变化。以 i386 架构为例，存在名为“bootonly”、“disc1”、“disc2”和“docs”的 ISO 镜像。“bootonly”镜像适用于引导机器进行基于 FTP 或 NFS 的网络安装。“disc1”和“disc2”镜像用于进行包含基本软件包集合的完整安装，安装过程中无需访问 FTP 或 NFS 服务器。此外，“disc1”支持引导进入“基于 live CD 的文件系统”和系统救援模式。“docs”镜像包含所有支持语言的所有文档。大多数用户会发现仅需“disc1”和“disc2”即可。
+大多数架构随发行版提供的 ISO 镜像的内容已发生变化。以 i386 架构为例，有名为 “bootonly”、“disc1”、“disc2” 和 “docs” 的 ISO 镜像。“bootonly” 镜像适用于将机器引导起来，通过 FTP 或 NFS 进行基于网络的安装。“disc1” 和 “disc2” 镜像用于进行完整安装，其中包含一组基本的软件包，安装期间无需访问 FTP 或 NFS 服务器。此外，“disc1” 支持引导进入“基于 live CD 的文件系统”和系统救援模式。“docs” 镜像包含所有受支持语言的全部文档。大多数人会发现只需要 “disc1” 和 “disc2”。
 
-FreeBSD 6.2-RELEASE 也可从多家供应商处购买 CD-ROM 版本。将提供 FreeBSD 6.2 相关产品的两家供应商是：
+FreeBSD 6.2-RELEASE 也可从几家供应商处购买 CD-ROM。将提供基于 FreeBSD 6.2 的产品的两家供应商是：
 
 - FreeBSD Mall, Inc. [http://www.freebsdmall.com/](http://www.freebsdmall.com/)
 - Daemonnews, Inc. [http://www.bsdmall.com/freebsd1.html](http://www.bsdmall.com/freebsd1.html)
 
 ## BitTorrent
 
-6.2-RELEASE 的 ISO 可通过 BitTorrent 下载。下载这些镜像的 torrent 文件集合位于：
+6.2-RELEASE 的 ISO 镜像可通过 BitTorrent 获取。用于下载这些镜像的 torrent 文件集合位于：
 
 [http://torrents.freebsd.org:8080/](http://torrents.freebsd.org:8080/)
 
 ## FTP
 
-截至本公告发布时，以下 FTP 站点提供 FreeBSD 6.2-RELEASE：
+在本公告发布时，以下 FTP 站点提供 FreeBSD 6.2-RELEASE。
 
-- [ftp://ftp.FreeBSD.org/pub/FreeBSD/](ftp://ftp.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp3.FreeBSD.org/pub/FreeBSD/](ftp://ftp3.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp5.FreeBSD.org/pub/FreeBSD/](ftp://ftp5.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp7.FreeBSD.org/pub/FreeBSD/](ftp://ftp7.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp.at.FreeBSD.org/pub/FreeBSD/](ftp://ftp.at.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.ch.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.ch.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp.cn.FreeBSD.org/pub/FreeBSD/](ftp://ftp.cn.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp.cz.FreeBSD.org/pub/FreeBSD/](ftp://ftp.cz.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp.ee.FreeBSD.org/pub/FreeBSD/](ftp://ftp.ee.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.fr.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.fr.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.ie.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.ie.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.ru.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.ru.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp.se.FreeBSD.org/pub/FreeBSD/](ftp://ftp.se.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp1.tw.FreeBSD.org/pub/FreeBSD/](ftp://ftp1.tw.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.uk.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.uk.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp5.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp5.us.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp13.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp13.us.freebsd.org/pub/FreeBSD/)
+- [ftp://ftp.FreeBSD.org/pub/FreeBSD/](ftp://ftp.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp3.FreeBSD.org/pub/FreeBSD/](ftp://ftp3.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp5.FreeBSD.org/pub/FreeBSD/](ftp://ftp5.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp7.FreeBSD.org/pub/FreeBSD/](ftp://ftp7.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp.at.FreeBSD.org/pub/FreeBSD/](ftp://ftp.at.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.ch.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.ch.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp.cn.FreeBSD.org/pub/FreeBSD/](ftp://ftp.cn.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp.cz.FreeBSD.org/pub/FreeBSD/](ftp://ftp.cz.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp.ee.FreeBSD.org/pub/FreeBSD/](ftp://ftp.ee.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.fr.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.fr.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.ie.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.ie.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.ru.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.ru.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp.se.FreeBSD.org/pub/FreeBSD/](ftp://ftp.se.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp1.tw.FreeBSD.org/pub/FreeBSD/](ftp://ftp1.tw.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.uk.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.uk.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp5.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp5.us.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp13.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp13.us.FreeBSD.org/pub/FreeBSD/)
 
-FreeBSD 还可通过以下国家和地区的匿名 FTP 镜像站点获取：Argentina、Australia、Brazil、Bulgaria、Canada、China、Czech Republic、Denmark、Estonia、Finland、France、Germany、Hong Kong、Hungary、Iceland、Ireland、Israel、Japan、Korea、Latvia、Lithuania、the Netherlands、New Zealand、Poland、Portugal、Romania、Russia、Saudi Arabia、South Africa、Slovak Republic、Slovenia、Spain、Sweden、Taiwan、Thailand、Ukraine 和 the United Kingdom。
+FreeBSD 还可通过匿名 FTP 从以下国家和地区镜像站点获取：阿根廷、澳大利亚、巴西、保加利亚、加拿大、中国、捷克共和国、丹麦、爱沙尼亚、芬兰、法国、德国、香港、匈牙利、冰岛、爱尔兰、以色列、日本、韩国、拉脱维亚、立陶宛、荷兰、新西兰、波兰、葡萄牙、罗马尼亚、俄罗斯、沙特阿拉伯、南非、斯洛伐克共和国、斯洛文尼亚、西班牙、瑞典、台湾、泰国、乌克兰和英国。
 
-在尝试中央 FTP 站点之前，请先访问以下地址查看区域镜像：
+在尝试中央 FTP 站点之前，请先访问以下地址查看你所在地区的镜像站点：
 
-**ftp://ftp.<你的域>.FreeBSD.org/pub/FreeBSD**
+`ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
 
-任何额外的镜像站点将标记为 `ftp2`、`ftp3` 等。
+其他镜像站点将标记为 ftp2、ftp3 等。
 
 有关 FreeBSD 镜像站点的更多信息，请参见：
 
-[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)
+[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)
 
-有关安装 FreeBSD 的说明，请参见 FreeBSD 手册第 2 章。它为新用户提供了完整的安装指南，可在以下网址在线获取：
+有关安装 FreeBSD 的说明，请参阅《FreeBSD 手册》第 2 章。它为新用户提供了完整的安装流程，可在线访问：
 
-[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/install.html)
+[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html)
 
 ## FreeBSD Update
 
-[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+6.2-RELEASE) 工具是 FreeBSD Update 二进制更新系统的客户端部分，现已包含在 FreeBSD 基本系统中，并由 FreeBSD 安全团队支持，将为 i386 和 amd64 平台构建二进制安全更新和勘误更新。
+[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具是 FreeBSD Update 二进制更新系统的客户端部分，现已包含在 FreeBSD 基本系统中，并由 FreeBSD 安全团队提供支持，该团队将为 i386 和 amd64 平台构建二进制安全和勘误更新。
 
-此外，[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=FreeBSD+6.2-RELEASE) 工具的实验版本支持在 FreeBSD 发行版之间升级系统。建议 FreeBSD 6.1 系统管理员测试此功能，并在 freebsd-stable 邮件列表上报告遇到的任何问题。更多信息，请参见：
+此外，还提供了一个实验性的 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具版本，支持在 FreeBSD 发行版之间升级系统。鼓励 FreeBSD 6.1 系统的管理员测试它，并将遇到的任何问题报告到 freebsd-stable 邮件列表。更多信息请参阅：
 
 [http://www.daemonology.net/blog/2006-11-26-freebsd-6.1-to-6.2-binary-upgrade.html](http://www.daemonology.net/blog/2006-11-26-freebsd-6.1-to-6.2-binary-upgrade.html)
 
 ## 致谢
 
-许多公司捐赠了设备、网络访问或工时，以资助 FreeBSD 6.2 的发布工程活动，包括 FreeBSD 基金会、FreeBSD Systems、Hewlett-Packard、Yahoo!、Network Appliances、Sentex Communications 和 Copan Systems。
+许多公司为 FreeBSD 6.2 的发布工程活动捐赠了设备、网络访问或工时，包括 FreeBSD 基金会、FreeBSD Systems、Hewlett-Packard、Yahoo!、Network Appliances、Sentex Communications 和 Copan Systems。
 
 6.2-RELEASE 的发布工程团队包括：
 
-| 姓名 | 职责 |
+| 成员 | 职责 |
 | :--- | :--- |
-| Ken Smith [kensmith@FreeBSD.org](mailto:kensmith@FreeBSD.org) | 发布工程、amd64/i386/sparc64 发布构建、镜像站点协调 |
-| Robert Watson [rwatson@FreeBSD.org](mailto:rwatson@FreeBSD.org) | 发布工程、安全 |
-| Doug White [dwhite@FreeBSD.org](mailto:dwhite@FreeBSD.org) | 发布工程 |
-| Maxime Henrion [mux@FreeBSD.org](mailto:mux@FreeBSD.org) | 发布工程 |
-| Hiroki Sato [hrs@FreeBSD.org](mailto:hrs@FreeBSD.org) | 发布工程、文档 |
-| Murray Stokely [murray@FreeBSD.org](mailto:murray@FreeBSD.org) | 发布工程 |
-| Bruce A. Mah [bmah@FreeBSD.org](mailto:bmah@FreeBSD.org) | 发布工程、文档 |
-| Marcel Moolenaar [marcel@FreeBSD.org](mailto:marcel@FreeBSD.org) | ia64、powerpc 发布构建 |
-| Takahashi Yoshihiro [nyan@FreeBSD.org](mailto:nyan@FreeBSD.org) | PC98 发布构建 |
-| Wilko Bulte [wilko@FreeBSD.org](mailto:wilko@FreeBSD.org) | Alpha 发布构建 |
-| Kris Kennaway [kris@FreeBSD.org](mailto:kris@FreeBSD.org) | 软件包构建 |
-| Colin Percival [cperciva@FreeBSD.org](mailto:cperciva@FreeBSD.org) | 安全官 |
+| Ken Smith <[kensmith@FreeBSD.org](mailto:kensmith@FreeBSD.org)> | 发布工程，amd64、i386、sparc64 发行构建，镜像站点协调 |
+| Robert Watson <[rwatson@FreeBSD.org](mailto:rwatson@FreeBSD.org)> | 发布工程，安全 |
+| Doug White <[dwhite@FreeBSD.org](mailto:dwhite@FreeBSD.org)> | 发布工程 |
+| Maxime Henrion <[mux@FreeBSD.org](mailto:mux@FreeBSD.org)> | 发布工程 |
+| Hiroki Sato <[hrs@FreeBSD.org](mailto:hrs@FreeBSD.org)> | 发布工程，文档 |
+| Murray Stokely <[murray@FreeBSD.org](mailto:murray@FreeBSD.org)> | 发布工程 |
+| Bruce A. Mah <[bmah@FreeBSD.org](mailto:bmah@FreeBSD.org)> | 发布工程，文档 |
+| Marcel Moolenaar <[marcel@FreeBSD.org](mailto:marcel@FreeBSD.org)> | ia64、powerpc 发行构建 |
+| Takahashi Yoshihiro <[nyan@FreeBSD.org](mailto:nyan@FreeBSD.org)> | PC98 发行构建 |
+| Wilko Bulte <[wilko@FreeBSD.org](mailto:wilko@FreeBSD.org)> | alpha 发行构建 |
+| Kris Kennaway <[kris@FreeBSD.org](mailto:kris@FreeBSD.org)> | 软件包构建 |
+| Colin Percival <[cperciva@FreeBSD.org](mailto:cperciva@FreeBSD.org)> | 安全官 |
 
 ## ISO 镜像校验和
 

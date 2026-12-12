@@ -1,39 +1,39 @@
 # FreeBSD 6.0-RELEASE 发行公告
 
-**日期：** 2005 年 11 月 4 日 08:40:04 -0700
-**发件人：** Scott Long <scottl@FreeBSD.org>
-**收件人：** <freebsd-announce@FreeBSD.org>
-**主题：** [FreeBSD-Announce] FreeBSD 6.0 Released
+- **日期：** 2005 年 11 月 4 日 08:40:04 -0700
+- **发件人：** Scott Long <scottl@FreeBSD.org>
+- **收件人：** <freebsd-announce@FreeBSD.org>
+- **主题：** [FreeBSD-Announce] FreeBSD 6.0 Released
 
-我非常荣幸地宣布 FreeBSD 6.0-RELEASE 现已发布。此版本是交付过去几年在 FreeBSD 5.x 系列中开发的高性能和企业级特性的下一步。自 5.4 以来的多项变更包括：
+我非常荣幸地宣布 FreeBSD 6.0-RELEASE 现已发布。此版本是交付过去几年在 FreeBSD 5.x 系列中持续开发的高性能与企业级特性的下一步。自 5.4 以来的多项变更包括：
 
-- 文件系统和直接磁盘访问层的显著性能改进。文件系统现在支持多线程，可充分利用多 CPU 系统。
-- 扩展了对无线网卡的支持，并新增对 WPA 无线安全协议的支持。
+- 操作系统文件系统和直接磁盘访问层的显著性能改进。文件系统现在支持多线程，可充分利用多 CPU 系统。
+- 扩展了对无线网络适配器的支持，并新增对 WPA 无线安全协议的支持。
 - 对 PowerPC 平台的实验性支持。
 
 有关新功能和已知问题的完整列表，请参见发行说明和勘误列表，地址如下：
 
-- [http://www.FreeBSD.org/releases/6.0R/relnotes.html](http://www.freebsd.org/releases/6.0R/relnotes.html)
-- [http://www.FreeBSD.org/releases/6.0R/errata.html](http://www.freebsd.org/releases/6.0R/errata.html)
+- [http://www.FreeBSD.org/releases/6.0R/relnotes.html](http://www.FreeBSD.org/releases/6.0R/relnotes.html)
+- [http://www.FreeBSD.org/releases/6.0R/errata.html](http://www.FreeBSD.org/releases/6.0R/errata.html)
 
 有关 FreeBSD 发布工程活动的更多信息，请参见：
 
-[http://www.FreeBSD.org/releng](http://www.freebsd.org/releng)
+[http://www.FreeBSD.org/releng](http://www.FreeBSD.org/releng)
 
 ## 可用性
 
-FreeBSD 6.0-RELEASE 支持 i386、pc98、alpha、sparc64、amd64、powerpc 和 ia64 架构，可使用可引导媒体直接通过网络安装或复制到本地 NFS/FTP 服务器。所有架构的发行版现已提供。
+FreeBSD 6.0-RELEASE 支持 i386、pc98、alpha、sparc64、amd64、powerpc 和 ia64 架构，可使用可引导介质直接通过网络安装，或复制到本地 NFS/FTP 服务器。所有架构的发行版现已提供。
 
-请通过从我们的支持供应商处购买介质来继续支持 FreeBSD 项目。以下公司将提供基于 FreeBSD 6.0 的产品：
+请继续通过从我们的支持供应商处购买介质来支持 FreeBSD 项目。以下公司将提供基于 FreeBSD 6.0 的产品：
 
 - FreeBSD Mall, Inc. [http://www.freebsdmall.com/](http://www.freebsdmall.com/)
 - Daemonnews, Inc. [http://www.bsdmall.com/freebsd1.html](http://www.bsdmall.com/freebsd1.html)
 
-如果你无法负担介质形式的 FreeBSD、不耐烦等待，或仅想用于推广目的，那么请务必下载 ISO 镜像。我们无法保证所有镜像站点都提供较大的 ISO 镜像，但至少以下站点会提供。发行版镜像的 MD5 和 SHA256 校验和附在本消息末尾。
+如果你无力购买介质形式的 FreeBSD、不愿等待，或只是想将其用于推广目的，那么请务必下载 ISO 映像。我们无法保证所有镜像站点都提供较大的 ISO 映像，但至少以下站点会提供。发行版映像的 MD5 和 SHA256 校验和附在本消息末尾。
 
 ## BitTorrent
 
-FreeBSD 项目鼓励使用 BitTorrent 分发发行版 ISO 镜像。下载这些镜像的 torrent 文件集合位于：
+FreeBSD 项目鼓励使用 BitTorrent 分发发行版 ISO 映像。用于下载这些映像的 torrent 文件集合位于：
 
 [ftp://ftp.freebsd.org/pub/FreeBSD/torrents/6.0-RELEASE](ftp://ftp.freebsd.org/pub/FreeBSD/torrents/6.0-RELEASE)
 
@@ -41,41 +41,41 @@ FreeBSD 项目鼓励使用 BitTorrent 分发发行版 ISO 镜像。下载这些�
 
 截至本公告发布时，以下 FTP 站点提供 FreeBSD 6.0-RELEASE：
 
-- [ftp://ftp.FreeBSD.org/pub/FreeBSD/](ftp://ftp.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp3.FreeBSD.org/pub/FreeBSD/](ftp://ftp3.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp4.FreeBSD.org/pub/FreeBSD/](ftp://ftp4.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp5.FreeBSD.org/pub/FreeBSD/](ftp://ftp5.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp6.FreeBSD.org/pub/FreeBSD/](ftp://ftp6.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp7.FreeBSD.org/pub/FreeBSD/](ftp://ftp7.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp10.FreeBSD.org/pub/FreeBSD/](ftp://ftp10.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.au.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.au.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp.cz.FreeBSD.org/pub/FreeBSD/](ftp://ftp.cz.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp.fr.FreeBSD.org/pub/FreeBSD/](ftp://ftp.fr.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.jp.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.jp.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp1.ru.FreeBSD.org/pub/FreeBSD/](ftp://ftp1.ru.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.ru.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.ru.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp2.tw.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.tw.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp3.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp3.us.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp10.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp10.us.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp11.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp11.us.freebsd.org/pub/FreeBSD/)
-- [ftp://ftp15.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp15.us.freebsd.org/pub/FreeBSD/)
+- [ftp://ftp.FreeBSD.org/pub/FreeBSD/](ftp://ftp.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp3.FreeBSD.org/pub/FreeBSD/](ftp://ftp3.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp4.FreeBSD.org/pub/FreeBSD/](ftp://ftp4.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp5.FreeBSD.org/pub/FreeBSD/](ftp://ftp5.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp6.FreeBSD.org/pub/FreeBSD/](ftp://ftp6.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp7.FreeBSD.org/pub/FreeBSD/](ftp://ftp7.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp10.FreeBSD.org/pub/FreeBSD/](ftp://ftp10.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.au.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.au.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp.cz.FreeBSD.org/pub/FreeBSD/](ftp://ftp.cz.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp.fr.FreeBSD.org/pub/FreeBSD/](ftp://ftp.fr.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.jp.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.jp.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp1.ru.FreeBSD.org/pub/FreeBSD/](ftp://ftp1.ru.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.ru.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.ru.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp2.tw.FreeBSD.org/pub/FreeBSD/](ftp://ftp2.tw.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp3.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp3.us.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp10.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp10.us.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp11.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp11.us.FreeBSD.org/pub/FreeBSD/)
+- [ftp://ftp15.us.FreeBSD.org/pub/FreeBSD/](ftp://ftp15.us.FreeBSD.org/pub/FreeBSD/)
 
-FreeBSD 还可通过以下国家镜像站点的匿名 FTP 获取：阿根廷、澳大利亚、巴西、保加利亚、加拿大、中国、捷克共和国、丹麦、爱沙尼亚、芬兰、法国、德国、香港、匈牙利、冰岛、爱尔兰、日本、韩国、立陶宛、荷兰、新西兰、波兰、葡萄牙、罗马尼亚、俄罗斯、沙特阿拉伯、南非、斯洛伐克共和国、斯洛文尼亚、西班牙、瑞典、台湾、泰国、乌克兰和英国。
+FreeBSD 还可通过以下国家镜像站点的匿名 FTP 获取：阿根廷、澳大利亚、巴西、保加利亚、加拿大、中国、捷克共和国、丹麦、爱沙尼亚、芬兰、法国、德国、香港、匈牙利、冰岛、爱尔兰、日本、韩国、立陶宛、Amylonia、荷兰、新西兰、波兰、葡萄牙、罗马尼亚、俄罗斯、沙特阿拉伯、南非、斯洛伐克共和国、斯洛文尼亚、西班牙、瑞典、台湾、泰国、乌克兰和英国。
 
-在尝试中央 FTP 站点之前，请先检查你的区域镜像：
+在尝试中央 FTP 站点之前，请先访问以下地址检查你所在区域的镜像：
 
-**ftp://ftp.\<yourdomain\>.FreeBSD.org/pub/FreeBSD**
+`ftp://ftp.<yourdomain>.FreeBSD.org/pub/FreeBSD`
 
-任何其他镜像站点将标记为 ftp2、ftp3 等。
+其他镜像站点将标记为 ftp2、ftp3 等。
 
 有关 FreeBSD 镜像站点的更多信息可在以下地址找到：
 
-[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)
+[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors-ftp.html)
 
-有关安装 FreeBSD 的说明，请参见 FreeBSD 手册第 2 章。它为新用户提供完整的安装指南，可在以下网址在线获取：
+有关安装 FreeBSD 的说明，请参见 FreeBSD 手册中的安装章节。它为新用户提供完整的安装演练，可在以下网址在线获取：
 
-[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html](http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/install.html)
+[http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html)
 
 ## 致谢
 
@@ -85,20 +85,20 @@ FreeBSD 还可通过以下国家镜像站点的匿名 FTP 获取：阿根廷、�
 
 | 姓名 | 职责 |
 | :--- | :--- |
-| Scott Long <[scottl@FreeBSD.org](mailto:scottl@FreeBSD.org)> | 发布工程，i386 和 AMD64 发布构建 |
-| Ken Smith <[kensmith@FreeBSD.org](mailto:kensmith@FreeBSD.org)> | Sparc64 发布构建，镜像站点协调 |
+| Scott Long <[scottl@FreeBSD.org](mailto:scottl@FreeBSD.org)> | 发布工程，i386 和 AMD64 发行构建 |
+| Ken Smith <[kensmith@FreeBSD.org](mailto:kensmith@FreeBSD.org)> | Sparc64 发行构建，镜像站点协调 |
 | Robert Watson <[rwatson@FreeBSD.org](mailto:rwatson@FreeBSD.org)> | 发布工程，安全 |
 | Doug White <[dwhite@FreeBSD.org](mailto:dwhite@FreeBSD.org)> | 发布工程 |
 | Murray Stokely <[murray@FreeBSD.org](mailto:murray@FreeBSD.org)> | 发布工程 |
-| Marcel Moolenaar <[marcel@FreeBSD.org](mailto:marcel@FreeBSD.org)> | IA64 发布构建 |
-| Takahashi Yoshihiro <[nyan@FreeBSD.org](mailto:nyan@FreeBSD.org)> | PC98 发布构建 |
-| Wilko Bulte <[wilko@FreeBSD.org](mailto:wilko@FreeBSD.org)> | Alpha 发布构建 |
-| Peter Grehan <[grehan@FreeBSD.org](mailto:grehan@FreeBSD.org)> | PowerPC 发布构建 |
+| Marcel Moolenaar <[marcel@FreeBSD.org](mailto:marcel@FreeBSD.org)> | ia64 发行构建 |
+| Takahashi Yoshihiro <[nyan@FreeBSD.org](mailto:nyan@FreeBSD.org)> | pc98 发行构建 |
+| Wilko Bulte <[wilko@FreeBSD.org](mailto:wilko@FreeBSD.org)> | Alpha 发行构建 |
+| Peter Grehan <[grehan@FreeBSD.org](mailto:grehan@FreeBSD.org)> | PowerPC 发行构建 |
 | Kris Kennaway <[kris@FreeBSD.org](mailto:kris@FreeBSD.org)> | 软件包构建 |
 | Joe Marcus Clarke <[marcus@FreeBSD.org](mailto:marcus@FreeBSD.org)> | 软件包构建 |
 | Colin Percival <[cperciva@FreeBSD.org](mailto:cperciva@FreeBSD.org)> | 安全官 |
 
-## CD 镜像校验和
+## CD 映像校验和
 
 ### Alpha：
 

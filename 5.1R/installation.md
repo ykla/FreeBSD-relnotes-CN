@@ -4,10 +4,10 @@ FreeBSD 的安装说明针对不同平台进行了定制，因为安装 FreeBSD 
 
 FreeBSD 5.1-RELEASE 的安装说明可在以下平台获取：
 
-- [alpha](5.1-alpha-installation.md)
-- [i386](5.1-i386-installation.md)
-- [ia64](5.1-ia64-installation.md)
-- [pc98](5.1-pc98-installation.md)
-- [sparc64](5.1-sparc64-installation.md)
+- [alpha](https://www.freebsd.org/releases/5.1R/installation-alpha/)
+- [i386](https://www.freebsd.org/releases/5.1R/installation-i386/)
+- [ia64](https://www.freebsd.org/releases/5.1R/installation-ia64/)
+- [pc98](https://www.freebsd.org/releases/5.1R/installation-pc98/)
+- [sparc64](https://www.freebsd.org/releases/5.1R/installation-sparc64/)
 
 当前正在开发的所有平台列表可在 [支持的平台](https://www.freebsd.org/platforms/) 页面上找到。

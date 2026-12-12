@@ -2,7 +2,7 @@
 
 **日期：** 2006 年 5 月 25 日 星期四 14:00:13 -0400
 **发件人：** Ken Smith <kensmith@FreeBSD.org>
-**收件人：** freebsd-announce@FreeBSD.org
+**收件人：** [freebsd-announce@FreeBSD.org](mailto:freebsd-announce@FreeBSD.org)
 **主题：** [FreeBSD-Announce] FreeBSD 5.5 已发布
 
 我非常荣幸地宣布 FreeBSD 5.5-RELEASE 现已发布。从 5.4-RELEASE 到本版本之间所做的工作主要是错误修复。一些“由厂商提供”的软件也得到了更新，主要是出于安全考虑（特别是 BIND 和 sendmail）。

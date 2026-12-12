@@ -36,27 +36,35 @@ FreeBSD 4-STABLE 的源代码和二进制快照也包含本文档的最新副本
 
 | 公告 | 日期 | 主题 |
 | :--- | :--- | :--- |
-| [SA-05:01.telnet](https://security.freebsd.org/advisories/FreeBSD-SA-05:01.telnet.asc) | 2005 年 3 月 28 日 | telnet 客户端缓冲区溢出 |
-| [SA-05:02.sendfile](https://security.freebsd.org/advisories/FreeBSD-SA-05:02.sendfile.asc) | 2005 年 4 月 4 日 | sendfile 内核内存泄露 |
-| [SA-05:04.ifconf](https://security.freebsd.org/advisories/FreeBSD-SA-05:04.ifconf.asc) | 2005 年 4 月 15 日 | ifconf() 中的内核内存泄露 |
-| [SA-05:05.cvs](https://security.freebsd.org/advisories/FreeBSD-SA-05:05.cvs.asc) | 2005 年 4 月 22 日 | CVS 中的多个漏洞 |
-| [SA-05:06.iir](https://security.freebsd.org/advisories/FreeBSD-SA-05:06.iir.asc) | 2005 年 5 月 6 日 | **/dev/iir** 权限不正确 |
-| [SA-05:07.ldt](https://security.freebsd.org/advisories/FreeBSD-SA-05:07.ldt.asc) | 2005 年 5 月 6 日 | i386_get_ldt 中的本地内核内存泄露 |
-| [SA-05:08.kmem](https://security.freebsd.org/advisories/FreeBSD-SA-05:08.kmem.asc) | 2005 年 5 月 6 日 | 本地内核内存泄露 |
-| [SA-05:09.htt](https://security.freebsd.org/advisories/FreeBSD-SA-05:09.htt.asc) | 2005 年 5 月 13 日 | 使用 HTT 时的信息泄露 |
-| [SA-05:11.gzip](https://security.freebsd.org/advisories/FreeBSD-SA-05:11.gzip.asc) | 2005 年 6 月 9 日 | gzip 目录遍历和权限竞争漏洞 |
-| [SA-05:14.bzip2](https://security.freebsd.org/advisories/FreeBSD-SA-05:14.bzip2.asc) | 2005 年 6 月 29 日 | bzip2 拒绝服务和权限竞争漏洞 |
-| [SA-05:15.tcp](https://security.freebsd.org/advisories/FreeBSD-SA-05:15.tcp.asc) | 2005 年 6 月 29 日 | TCP 连接停滞拒绝服务 |
-| [SA-06:16.smbfs](https://security.freebsd.org/advisories/FreeBSD-SA-06:16.smbfs.asc) | 2006 年 5 月 31 日 | smbfs chroot 逃逸 |
-| [SA-06:17.sendmail](https://security.freebsd.org/advisories/FreeBSD-SA-06:17.sendmail.asc) | 2006 年 6 月 14 日 | Sendmail 中不正确的多部分消息处理 |
-| [SA-06:18.ppp](https://security.freebsd.org/advisories/FreeBSD-SA-06:18.ppp.asc) | 2006 年 8 月 23 日 | [sppp(4)](https://man.freebsd.org/cgi/man.cgi?query=sppp&sektion=4&manpath=FreeBSD+4.11-stable) 中的缓冲区溢出 |
-| [SA-06:19.openssl](https://security.freebsd.org/advisories/FreeBSD-SA-06:19.openssl.asc) | 2006 年 9 月 6 日 | [crypto(3)](https://man.freebsd.org/cgi/man.cgi?query=crypto&sektion=3&manpath=FreeBSD+4.11-stable) 中不正确的 PKCS#1 v1.5 填充验证 |
-| [SA-06:21.gzip](https://security.freebsd.org/advisories/FreeBSD-SA-06:21.gzip.asc) | 2006 年 9 月 19 日 | [gzip(1)](https://man.freebsd.org/cgi/man.cgi?query=gzip&sektion=1&manpath=FreeBSD+4.11-stable) 中的多个漏洞 |
-| [SA-06:22.openssh](https://security.freebsd.org/advisories/FreeBSD-SA-06:22.openssh.asc) | 2006 年 9 月 30 日 | OpenSSH 中的多个漏洞 |
-| [SA-06:23.openssl](https://security.freebsd.org/advisories/FreeBSD-SA-06:23.openssl.asc) | 2006 年 9 月 28 日 | [crypto(3)](https://man.freebsd.org/cgi/man.cgi?query=crypto&sektion=3&manpath=FreeBSD+4.11-stable) 中的多个问题 |
-| [SA-06:25.kmem](https://security.freebsd.org/advisories/FreeBSD-SA-06:25.kmem.asc) | 2006 年 12 月 6 日 | [firewire(4)](https://man.freebsd.org/cgi/man.cgi?query=firewire&sektion=4&manpath=FreeBSD+4.11-stable) 中的内核内存泄露 |
-| [SA-06:26.gtar](https://security.freebsd.org/advisories/FreeBSD-SA-06:26.gtar.asc) | 2006 年 12 月 6 日 | [gtar(1)](https://man.freebsd.org/cgi/man.cgi?query=gtar&sektion=1&manpath=FreeBSD+4.11-stable) 名称篡改符号链接漏洞 |
+| [SA-05:01.telnet](http://security.freebsd.org/advisories/FreeBSD-SA-05:01.telnet.asc) | 2005 年 3 月 28 日 | telnet 客户端缓冲区溢出 |
+| [SA-05:02.sendfile](http://security.freebsd.org/advisories/FreeBSD-SA-05:02.sendfile.asc) | 2005 年 4 月 4 日 | sendfile 内核内存泄漏 |
+| [SA-05:04.ifconf](http://security.freebsd.org/advisories/FreeBSD-SA-05:04.ifconf.asc) | 2005 年 4 月 15 日 | `ifconf()` 中的内核内存泄漏 |
+| [SA-05:05.cvs](http://security.freebsd.org/advisories/FreeBSD-SA-05:05.cvs.asc) | 2005 年 4 月 22 日 | CVS 中的多个漏洞 |
+| [SA-05:06.iir](http://security.freebsd.org/advisories/FreeBSD-SA-05:06.iir.asc) | 2005 年 5 月 6 日 | **/dev/iir** 的权限不正确 |
+| [SA-05:07.ldt](http://security.freebsd.org/advisories/FreeBSD-SA-05:07.ldt.asc) | 2005 年 5 月 6 日 | `i386_get_ldt` 中的本地内核内存泄漏 |
+| [SA-05:08.kmem](http://security.freebsd.org/advisories/FreeBSD-SA-05:08.kmem.asc) | 2005 年 5 月 6 日 | 本地内核内存泄漏 |
+| [SA-05:09.htt](http://security.freebsd.org/advisories/FreeBSD-SA-05:09.htt.asc) | 2005 年 5 月 13 日 | 使用 HTT 时的信息泄漏 |
+| [SA-05:11.gzip](http://security.freebsd.org/advisories/FreeBSD-SA-05:11.gzip.asc) | 2005 年 6 月 9 日 | gzip 目录遍历和权限竞争漏洞 |
+| [SA-05:14.bzip2](http://security.freebsd.org/advisories/FreeBSD-SA-05:14.bzip2.asc) | 2005 年 6 月 29 日 | bzip2 拒绝服务和权限竞争漏洞 |
+| [SA-05:15.tcp](http://security.freebsd.org/advisories/FreeBSD-SA-05:15.tcp.asc) | 2005 年 6 月 29 日 | TCP 连接停滞拒绝服务 |
+| [SA-06:16.smbfs](http://security.freebsd.org/advisories/FreeBSD-SA-06:16.smbfs.asc) | 2006 年 5 月 31 日 | smbfs chroot 逃逸 |
+| [SA-06:17.sendmail](http://security.freebsd.org/advisories/FreeBSD-SA-06:17.sendmail.asc) | 2006 年 6 月 14 日 | Sendmail 中不正确的多部分消息处理 |
+| [SA-06:18.ppp](http://security.freebsd.org/advisories/FreeBSD-SA-06:18.ppp.asc) | 2006 年 8 月 23 日 | [sppp(4)](https://man.freebsd.org/cgi/man.cgi?query=sppp&sektion=4&format=html) 中的缓冲区溢出 |
+| [SA-06:19.openssl](http://security.freebsd.org/advisories/FreeBSD-SA-06:19.openssl.asc) | 2006 年 9 月 6 日 | [crypto(3)](https://man.freebsd.org/cgi/man.cgi?query=crypto&sektion=3&format=html) 中不正确的 PKCS#1 v1.5 填充验证 |
+| [SA-06:21.gzip](http://security.freebsd.org/advisories/FreeBSD-SA-06:21.gzip.asc) | 2006 年 9 月 19 日 | [gzip(1)](https://man.freebsd.org/cgi/man.cgi?query=gzip&sektion=1&format=html) 中的多个漏洞 |
+| [SA-06:22.openssh](http://security.freebsd.org/advisories/FreeBSD-SA-06:22.openssh.asc) | 2006 年 9 月 30 日 | OpenSSH 中的多个漏洞 |
+| [SA-06:23.openssl](http://security.freebsd.org/advisories/FreeBSD-SA-06:23.openssl.asc) | 2006 年 9 月 28 日 | [crypto(3)](https://man.freebsd.org/cgi/man.cgi?query=crypto&sektion=3&format=html) 中的多个问题 |
+| [SA-06:25.kmem](http://security.freebsd.org/advisories/FreeBSD-SA-06:25.kmem.asc) | 2006 年 12 月 6 日 | [firewire(4)](https://man.freebsd.org/cgi/man.cgi?query=firewire&sektion=4&format=html) 中的内核内存泄漏 |
+| [SA-06:26.gtar](http://security.freebsd.org/advisories/FreeBSD-SA-06:26.gtar.asc) | 2006 年 12 月 6 日 | [gtar(1)](https://man.freebsd.org/cgi/man.cgi?query=gtar&sektion=1&format=html) 名称篡改符号链接漏洞 |
 
 ## 3 最新消息
 
 无最新消息。
+
+本文件及其他发行相关文档可从 [http://snapshots.jp.FreeBSD.org/](http://snapshots.jp.FreeBSD.org/) 下载。
+
+如有关于 FreeBSD 的问题，请先阅读[文档](http://www.freebsd.org/docs.html)，再联系 <[questions@FreeBSD.org](mailto:questions@FreeBSD.org)>。
+
+所有 FreeBSD 4-STABLE 用户都应订阅 <[stable@FreeBSD.org](mailto:stable@FreeBSD.org)> 邮件列表。
+
+有关本文档的问题，请发送电子邮件至 <[doc@FreeBSD.org](mailto:doc@FreeBSD.org)>。

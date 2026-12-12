@@ -154,7 +154,7 @@ FreeBSD 5.5-RELEASE 是 5.5-STABLE 分支上计划中的最后一个发行版。
 
 新增了 [snapinfo(8)](https://man.freebsd.org/cgi/man.cgi?query=snapinfo&sektion=8&format=html) 工具，用于显示 UFS 文件系统上的快照位置。
 
-##### 2.3.1 /etc/rc.d 脚本
+#### 2.3.1 /etc/rc.d 脚本
 
 新增了 `bluetooth` 脚本。该脚本由 [devd(8)](https://man.freebsd.org/cgi/man.cgi?query=devd&sektion=8&format=html) 在设备连接/断开事件时调用，也用于在不手动拔插的情况下停止/启动特定设备。配置参数位于 `/etc/defaults/bluetooth.device.conf`，可以通过 `/etc/bluetooth/$device.conf` 覆盖（其中 `$device` 为 `ubt0`、`btcc0` 等）。更多细节请参见 [bluetooth.conf(5)](https://man.freebsd.org/cgi/man.cgi?query=bluetooth.conf&sektion=5&format=html)。
 

@@ -12,7 +12,7 @@
 
 本节介绍安装全新 FreeBSD 发行版的过程。这些说明着重于获取 FreeBSD 5.4-RELEASE 发行版以及开始安装过程。FreeBSD 手册中的 [“安装 FreeBSD”](http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/install.html) 章节提供了关于安装程序本身的更深入信息，包括带截图的引导式操作演示。
 
-如果你是从早期版本的 FreeBSD 升级，请参阅 [第 3 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#UPGRADING) 获取升级说明。
+如果你是从早期版本的 FreeBSD 升级，请参阅 [第 3 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#UPGRADING) 获取升级说明。
 
 ### 1.1 准备工作
 
@@ -22,15 +22,13 @@
 
 这套文档看起来可能令人生畏，但花时间阅读它们将以数倍回报。熟悉可用的资源在安装过程中遇到问题时也会有所帮助。
 
-即使最周密的计划有时也会出错，因此如果遇到问题，请参阅 [第 4 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#TROUBLE)，其中包含有价值的故障排除信息。你还应该在安装前阅读最新的 `ERRATA.TXT` 副本，因为它会提醒你注意特定发行版在此期间报告的任何问题。
+即使最周密的计划有时也会出错，因此如果遇到问题，请参阅 [第 4 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#TROUBLE)，其中包含有价值的故障排除信息。你还应该在安装前阅读最新的 `ERRATA.TXT` 副本，因为它会提醒你注意特定发行版在此期间报告的任何问题。
 
 > **重要**
 >
 > 尽管 FreeBSD 尽力防止数据意外丢失，但如果操作失误，仍然极有可能 *清除整个磁盘*。在进入最终的 FreeBSD 安装菜单之前，请确保已充分备份所有重要数据。
 
 ### 1.2 硬件要求
-
-
 
 如果你不熟悉为 FreeBSD 配置硬件，务必阅读 `HARDWARE.TXT` 文件；其中包含 FreeBSD 支持哪些硬件的重要信息。
 
@@ -52,7 +50,7 @@ FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 
 
 #### 1.5.1 从网络 CDROM 安装
 
-如果你只想从本地 CDROM 驱动器安装，请参阅 [第 1.4 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#START-INSTALLATION)。如果你的系统没有 CDROM 驱动器，想使用另一台你有网络连接的机器的 CDROM 驱动器中的 FreeBSD 发行版 CD，也有几种方式：
+如果你只想从本地 CDROM 驱动器安装，请参阅 [第 1.4 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#START-INSTALLATION)。如果你的系统没有 CDROM 驱动器，想使用另一台你有网络连接的机器的 CDROM 驱动器中的 FreeBSD 发行版 CD，也有几种方式：
 
 - 如果你可以直接从某台 FreeBSD 机器的 CDROM 驱动器通过 FTP 安装 FreeBSD，操作很简单：确保 FTP 服务器正在运行，然后使用 [vipw(8)](https://man.freebsd.org/cgi/man.cgi?query=vipw&sektion=8&format=html) 命令在密码文件中添加以下行：
 
@@ -78,9 +76,9 @@ FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 
 
 如果必须从软盘安装（无论是由于硬件不受支持还是因为你喜欢用困难的方式做事），必须先为安装准备一些软盘。
 
-首先，按照 [第 1.3 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#FLOPPIES) 的说明制作启动软盘。
+首先，按照 [第 1.3 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#FLOPPIES) 的说明制作启动软盘。
 
-其次，仔细阅读 [第 2 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#LAYOUT) 并特别注意“Distribution Format”部分，因为它描述了哪些文件需要放到软盘上，哪些可以安全跳过。
+其次，仔细阅读 [第 2 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#LAYOUT) 并特别注意“Distribution Format”部分，因为它描述了哪些文件需要放到软盘上，哪些可以安全跳过。
 
 接下来，你至少需要足够多的 1.44MB 软盘来容纳 `bin`（二进制发行版）目录中的所有文件。如果在 DOS 下准备这些软盘，这些软盘 *必须* 使用 MS-DOS 命令 `FORMAT` 格式化。如果使用 Windows，使用 Windows 文件管理器的格式化命令。
 
@@ -119,7 +117,7 @@ FreeBSD 安装程序支持直接使用软盘、DOS、磁带、CDROM、FTP、NFS 
 >
 > 进行安装时，磁带必须在从启动软盘启动 *之前* 放入驱动器。否则安装程序的“探测”可能无法找到它。
 
-现在按照 [第 1.3 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#FLOPPIES) 的说明创建启动软盘，然后继续安装。
+现在按照 [第 1.3 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#FLOPPIES) 的说明创建启动软盘，然后继续安装。
 
 #### 1.5.5 通过 FTP 或 NFS 从网络安装
 
@@ -201,9 +199,9 @@ INSTALL.TXT     catpages        compat4x        games           src
 README.HTM      cdrom.inf       crypto          info            tools
 ```
 
-这些相同的文件也包含在多盘套装的第一张 CDROM 中，但它们在磁盘上的布局略有不同。在大多数架构上，安装 CDROM 除发行版文件外还包含一个“活动文件系统”（live filesystem）。在修复或排查现有 FreeBSD 安装时，活动文件系统很有用（使用方法见 [第 4 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#TROUBLE)）。
+这些相同的文件也包含在多盘套装的第一张 CDROM 中，但它们在磁盘上的布局略有不同。在大多数架构上，安装 CDROM 除发行版文件外还包含一个“活动文件系统”（live filesystem）。在修复或排查现有 FreeBSD 安装时，活动文件系统很有用（使用方法见 [第 4 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#TROUBLE)）。
 
-对于无法从 CDROM 媒体启动（但能通过其他方式读取 CDROM）的用户，`floppies` 目录尤其有用。从 `floppies` 目录生成一组 1.44MB 启动软盘（操作方法见 [第 1.3 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#FLOPPIES)）并用它们从 CDROM、FTP 或 NFS 开始安装很容易。安装期间所需的其余数据将根据你的选择自动获取。如果你以前从未安装过 FreeBSD，还建议完整阅读本文档（安装说明）。
+对于无法从 CDROM 媒体启动（但能通过其他方式读取 CDROM）的用户，`floppies` 目录尤其有用。从 `floppies` 目录生成一组 1.44MB 启动软盘（操作方法见 [第 1.3 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#FLOPPIES)）并用它们从 CDROM、FTP 或 NFS 开始安装很容易。安装期间所需的其余数据将根据你的选择自动获取。如果你以前从未安装过 FreeBSD，还建议完整阅读本文档（安装说明）。
 
 如果你打算进行其他类型的安装，或只是对发行版的组织方式感到好奇，下面会更详细地说明其中一些项目：
 
@@ -211,7 +209,7 @@ README.HTM      cdrom.inf       crypto          info            tools
 2. `docbook.css` 是级联样式表（CSS）文件，供某些 Web 浏览器格式化 HTML 文档时使用。
 3. `base`、`catpages`、`crypto`、`dict`、`doc`、`games`、`info`、`manpages`、`proflibs` 和 `src` 目录包含 FreeBSD 本身的主要发行版组件，并被拆分为较小的文件，以便（在需要时）轻松打包到软盘上。
 4. `compat1x`、`compat20`、`compat21`、`compat22`、`compat3x` 和 `compat4x` 目录包含与旧版本兼容的发行版，以单个 gzip 压缩的 tar 文件分发——可以在发行时安装，也可以稍后运行其 `install.sh` 脚本安装。
-5. `floppies/` 子目录包含软盘安装镜像；有关使用它们的更多信息，请参阅 [第 1.3 节](https://www.freebsd.org/releases/5.4R/installation-i386.html#FLOPPIES)。
+5. `floppies/` 子目录包含软盘安装镜像；有关使用它们的更多信息，请参阅 [第 1.3 节](https://www.freebsd.org/releases/5.4R/installation-ia64.html#FLOPPIES)。
 6. `packages` 和 `ports` 目录包含 FreeBSD 的软件包集合与 Ports Collection。可以通过运行以下命令从 packages 目录安装软件包：
 
    ```sh

@@ -16,78 +16,76 @@ Sparc、Sparc64、SPARCEngine 和 UltraSPARC 是 SPARC International, Inc 在美
 
 许多制造商和销售商用于区分其产品的名称被主张为商标。在本文件中出现这些名称时，如果 FreeBSD 项目知道该商标的主张，就会在名称后附上“™”或“®”符号。
 
-本文档列出了 FreeBSD 5.1-RELEASE 的勘误项，包含发行后才发现或发行周期后期才确定而未能纳入发行文档的重要信息。这些信息包括安全公告，以及与可能影响其运行或可用性的软件或文档相关的消息。在安装此版本 FreeBSD 之前，应始终查阅本文档的最新版本。
+本文档列出了 FreeBSD 5.1-RELEASE 的勘误项，包含发行后才发现的、或在发行周期中太晚而未能纳入发行文档的重要信息。这些信息包括安全公告，以及与可能影响其运行或可用性的软件或文档相关的消息。在安装此版本 FreeBSD 之前，应始终查阅本文档的最新版本。
 
-FreeBSD 5.1-RELEASE 的勘误文档将维护至 FreeBSD 5.2-RELEASE 发布。
+本 FreeBSD 5.1-RELEASE 勘误文档将维护至 FreeBSD 5.2-RELEASE 发布。
 
 ## 1 引言
 
-本勘误文档包含有关 FreeBSD 5.1-RELEASE 的“最新消息”。在安装此版本之前，请务必查阅本文档，以了解发行后才发现的或已经发现并修复的问题。
+本勘误文档包含关于 FreeBSD 5.1-RELEASE 的“最新消息”。在安装此版本之前，务必查阅本文档，以了解发布后发现的任何情况或可能已经发现并修复的问题。
 
-随发行版实际分发的任何勘误文档（例如 CDROM 发行版中的）按定义已过时，但其他副本会在互联网上保持更新，应作为此版本的“当前勘误”查阅。这些其他勘误副本位于 [http://www.FreeBSD.org/releases/](http://www.freebsd.org/releases/)，以及任何保持此位置最新镜像的站点。
+随发行版实际分发的任何版本的勘误文档（例如在 CDROM 发行版中）从定义上说都会过时，但其他副本会在互联网上保持更新，应作为此发行版的“当前勘误”查阅。这些勘误副本位于 [http://www.FreeBSD.org/releases/](http://www.FreeBSD.org/releases/)，以及任何保持该位置最新镜像的站点。
 
-FreeBSD 5-CURRENT 的源代码和二进制快照也包含本文档的最新副本（截至快照时的版本）。
+FreeBSD 5-CURRENT 的源码和二进制快照也包含本文档的最新副本（截至快照生成时）。
 
-有关所有 FreeBSD CERT 安全公告的列表，请参见 [http://www.FreeBSD.org/security/](http://www.freebsd.org/security/) 或 [ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/)。
+有关所有 FreeBSD CERT 安全公告的列表，请参见 [http://www.FreeBSD.org/security/](http://www.FreeBSD.org/security/) 或 [ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/)。
 
 ## 2 安全公告
 
-[realpath(3)](http://www.freebsd.org/cgi/man.cgi?query=realpath&sektion=3&manpath=FreeBSD+5.1-current) 函数的实现中包含一个单字节缓冲区溢出 bug。此 bug 的影响取决于使用 [realpath(3)](http://www.freebsd.org/cgi/man.cgi?query=realpath&sektion=3&manpath=FreeBSD+5.1-current) 的应用程序及其他因素。此 bug 在 5.1-RELEASE 之前已在 5-CURRENT 开发分支上修复；因此 FreeBSD 5.1-RELEASE 不受影响。但是，此变更未在发行文档中注明。更多信息请参见安全公告 [FreeBSD-SA-03:08](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:08.realpath.asc)。
+[realpath(3)](https://man.freebsd.org/cgi/man.cgi?query=realpath&sektion=3&format=html) 函数的实现包含一个单字节缓冲区溢出缺陷。根据使用 [realpath(3)](https://man.freebsd.org/cgi/man.cgi?query=realpath&sektion=3&format=html) 的应用程序及其他因素，这会产生各种影响。该缺陷在 5.1-RELEASE 之前已在 5-CURRENT 开发分支上修复；因此 FreeBSD 5.1-RELEASE 不受影响。然而，发行文档中并未提及这一更改。更多信息请参见安全公告 [FreeBSD-SA-03:08](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:08.realpath.asc)。
 
-内核中存在一个 bug，可能导致其尝试传递无效信号，从而导致内核恐慌，或在某些情况下未经授权修改内核内存。此 bug 已在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多信息请参见安全公告 [FreeBSD-SA-03:09](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:09.signal.asc)。
+内核包含一个缺陷，可能使其尝试投递无效信号，导致内核恐慌，或在某些情况下导致未经授权修改内核内存。该缺陷已在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多信息请参见安全公告 [FreeBSD-SA-03:09](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:09.signal.asc)。
 
-iBCS2 仿真模块中的一个 bug 可能导致泄露内核内存内容。（注意，此模块在 FreeBSD 中默认未启用。）此 bug 已在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多信息请参见安全公告 [FreeBSD-SA-03:10](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:10.ibcs2.asc)。
+iBCS2 模拟模块中的一个缺陷可能导致泄露内核内存的内容。（请注意，该模块在 FreeBSD 中默认不启用。）该缺陷已在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多信息可在安全公告 [FreeBSD-SA-03:10](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:10.ibcs2.asc) 中找到。
 
-**OpenSSH** 的缓冲区管理代码中包含一个 bug，可能导致其崩溃。此 bug 已通过厂商提供的补丁在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多详情请参见安全公告 [FreeBSD-SA-03:12](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:12.openssh.asc)。
+OpenSSH 的缓冲区管理代码包含一个缺陷，可能导致其崩溃。该缺陷已通过厂商提供的补丁在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多详情请参阅安全公告 [FreeBSD-SA-03:12](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:12.openssh.asc)。
 
-**sendmail** 包含一个可远程利用的缓冲区溢出。此 bug 已通过新版本导入在 5-CURRENT 开发分支上修复，并通过厂商提供的补丁在 5.1-RELEASE 安全修复分支上修复。更多详情请参见安全公告 [FreeBSD-SA-03:13](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:13.sendmail.asc)。
+sendmail 包含一个可远程利用的缓冲区溢出。该缺陷已通过在 5-CURRENT 开发分支上导入新版本、以及在 5.1-RELEASE 安全修复分支上应用厂商提供的补丁而修复。更多详情可在安全公告 [FreeBSD-SA-03:13](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:13.sendmail.asc) 中找到。
 
-FreeBSD ARP 代码中存在一个 bug，可能导致内核造成资源耗尽，最终导致系统恐慌。此 bug 已在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多信息请参见安全公告 [FreeBSD-SA-03:14](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:14.arp.asc)。
+FreeBSD 的 ARP 代码包含一个缺陷，可能使内核造成资源耗尽，最终导致系统恐慌。该缺陷已在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多信息可在安全公告 [FreeBSD-SA-03:14](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:14.arp.asc) 中找到。
 
-**OpenSSH** PAM 认证代码中的几个 bug 可能导致从认证错误到栈损坏等各种影响。这些已通过厂商提供的补丁修复；详情请参见安全公告 [FreeBSD-SA-03:15](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:15.openssh.asc)。
+OpenSSH 的 PAM 认证代码中的若干缺陷可能造成从错误认证到栈破坏的各种影响。这些缺陷已通过厂商提供的补丁修正；详情可在安全公告 [FreeBSD-SA-03:15](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:15.openssh.asc) 中找到。
 
-[procfs(5)](http://www.freebsd.org/cgi/man.cgi?query=procfs&sektion=5&manpath=FreeBSD+5.1-current) 和 [linprocfs(5)](http://www.freebsd.org/cgi/man.cgi?query=linprocfs&sektion=5&manpath=FreeBSD+5.1-current) 的实现中包含一个 bug，可能导致泄露内核内存内容。此 bug 已在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多信息请参见安全公告 [FreeBSD-SA-03:17](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:17.procfs.asc)。
+[procfs(5)](https://man.freebsd.org/cgi/man.cgi?query=procfs&sektion=5&format=html) 和 [linprocfs(5)](https://man.freebsd.org/cgi/man.cgi?query=linprocfs&sektion=5&format=html) 的实现包含一个缺陷，可能导致泄露内核内存的内容。该缺陷已在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。更多信息可在安全公告 [FreeBSD-SA-03:17](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:17.procfs.asc) 中找到。
 
-**OpenSSL** 包含几个 bug，可能允许远程攻击者使使用 **OpenSSL** 的应用程序崩溃或以应用程序的权限执行任意代码。这些 bug 已通过厂商提供的补丁在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。注意，仅使用 **OpenSSL** 的 ASN.1 或 X.509 处理代码的应用程序受到影响（例如 **OpenSSH** 不受影响）。更多信息请参见安全公告 [FreeBSD-SA-03:18](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:18.openssl.asc)。
+OpenSSL 包含若干缺陷，可能使远程攻击者使使用 OpenSSL 的应用程序崩溃，或以该应用程序的权限执行任意代码。这些缺陷已通过厂商提供的补丁在 5-CURRENT 开发分支和 5.1-RELEASE 安全修复分支上修复。请注意，只有使用 OpenSSL 的 ASN.1 或 X.509 处理代码的应用程序会受影响（例如 OpenSSH 不受影响）。更多信息可在安全公告 [FreeBSD-SA-03:18](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:18.openssl.asc) 中找到。
 
-**BIND** 存在拒绝服务攻击的可能性。此漏洞已通过厂商补丁在 5.1-RELEASE 安全修复分支上解决，并通过导入新版本到 5-CURRENT 开发分支解决。更多信息请参见 [FreeBSD-SA-03:19](ftp://ftp.freebsd.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:19.bind.asc)。
+BIND 存在遭受拒绝服务攻击的可能性。该漏洞已通过 5.1-RELEASE 安全修复分支上的厂商补丁以及向 5-CURRENT 开发分支导入新版本而得到解决。更多信息请参见 [FreeBSD-SA-03:19](ftp://ftp.FreeBSD.org/pub/FreeBSD/CERT/advisories/FreeBSD-SA-03:19.bind.asc)。
 
-## 3 未解决问题
+## 3 未决问题
 
-[raid(4)](http://www.freebsd.org/cgi/man.cgi?query=raid&sektion=4&manpath=FreeBSD+5.1-current) 中描述的 RAIDframe 磁盘驱动程序在此发行版中无法使用。
+[raid(4)](https://man.freebsd.org/cgi/man.cgi?query=raid&sektion=4&format=html) 中描述的 RAIDframe 磁盘驱动在此发行版中无法使用。
 
-ACPI 似乎会使某些 i386™ 机器不稳定。关闭 ACPI 支持可能有助于解决其中一些问题；参见 [第 4 节](#4-最新消息) 中的一项。
+ACPI 似乎会使某些 i386™ 机器不稳定。关闭 ACPI 支持可能有助于解决其中一些问题；请参见[第 4 节](https://www.freebsd.org/releases/5.1R/errata.html#LATE-NEWS)中的一项内容。
 
-整数溢出可能在具有特定内存大小的使用 PAE 的机器上导致内核恐慌。此 bug 已在 `RELENG_5_1` 和 `HEAD` 分支上修复。此问题的解决方法是移除一些内存，更新相关系统，然后重新安装内存。
+整数溢出可能在具有特定内存大小的使用 PAE 的机器上导致内核恐慌。该缺陷已在 `RELENG_5_1` 和 `HEAD` 两个分支上修正。此问题的变通方法是移除一些内存，更新相关系统，然后重新安装内存。
 
-尝试通过 `mount -u` 将已从只读升级为读写的 [msdosfs(5)](http://www.freebsd.org/cgi/man.cgi?query=msdosfs&sektion=5&manpath=FreeBSD+5.1-current) 文件系统写入数据会导致系统锁定。要解决此问题，请先卸载文件系统，然后使用适当的选项重新挂载，而不是使用 `mount -u`。
+尝试写入通过 `mount -u` 从只读升级为读写的 [msdosfs(5)](https://man.freebsd.org/cgi/man.cgi?query=msdosfs&sektion=5&format=html) 文件系统，会导致系统死锁。要变通解决此问题，请先卸载该文件系统，然后使用适当的选项重新挂载，而不是使用 `mount -u`。
 
 ## 4 最新消息
 
-[ipfw(4)](http://www.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&manpath=FreeBSD+5.1-current) 现在应该在严格对齐的 64 位架构（如 alpha 和 Sparc64®）上正常工作。
+[ipfw(4)](https://man.freebsd.org/cgi/man.cgi?query=ipfw&sektion=4&format=html) 应能在严格要求对齐的 64 位架构（如 alpha 和 Sparc64®）上正常工作。
 
-发行说明本应说明 `libthr` 库默认为 i386 平台构建。
+发行说明本应说明 `libthr` 库在 i386 平台上默认构建。
 
-FreeBSD 5.1-RELEASE 包含一些新的引导加载程序脚本，旨在使使用不同选项引导 FreeBSD 更容易。这可能有助于诊断引导问题。这些脚本基于现有的基于 Forth 的引导加载程序脚本构建（因此 **/boot/loader.conf** 和其他现有的加载程序配置文件仍然适用）。它们仅默认安装在 i386 机器上的新二进制安装中。新脚本提供了一个引导时菜单，用于控制 FreeBSD 的引导方式，包括关闭 ACPI、“安全模式”引导、单用户引导和详细引导等选项。当与系统硬件的兼容性不确定时，“安全模式”引导特别有用，它设置以下内核可调变量：
+FreeBSD 5.1-RELEASE 包含一些新的引导加载器脚本，旨在使以不同选项引导 FreeBSD 更加容易。这可能有助于诊断引导问题。这些脚本建立在现有的基于 Forth 的引导加载器脚本之上（因此 **/boot/loader.conf** 及其他现有加载器配置文件仍然适用）。它们仅在 i386 机器上进行全新二进制安装时默认安装。新脚本提供引导时菜单，用于控制 FreeBSD 的引导方式，并包含关闭 ACPI、“安全模式”引导、单用户引导和详细引导等选项。“安全模式”引导在无法确定与系统硬件的兼容性时特别有用，它会设置以下内核可调变量：
 
 ```sh
 hint.acpi.0.disabled=1 # 禁用 ACPI（仅 i386）
 hw.ata.ata_dma=0       # 禁用 IDE DMA
 hw.ata.atapi_dma=0     # 禁用 ATAPI/IDE DMA
-hw.ata.wc=0            # 禁用 IDE 磁盘写入缓存
+hw.ata.wc=0            # 禁用 IDE 磁盘写缓存
 hw.eisa_slots=0        # 禁用 EISA 设备探测
 ```
 
-对于 i386 架构机器上的新安装，[sysinstall(8)](http://www.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&manpath=FreeBSD+5.1-current) 会尝试确定 ACPI 是否通过上述新引导加载程序脚本禁用，如果是，则询问是否应将此更改设为永久。
+在 i386 架构机器上进行全新安装时，[sysinstall(8)](https://man.freebsd.org/cgi/man.cgi?query=sysinstall&sektion=8&format=html) 将尝试判断是否通过上述新引导加载器脚本禁用了 ACPI，如果是，则询问是否应使该更改永久生效。
 
-发行说明本应提及以下功能的开发由美国国防高级研究计划局（DARPA）赞助：OpenPAM、NSS 支持、PAE 支持、各种 MAC 框架更新、GEOM 磁盘几何系统。
+发行说明本应提到，以下功能的工作由美国国防高级研究计划局（DARPA）资助：OpenPAM、NSS 支持、PAE 支持、各项 MAC 框架更新、GEOM 磁盘几何系统。
 
----
+本文件及其他发行相关文档可从 [http://snapshots.jp.FreeBSD.org/](http://snapshots.jp.FreeBSD.org/) 下载。
 
-本文件及其他与发行相关的文档可从 [http://snapshots.jp.FreeBSD.org/](http://snapshots.jp.freebsd.org/) 下载。
+如有关于 FreeBSD 的问题，请先阅读[文档](http://www.FreeBSD.org/docs.html)，再联系 <[questions@FreeBSD.org](mailto:questions@FreeBSD.org)>。
 
-如有关于 FreeBSD 的问题，请先阅读 [文档](http://www.freebsd.org/docs.html)，再联系 [questions@FreeBSD.org](mailto:questions@FreeBSD.org)。
+所有 FreeBSD 5-CURRENT 用户都应订阅 <[current@FreeBSD.org](mailto:current@FreeBSD.org)> 邮件列表。
 
-所有 FreeBSD 5-CURRENT 用户应订阅 [current@FreeBSD.org](mailto:current@FreeBSD.org) 邮件列表。
-
-如有关于此文档的问题，请发送电子邮件至 [doc@FreeBSD.org](mailto:doc@FreeBSD.org)。
+如有关于本文档的问题，请发送电子邮件至 <[doc@FreeBSD.org](mailto:doc@FreeBSD.org)>。

@@ -6,11 +6,11 @@
 
 ## 1 引言
 
-本文档包含 FreeBSD 6.4-RELEASE 在 PowerPC 硬件平台（也称为 FreeBSD/powerpc 6.4-RELEASE）上的硬件兼容性说明。它列出了已知在此平台上工作的设备，以及一些在尝试为新设备配置支持时可能有用的引导时内核自定义说明。
+本文档包含 FreeBSD 6.4-RELEASE 在 NEC PC-98x1 硬件平台（也称为 FreeBSD/pc98 6.4-RELEASE）上的硬件兼容性说明。它列出了已知在此平台上工作的设备，以及一些在尝试为新设备配置支持时可能有用的引导时内核自定义说明。
 
 > **注意**
 >
-本文档包含特定于 PowerPC 硬件平台的信息。其他架构的硬件兼容性说明在某些细节上会有所不同。
+> 本文档包含特定于 NEC PC-98x1 硬件平台的信息。其他架构的硬件兼容性说明在某些细节上会有所不同。
 
 ## 2 支持的系统
 
@@ -32,14 +32,13 @@ NEC FC-9801/9821 系列和 NEC SV-98 系列（两者都与 PC-9801/9821 系列�
 $FreeBSD: releng/6.4/release/doc/en_US.ISO8859-1/hardware/common/dev.sgml 174714 2007-12-17 12:22:05Z bmah $
 ```
 
-本节描述当前已知在 PowerPC 平台上受 FreeBSD 支持的设备。其他配置也可能工作，只是尚未经过测试。欢迎对此列表提供反馈、更新和更正。
-
+本节描述当前已知在 NEC PC-98x1 平台上受 FreeBSD 支持的设备。其他配置也可能工作，只是尚未经过测试。欢迎对此列表提供反馈、更新和更正。
 
 在可能的情况下，列出了适用于每个设备或设备类的驱动。如果相关驱动在 FreeBSD 基本发行版中有手册页（大多数应该有），则在此处引用。有关受支持的特定设备、控制器等型号的详细信息，可在手册页中找到。
 
 > **注意**
 >
-本文档中的设备列表是从 FreeBSD 手册页自动生成的。这意味着某些由多个驱动支持的设备可能会出现多次。
+> 本文档中的设备列表是从 FreeBSD 手册页自动生成的。这意味着某些由多个驱动支持的设备可能会出现多次。
 
 ### 3.1 磁盘控制器
 
@@ -658,7 +657,7 @@ IDE/ATA 控制器（wdc 驱动）
 - SMC TigerCard 1000 (SMC9462SX)
 - D-Link DGE-500SX
 
-The [lnc(4)](https://man.freebsd.org/cgi/man.cgi?query=lnc&sektion=4&format=html) driver supports the following adapters:
+[lnc(4)](https://man.freebsd.org/cgi/man.cgi?query=lnc&sektion=4&format=html) 驱动支持以下适配器：
 
 - Diamond HomeFree
 - Hewlett Packard Vectra 486/66XM
@@ -785,7 +784,7 @@ The [lnc(4)](https://man.freebsd.org/cgi/man.cgi?query=lnc&sektion=4&format=html
 - SK-9844 SK-NET GE-SX dual port, multimode fiber adapter
 - SMC 9452TX single port, 1000baseT adapter
 
-The [snc(4)](https://man.freebsd.org/cgi/man.cgi?query=snc&sektion=4&format=html) driver supports the following cards:
+[snc(4)](https://man.freebsd.org/cgi/man.cgi?query=snc&sektion=4&format=html) 驱动支持以下卡：
 
 - National Semiconductor DP83934AVQB
 - NEC PC-9801-83
@@ -797,7 +796,7 @@ The [snc(4)](https://man.freebsd.org/cgi/man.cgi?query=snc&sektion=4&format=html
 - NEC PC-9801N-J02 PCMCIA
 - NEC PC-9801N-J02R PCMCIA
 
-The [snc(4)](https://man.freebsd.org/cgi/man.cgi?query=snc&sektion=4&format=html) driver also includes support for the National Semiconductor NS46C46 as 64 \* 16 bits Microwave Serial EEPROM.
+[snc(4)](https://man.freebsd.org/cgi/man.cgi?query=snc&sektion=4&format=html) 驱动还支持 National Semiconductor NS46C46 作为 64 × 16 位微波串行 EEPROM。
 
 [ste(4)](https://man.freebsd.org/cgi/man.cgi?query=ste&sektion=4&format=html) 驱动支持基于 Sundance Technologies ST201 的快速以太网适配器和嵌入式控制器，包括：
 
@@ -805,7 +804,7 @@ The [snc(4)](https://man.freebsd.org/cgi/man.cgi?query=snc&sektion=4&format=html
 - D-Link DFE-550TX
 - D-Link DFE-580TX
 
-The [ti(4)](https://man.freebsd.org/cgi/man.cgi?query=ti&sektion=4&format=html) driver supports Gigabit Ethernet adapters based on the Alteon Tigon I and II chips. The [ti(4)](https://man.freebsd.org/cgi/man.cgi?query=ti&sektion=4&format=html) driver has been tested with the following adapters:
+[ti(4)](https://man.freebsd.org/cgi/man.cgi?query=ti&sektion=4&format=html) 驱动支持基于 Alteon Tigon I 和 II 芯片的千兆以太网适配器。[ti(4)](https://man.freebsd.org/cgi/man.cgi?query=ti&sektion=4&format=html) 驱动已使用以下适配器进行测试：
 
 - 3Com 3c985-SX Gigabit Ethernet adapter (Tigon 1)
 - 3Com 3c985B-SX Gigabit Ethernet adapter (Tigon 2)
@@ -823,14 +822,14 @@ The [ti(4)](https://man.freebsd.org/cgi/man.cgi?query=ti&sektion=4&format=html) 
 - NEC Gigabit Ethernet
 - Silicon Graphics PCI Gigabit Ethernet adapter
 
-The [tl(4)](https://man.freebsd.org/cgi/man.cgi?query=tl&sektion=4&format=html) driver supports Texas Instruments ThunderLAN based Ethernet and Fast Ethernet adapters including a large number of Compaq PCI Ethernet adapters. Also supported are:
+[tl(4)](https://man.freebsd.org/cgi/man.cgi?query=tl&sektion=4&format=html) 驱动支持基于 Texas Instruments ThunderLAN 的以太网和快速以太网适配器，包括大量 Compaq PCI 以太网适配器。还支持：
 
 - Olicom OC-2135/2138 10/100 TX UTP adapter
 - Olicom OC-2325/OC-2326 10/100 TX UTP adapter
 - Racore 8148 10baseT/100baseTX/100baseFX adapter
 - Racore 8165 10/100baseTX adapter
 
-The [tl(4)](https://man.freebsd.org/cgi/man.cgi?query=tl&sektion=4&format=html) driver also supports the built-in Ethernet adapters of various Compaq Prosignia servers and Compaq Deskpro desktop machines including:
+[tl(4)](https://man.freebsd.org/cgi/man.cgi?query=tl&sektion=4&format=html) 驱动还支持各种 Compaq Prosignia 服务器和 Compaq Deskpro 台式机的内置以太网适配器，包括：
 
 - Compaq Netelligent 10
 - Compaq Netelligent 10 T PCI UTP/Coax
@@ -995,37 +994,37 @@ NEC PC-9801-120（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion
 
 > **注意**
 >
-“flags 0x11000000”在内核配置中是必需的。
+> “flags 0x11000000”在内核配置中是必需的。
 
 Microcore MC-16550、MC-16550II、MC-RS98（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
 
 > **注意**
 >
-“flags 0x14000?01”在内核配置中是必需的。
+> “flags 0x14000?01”在内核配置中是必需的。
 
 Media Intelligent RSB-2000、RSB-3000 和 AIWA B98-02（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
 
 > **注意**
 >
-“flags 0x15000?01”在内核配置中是必需的。
+> “flags 0x15000?01”在内核配置中是必需的。
 
 Media Intelligent RSB-384（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
 
 > **注意**
 >
-“flags 0x16000001”在内核配置中是必需的。
+> “flags 0x16000001”在内核配置中是必需的。
 
 I-O DATA RSA-98III（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
 
 > **注意**
 >
-“flags 0x18000?01”在内核配置中是必需的。
+> “flags 0x18000?01”在内核配置中是必需的。
 
 Hayes ESP98（[sio(4)](https://man.freebsd.org/cgi/man.cgi?query=sio&sektion=4&format=html) 驱动）
 
 > **注意**
 >
-“options COM_ESP”和“flags 0x19000000”在内核配置中是必需的。
+> “options COM_ESP”和“flags 0x19000000”在内核配置中是必需的。
 
 ### 3.10 音频设备
 
@@ -1077,11 +1076,11 @@ MPU-401 及兼容接口（mpu 驱动）
 
 > **注意**
 >
-USB 以太网适配器可在[以太网接口](https://www.freebsd.org/releases/6.4R/hardware-pc98.html#ETHERNET)一节中找到。
+> USB 以太网适配器可在[以太网接口](https://www.freebsd.org/releases/6.4R/hardware-pc98.html#ETHERNET)一节中找到。
 
 > **注意**
 >
-USB 蓝牙适配器可在[蓝牙](https://www.freebsd.org/releases/6.4R/hardware-pc98.html#BLUETOOTH)一节中找到。
+> USB 蓝牙适配器可在[蓝牙](https://www.freebsd.org/releases/6.4R/hardware-pc98.html#BLUETOOTH)一节中找到。
 
 [ohci(4)](https://man.freebsd.org/cgi/man.cgi?query=ohci&sektion=4&format=html) 驱动支持所有符合 OHCI v1.0 的控制器，包括：
 
@@ -1366,7 +1365,7 @@ USB 蓝牙适配器可在[蓝牙](https://www.freebsd.org/releases/6.4R/hardware
 
 > **注意**
 >
-[moused(8)](https://man.freebsd.org/cgi/man.cgi?query=moused&sektion=8&format=html) 提供了在 FreeBSD 中使用指点设备的更多信息。在 **Xorg** 中使用指点设备的信息可在 [http://www.x.org/](http://www.x.org/) 找到。
+> [moused(8)](https://man.freebsd.org/cgi/man.cgi?query=moused&sektion=8&format=html) 提供了在 FreeBSD 中使用指点设备的更多信息。在 **Xorg** 中使用指点设备的信息可在 [http://www.x.org/](http://www.x.org/) 找到。
 
 “PC-9821 标准”并口（[ppc(4)](https://man.freebsd.org/cgi/man.cgi?query=ppc&sektion=4&format=html) 驱动）
 
